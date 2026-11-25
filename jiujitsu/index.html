@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Jiu-Jitsu · Exámenes de cinturón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1b1a18;--muted:#6d6a63;--line:#e4dfd6;--belt:#f07a1a;--belt-soft:#fde9d7;--ok:#1f8a4c;--ok-soft:#ddf3e5;--ko:#c9372c;--ko-soft:#fbe1de;--paper:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141311;--card:#1f1d1a;--ink:#f1ede6;--muted:#a19c92;--line:#35322d;--ok-soft:#17321f;--ko-soft:#3a1916}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 70px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.01em;margin:0}
+h1{font-size:34px;font-weight:800;line-height:1}
+h2{font-size:26px;font-weight:700;line-height:1.1}
+h3{font-size:20px;font-weight:700;margin:22px 0 8px;color:var(--belt)}
+.sub{color:var(--muted);margin:6px 0 0}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.knot{width:46px;height:46px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 0 16px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px 7px 10px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer}
+.chip i{width:22px;height:8px;border-radius:2px;display:block;border:1px solid rgba(0,0,0,.18)}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.sm{padding:6px 12px;font-size:13px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.modes{grid-template-columns:1fr}}
+.mode{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;cursor:pointer}
+.mode:hover{border-color:var(--belt)}
+.mode .ico{width:40px;height:40px;border-radius:10px;background:var(--belt-soft);color:var(--belt);display:grid;place-items:center;flex:none;font-family:"Barlow Condensed";font-weight:800;font-size:18px}
+.mode b{display:block;font-size:16px}
+.mode span{color:var(--muted);font-size:13.5px;line-height:1.4;display:block}
+.mode[disabled]{opacity:.5;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-family:"Barlow Condensed";font-weight:800;font-size:26px;line-height:1}
+.stat .l{font-size:11.5px;color:var(--muted);margin-top:4px}
+.toggle{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:14px 2px 0;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--belt)}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.link{background:none;border:0;color:var(--muted);cursor:pointer;padding:6px 0}
+.link:hover{color:var(--ink)}
+.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--belt-soft);color:var(--belt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.progress div{height:100%;background:var(--belt);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.q{font-size:19px;font-weight:600;line-height:1.35;margin:0 0 14px}
+.qimg{display:block;max-width:100%;max-height:300px;margin:0 auto 14px;border-radius:10px;background:#fff;padding:6px;cursor:zoom-in}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;cursor:pointer;width:100%}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;color:var(--muted)}
+.opt.sel{border-color:var(--belt);background:var(--belt-soft)}
+.opt.sel .k{background:var(--belt);border-color:var(--belt);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--ko);background:var(--ko-soft)}.opt.wrong .k{background:var(--ko);border-color:var(--ko);color:#fff}
+.opt[disabled]{cursor:default}
+.exp{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:3px solid var(--belt);font-size:15px}
+.exp b{display:block;margin-bottom:2px}
+.exp img{max-width:100%;max-height:170px;margin-top:10px;border-radius:8px;background:#fff;padding:4px;cursor:zoom-in}
+.actions{display:flex;gap:10px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
+.btn{font-weight:600;border-radius:10px;padding:11px 18px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn[disabled]{opacity:.35;cursor:default}
+.result{text-align:center;padding:24px 16px}
+.big{font-family:"Barlow Condensed";font-weight:800;font-size:64px;line-height:1}
+.verdict{display:inline-block;margin:10px 0 4px;font-family:"Barlow Condensed";font-weight:800;font-size:26px;letter-spacing:.04em;padding:4px 16px;border-radius:8px}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}.verdict.ko{background:var(--ko-soft);color:var(--ko)}
+.review{margin-top:14px;display:grid;gap:10px}
+.rv{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);font-size:15px}
+.rv .rq{font-weight:600;margin-bottom:6px}.rv .bad{color:var(--ko)}.rv .good{color:var(--ok)}.rv .why{color:var(--muted);margin-top:6px;font-size:14px}
+.rv img{max-height:120px;max-width:100%;background:#fff;border-radius:6px;padding:3px;margin-bottom:6px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:16px 0 4px}
+.dots i{width:14px;height:14px;border-radius:3px;background:var(--ok)}.dots i.x{background:var(--ko)}
+.note{font-size:13px;color:var(--muted);margin-top:22px;text-align:center}
+.timer{font-variant-numeric:tabular-nums}.timer.low{color:var(--ko)}
+/* estudio */
+.secnav{position:sticky;top:46px;background:var(--bg);z-index:4;padding:4px 0 8px;margin-bottom:6px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.item .nm{font-family:"Barlow Condensed";font-weight:700;font-size:22px;line-height:1.1}
+.item .tr{color:var(--belt);font-weight:600;margin:2px 0 6px}
+.item .txt{font-size:15px;color:var(--ink)}
+.item .txt p{margin:6px 0}
+.item ul{margin:6px 0;padding-left:20px}.item li{margin:3px 0}
+.figs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.figs img{max-width:100%;max-height:220px;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--line);cursor:zoom-in}
+.grp{margin:18px 0 8px}
+.grp h3{margin:0 0 4px}
+.grp .txt{font-size:15px;color:var(--muted)}
+.step{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start}
+.step .num{width:34px;height:34px;border-radius:50%;background:var(--belt);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:800;font-size:18px}
+.step .atk{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.step .key{font-weight:600;margin:2px 0 4px}
+.search{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:12px}
+.gl{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:2px 14px;font-size:15px}
+.gl dt{font-weight:700}.gl dd{margin:0 0 8px;color:var(--muted)}
+/* fichas */
+.flash{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:22px;user-select:none}
+.flash img{max-width:100%;max-height:260px;background:#fff;border-radius:10px;padding:6px}
+.flash .fq{font-family:"Barlow Condensed";font-weight:700;font-size:30px;line-height:1.1;margin:10px 0}
+.flash .hint{color:var(--muted);font-size:13px;margin-top:10px}
+.flash .back{text-align:left;width:100%}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:14px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+.lb.on{display:flex}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="lb" id="lb"><img alt=""></div>
+<script src="imgs.js"></script>
+<script src="data.js"></script>
+<script>
+/* ===================== utilidades ===================== */
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").replace(/^[\s:]+|[\s:]+$/g,"");
+const store={get(k,d){try{const v=localStorage.getItem("jjt2_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("jjt2_"+k,JSON.stringify(v))}catch(e){}}};
+let mem={belt:store.get("belt","naranja"),fails:store.get("fails",{}),best:store.get("best",{}),exams:store.get("exams",{}),cum:store.get("cum",false),known:store.get("known",{})};
+const save=()=>Object.entries(mem).forEach(([k,v])=>store.set(k,v));
+const EXAM_N=30,EXAM_MAX_ERR=3,EXAM_MIN=30;
+const ORD=n=>n+"º";
+
+/* lightbox */
+const lb=$("#lb"); lb.onclick=()=>lb.classList.remove("on");
+document.addEventListener("click",e=>{const im=e.target.closest("img[data-zoom]");if(im){e.stopPropagation();lb.querySelector("img").src=im.src;lb.classList.add("on")}});
+
+/* ===================== modelo ===================== */
+const ITEMS=[];   // todos los items de todos los cinturones
+const KATAS={};   // por cinturón: array de katas
+for(const bk of ORDER){
+  const B=BELTS[bk];
+  B.kataList=Array.isArray(B.kata)?B.kata:[B.kata]; KATAS[bk]=B.kataList;
+  for(const [sec,list] of Object.entries(B.sections)){
+    let grp="";
+    for(const raw of list){
+      const [n,tr,d,o={}]=raw;
+      if(n.startsWith("#")){grp=n.slice(1);continue}
+      const imgs=IMGS[bk+"|"+norm(o.im||n)]||[];
+      ITEMS.push({belt:bk,sec,n,tr,d,o,grp,imgs,pool:o.p||sec});
+    }
+  }
+}
+const SECNAME=s=>s==="kata"?"Kata":s==="glos"?"Glosario":(SECS[s]||s);
+
+function pickWrong(correct,cands,n=3){
+  const seen=new Set([correct]),out=[];
+  for(const c of shuffle(cands)){ if(!c||seen.has(c)) continue; seen.add(c); out.push(c); if(out.length===n) break }
+  return out;
+}
+function distractorItems(it,needImg){
+  const ok=x=>x!==it && x.n!==it.n && x.tr!==it.tr && !(it.o.fam&&x.o.fam===it.o.fam) && (!needImg||x.imgs.length);
+  let c=ITEMS.filter(x=>ok(x)&&x.pool===it.pool);
+  if(c.length<3) c=c.concat(ITEMS.filter(x=>ok(x)&&x.sec===it.sec&&x.pool!==it.pool));
+  if(c.length<3) c=c.concat(ITEMS.filter(x=>ok(x)&&x.sec!==it.sec));
+  // preferir mismo cinturón o cercanos: sin restricción, pero sin repetir nombre
+  return c;
+}
+function buildQs(bk){
+  const B=BELTS[bk], Q=[];
+  // manuales
+  B.q.forEach(m=>Q.push({id:bk+"|m|"+m[1],belt:bk,sec:m[0],q:m[1],a:m[2],w:m[3],exp:m[4]}));
+  // automáticas por item
+  ITEMS.filter(it=>it.belt===bk).forEach(it=>{
+    if(it.tr && !it.o.nodef){
+      Q.push({id:bk+"|def|"+it.n,belt:bk,sec:it.sec,item:it,gen:()=>{const c=distractorItems(it);return{q:`¿Qué es «${it.n}»?`,a:it.tr,w:pickWrong(it.tr,c.map(x=>x.tr))}},exp:`${it.n}: ${it.tr}.`});
+      Q.push({id:bk+"|name|"+it.n,belt:bk,sec:it.sec,item:it,gen:()=>{const c=distractorItems(it);return{q:`¿Cómo se llama? «${it.tr}»`,a:it.n,w:pickWrong(it.n,c.map(x=>x.n))}},exp:`${it.tr}: ${it.n}.`});
+    }
+    if(it.imgs.length && !it.o.noimg){
+      Q.push({id:bk+"|img|"+it.n,belt:bk,sec:it.sec,item:it,isImg:1,gen:()=>{const c=distractorItems(it,true);return{q:"¿Qué técnica o posición muestra el dibujo?",img:it.imgs[0],a:it.n,w:pickWrong(it.n,c.map(x=>x.n))}},exp:`${it.n}: ${it.tr}.`});
+    }
+  });
+  // kata
+  B.kataList.forEach(K=>{
+    K.steps.forEach((s,i)=>{
+      const others=K.steps.filter((_,j)=>j!==i);
+      Q.push({id:bk+"|kata|"+K.name+"|"+i,belt:bk,sec:"kata",gen:()=>({q:`${K.name} · ${ORD(i+1)} ${K.unit}. ${s[0]}. ¿Qué hace Tori?`,a:s[1],w:pickWrong(s[1],others.map(x=>x[1]))}),exp:s[2].replace(/\n- /g," · ").replace(/^- /,"")});
+      Q.push({id:bk+"|kataN|"+K.name+"|"+i,belt:bk,sec:"kata",gen:()=>({q:`${K.name}: ¿en qué ${K.unit} Tori hace «${s[1]}»?`,a:"En el "+ORD(i+1),w:pickWrong("En el "+ORD(i+1),K.steps.map((_,j)=>"En el "+ORD(j+1)))}),exp:`${ORD(i+1)} ${K.unit}: ${s[0]}.`});
+    });
+  });
+  return Q;
+}
+const QS={}; ORDER.forEach(b=>QS[b]=buildQs(b));
+const GLQ=GLOSS.map(g=>({id:"glos|"+g[0],belt:"glos",sec:"glos",gen:()=>Math.random()<.5?{q:`¿Qué significa «${g[0]}»?`,a:g[1],w:pickWrong(g[1],GLOSS.map(x=>x[1]))}:{q:`¿Qué término japonés significa «${g[1]}»?`,a:g[0],w:pickWrong(g[0],GLOSS.map(x=>x[0]))},exp:`${g[0]}: ${g[1]}.`}));
+const ALLQ={}; [...ORDER.flatMap(b=>QS[b]),...GLQ].forEach(q=>ALLQ[q.id]=q);
+const inst=q=>{const g=q.gen?q.gen():{q:q.q,a:q.a,w:q.w}; return {...q,...g,opts:shuffle([g.a,...g.w.slice(0,3)]),pick:null}};
+
+/* ===================== estado ===================== */
+let S=null,timerId=null,view="home";
+const belt=()=>BELTS[mem.belt];
+function setColor(){const c=belt().color;document.documentElement.style.setProperty("--belt",c);document.documentElement.style.setProperty("--belt-soft",`color-mix(in srgb, ${c} 17%, var(--card))`)}
+const failsFor=()=>Object.keys(mem.fails).filter(k=>k.startsWith(mem.belt+"|")&&ALLQ[k]);
+const examPool=()=>{const i=ORDER.indexOf(mem.belt);return mem.cum?ORDER.slice(0,i+1).flatMap(b=>QS[b]):QS[mem.belt]};
+function balanced(pool,n){ // reparto por bloques (round-robin)
+  const by={}; shuffle(pool).forEach(q=>(by[q.sec]=by[q.sec]||[]).push(q));
+  const keys=shuffle(Object.keys(by)),out=[];
+  while(out.length<n && keys.some(k=>by[k].length)) for(const k of keys){ if(by[k].length&&out.length<n) out.push(by[k].pop()) }
+  return shuffle(out);
+}
+const fig=(f,cls="")=>`<img src="img/${f}" data-zoom alt="" loading="lazy" class="${cls}">`;
+function richText(d){
+  if(!d) return "";
+  let html="",inList=false;
+  d.split("\n").forEach(l=>{
+    if(l.startsWith("- ")){ if(!inList){html+="<ul>";inList=true} html+=`<li>${esc(l.slice(2))}</li>` }
+    else { if(inList){html+="</ul>";inList=false} if(l.trim()) html+=`<p>${esc(l)}</p>` }
+  });
+  return html+(inList?"</ul>":"");
+}
+
+/* ===================== HOME ===================== */
+function home(){
+  clearInterval(timerId); S=null; view="home"; setColor();
+  const B=belt(), nQ=QS[mem.belt].length, nI=ITEMS.filter(i=>i.belt===mem.belt).length;
+  const fails=failsFor().length, ex=mem.exams[mem.belt]||{done:0,pass:0}, best=mem.best[mem.belt];
+  const idx=ORDER.indexOf(mem.belt);
+  app.innerHTML=`
+  <header>
+    <svg class="knot" viewBox="0 0 48 48"><rect x="2" y="18" width="44" height="12" rx="2" fill="var(--belt)" stroke="rgba(0,0,0,.2)"/><rect x="18" y="14" width="12" height="20" rx="3" fill="var(--belt)" stroke="rgba(0,0,0,.3)"/><path d="M20 33 L13 46 M28 33 L35 46" stroke="var(--belt)" stroke-width="6" stroke-linecap="round"/></svg>
+    <div><h1>Jiu-Jitsu · Cinturones</h1><p class="sub">Estudia el temario y prepara los exámenes de kyu</p></div>
+  </header>
+  <div class="chips">${ORDER.map(k=>`<button class="chip" data-belt="${k}" aria-pressed="${k===mem.belt}"><i style="background:${BELTS[k].color}"></i>${BELTS[k].name}</button>`).join("")}</div>
+  <div class="stats">
+    <div class="stat"><div class="n">${nI}</div><div class="l">conceptos</div></div>
+    <div class="stat"><div class="n">${nQ}</div><div class="l">preguntas</div></div>
+    <div class="stat"><div class="n">${ex.done?ex.pass+"/"+ex.done:"–"}</div><div class="l">simulacros aprobados</div></div>
+    <div class="stat"><div class="n">${best!=null?best+"/"+EXAM_N:"–"}</div><div class="l">mejor nota</div></div>
+  </div>
+  <div class="modes">
+    <button class="card mode" data-go="study"><div class="ico">ES</div><div><b>Estudiar el temario</b><span>Definiciones, explicaciones y dibujos de todo el ${B.name.toLowerCase()}, con el kata paso a paso.</span></div></button>
+    <button class="card mode" data-go="flash"><div class="ico">FI</div><div><b>Fichas</b><span>Ve el dibujo o el nombre, intenta recordarlo y dale la vuelta.</span></div></button>
+    <button class="card mode" data-go="prac"><div class="ico">PR</div><div><b>Practicar por bloques</b><span>Preguntas de un bloque con corrección y explicación al momento.</span></div></button>
+    <button class="card mode" data-go="exam"><div class="ico">EX</div><div><b>Simulacro de examen</b><span>${EXAM_N} preguntas · ${EXAM_MIN} min · apto con ${EXAM_MAX_ERR} fallos como máximo.</span></div></button>
+    <button class="card mode" data-go="fail" ${fails?"":"disabled"}><div class="ico">${fails}</div><div><b>Repasar fallos</b><span>${fails?`Tienes ${fails} pendiente${fails>1?"s":""}. Se quitan al acertarlas.`:"Aquí se guardan las que falles."}</span></div></button>
+    <button class="card mode" data-go="glos"><div class="ico">文</div><div><b>Glosario japonés</b><span>Vocabulario de todos los cinturones, con test propio.</span></div></button>
+  </div>
+  ${idx>0?`<label class="toggle"><input type="checkbox" id="cum" ${mem.cum?"checked":""}> Incluir en el simulacro las preguntas de los cinturones anteriores</label>`:""}
+  <p class="note">${B.name} (${B.kyu}) · Basado en los resúmenes del programa oficial RFEJYDA de iudo.es (v2020)</p>`;
+  app.querySelectorAll("[data-belt]").forEach(b=>b.onclick=()=>{mem.belt=b.dataset.belt;save();home()});
+  const cum=$("#cum"); if(cum) cum.onchange=()=>{mem.cum=cum.checked;save()};
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+    const g=b.dataset.go;
+    if(g==="study") study(); else if(g==="flash") flashPick(); else if(g==="prac") pracPick(); else if(g==="glos") glossary();
+    else if(g==="exam") start("exam",balanced(examPool(),EXAM_N));
+    else if(g==="fail"&&fails) start("fail",shuffle(failsFor().map(k=>ALLQ[k])));
+  });
+  window.scrollTo(0,0);
+}
+
+/* ===================== ESTUDIO ===================== */
+function study(sec){
+  view="study"; const B=belt(); const secs=[...Object.keys(B.sections),"kata"]; sec=sec||secs[0];
+  let body="";
+  if(sec==="kata"){
+    B.kataList.forEach(K=>{
+      body+=`<div class="item"><div class="nm">${esc(K.name)}</div><div class="txt">${richText(K.intro)}</div></div>`;
+      K.steps.forEach((s,i)=>body+=`<div class="item step"><div class="num">${i+1}</div><div><div class="atk">${esc(s[0])}</div><div class="key">${esc(s[1])}</div><div class="txt">${richText(s[2])}</div></div></div>`);
+    });
+  } else {
+    B.sections[sec].forEach(raw=>{
+      const [n,tr,d,o={}]=raw;
+      if(n.startsWith("#")){
+        const g=n.slice(1), gi=IMGS[mem.belt+"|"+norm(g)]||[];
+        body+=`<div class="grp"><h3>${esc(g)}</h3>${tr?`<div class="txt">${richText(tr)}</div>`:""}${gi.length?`<div class="figs">${gi.map(f=>fig(f)).join("")}</div>`:""}</div>`; return;
+      }
+      const im=IMGS[mem.belt+"|"+norm(o.im||n)]||[];
+      body+=`<div class="item"><div class="nm">${esc(n)}</div><div class="tr">${esc(tr)}</div>${d?`<div class="txt">${richText(d)}</div>`:""}${im.length?`<div class="figs">${im.map(f=>fig(f)).join("")}</div>`:""}</div>`;
+    });
+  }
+  app.innerHTML=`<div class="topbar"><button class="link" id="back">← Inicio</button><span class="pill">Temario ${esc(B.name)}</span></div>
+  <div class="secnav chips">${secs.map(s=>`<button class="chip sm" data-sec="${s}" aria-pressed="${s===sec}">${esc(SECNAME(s).split(" · ")[0])}</button>`).join("")}</div>
+  <h2 style="margin:4px 0 10px">${esc(SECNAME(sec))}</h2>${body}
+  <div class="actions"><button class="btn ghost" id="pq">Practicar este bloque</button>${secs.indexOf(sec)<secs.length-1?`<button class="btn" id="nx">Siguiente bloque →</button>`:""}</div>`;
+  $("#back").onclick=home;
+  app.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>study(b.dataset.sec));
+  $("#pq").onclick=()=>start("prac",shuffle(QS[mem.belt].filter(q=>q.sec===sec)),SECNAME(sec));
+  const nx=$("#nx"); if(nx) nx.onclick=()=>study(secs[secs.indexOf(sec)+1]);
+  const cur=app.querySelector(`[data-sec="${sec}"]`); if(cur) cur.scrollIntoView({inline:"center",block:"nearest"});
+  window.scrollTo(0,0);
+}
+
+/* ===================== FICHAS ===================== */
+function flashPick(){
+  const B=belt(), secs=[...Object.keys(B.sections),"kata"];
+  const count=s=>s==="kata"?B.kataList.reduce((a,k)=>a+k.steps.length,0):ITEMS.filter(i=>i.belt===mem.belt&&i.sec===s).length;
+  app.innerHTML=`<div class="topbar"><button class="link" id="back">← Inicio</button><span class="pill">Fichas ${esc(B.name)}</span></div>
+  <h2>¿Qué quieres repasar?</h2><p class="sub">Toca la ficha para darle la vuelta. Las que marques como sabidas salen menos.</p>
+  <div class="modes" style="margin-top:14px">
+   <button class="card mode" data-s="*"><div class="ico">∑</div><div><b>Todo el temario</b><span>${ITEMS.filter(i=>i.belt===mem.belt).length+count("kata")} fichas</span></div></button>
+   <button class="card mode" data-s="img"><div class="ico">◐</div><div><b>Solo dibujos</b><span>Reconoce la técnica por la imagen</span></div></button>
+   ${secs.map(s=>`<button class="card mode" data-s="${s}"><div class="ico">${count(s)}</div><div><b>${esc(SECNAME(s))}</b></div></button>`).join("")}
+  </div>`;
+  $("#back").onclick=home;
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    const s=b.dataset.s; let cards=[];
+    const mine=ITEMS.filter(i=>i.belt===mem.belt);
+    const kataCards=()=>B.kataList.flatMap(K=>K.steps.map((st,i)=>({front:`<div class="hint">${esc(K.name)}</div><div class="fq">${ORD(i+1)} ${esc(K.unit)}</div><div>${esc(st[0])}</div>`,back:`<div class="nm">${esc(st[1])}</div><div class="txt">${richText(st[2])}</div>`,id:"k|"+K.name+i})));
+    const itemCard=(it,imgFront)=>({id:it.belt+"|"+it.n,front:imgFront&&it.imgs.length?`${fig(it.imgs[0])}<div class="hint">¿Qué es?</div>`:`<div class="fq">${esc(it.n)}</div><div class="hint">${esc(SECNAME(it.sec))}</div>`,
+      back:`<div class="nm" style="font-family:Barlow Condensed;font-weight:700;font-size:26px">${esc(it.n)}</div><div class="tr" style="color:var(--belt);font-weight:600">${esc(it.tr)}</div><div class="txt">${richText(it.d)}</div>${it.imgs.length?`<div class="figs">${it.imgs.slice(0,2).map(f=>fig(f)).join("")}</div>`:""}`});
+    if(s==="*") cards=mine.map(it=>itemCard(it,Math.random()<.5)).concat(kataCards());
+    else if(s==="img") cards=mine.filter(it=>it.imgs.length).map(it=>itemCard(it,true));
+    else if(s==="kata") cards=kataCards();
+    else cards=mine.filter(it=>it.sec===s).map(it=>itemCard(it,Math.random()<.5));
+    const k=mem.known; cards=shuffle(cards).sort((a,b)=>(k[a.id]?1:0)-(k[b.id]?1:0));
+    flash(cards,0,false);
+  });
+}
+function flash(cards,i,flipped){
+  if(i>=cards.length){app.innerHTML=`<div class="topbar"><button class="link" id="back">← Inicio</button></div><div class="card result"><div class="big">✓</div><p class="sub">Has repasado ${cards.length} fichas.</p><div class="actions" style="justify-content:center"><button class="btn" id="again">Otra ronda</button></div></div>`;$("#back").onclick=home;$("#again").onclick=flashPick;return}
+  const c=cards[i];
+  app.innerHTML=`<div class="topbar"><button class="link" id="back">← Salir</button><span class="pill">${i+1} / ${cards.length}</span></div>
+  <div class="progress"><div style="width:${i/cards.length*100}%"></div></div>
+  <div class="card flash" id="fc">${flipped?`<div class="back">${c.back}</div>`:c.front+`<div class="hint">Toca para ver la respuesta</div>`}</div>
+  <div class="actions">${flipped?`<button class="btn ghost" id="no">Repasar otra vez</button><button class="btn ok" id="yes">Lo sé ✓</button>`:`<button class="btn" id="flip">Ver respuesta</button>`}</div>`;
+  $("#back").onclick=home;
+  $("#fc").onclick=e=>{if(e.target.closest("img[data-zoom]"))return; flash(cards,i,!flipped)};
+  const f=$("#flip"); if(f) f.onclick=()=>flash(cards,i,true);
+  const y=$("#yes"); if(y) y.onclick=()=>{mem.known[c.id]=1;save();flash(cards,i+1,false)};
+  const n=$("#no"); if(n) n.onclick=()=>{delete mem.known[c.id];save();cards.push(c);flash(cards,i+1,false)};
+}
+
+/* ===================== PRÁCTICA ===================== */
+function pracPick(){
+  const B=belt(), Q=QS[mem.belt], secs=[...new Set(Q.map(q=>q.sec))];
+  app.innerHTML=`<div class="topbar"><button class="link" id="back">← Inicio</button><span class="pill">Practicar ${esc(B.name)}</span></div>
+  <h2>Elige un bloque</h2>
+  <div class="modes" style="margin-top:14px">
+   <button class="card mode" data-s="*"><div class="ico">∑</div><div><b>Todo el temario</b><span>${Q.length} preguntas</span></div></button>
+   <button class="card mode" data-s="img"><div class="ico">◐</div><div><b>Reconocer dibujos</b><span>${Q.filter(q=>q.isImg).length} preguntas con imagen</span></div></button>
+   ${secs.map(s=>`<button class="card mode" data-s="${s}"><div class="ico">${Q.filter(q=>q.sec===s).length}</div><div><b>${esc(SECNAME(s))}</b></div></button>`).join("")}
+  </div>`;
+  $("#back").onclick=home;
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    const s=b.dataset.s, pool=s==="*"?Q:s==="img"?Q.filter(q=>q.isImg):Q.filter(q=>q.sec===s);
+    start("prac",shuffle(pool),s==="*"?"Todo el temario":s==="img"?"Reconocer dibujos":SECNAME(s));
+  });
+}
+
+/* ===================== GLOSARIO ===================== */
+function glossary(filter=""){
+  const f=norm(filter), list=GLOSS.filter(g=>!f||norm(g[0]+" "+g[1]).includes(f));
+  app.innerHTML=`<div class="topbar"><button class="link" id="back">← Inicio</button><span class="pill">Glosario</span></div>
+  <input class="search" id="sr" placeholder="Buscar término…" value="${esc(filter)}">
+  <div class="actions" style="margin:0 0 14px;justify-content:flex-start"><button class="btn" id="gq">Test del glosario (20)</button></div>
+  <div class="card"><dl class="gl">${list.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("")||"<dd>Sin resultados</dd>"}</dl></div>`;
+  $("#back").onclick=home;
+  const sr=$("#sr"); sr.oninput=()=>{const v=sr.value,p=sr.selectionStart;glossary(v);const n=$("#sr");n.focus();n.setSelectionRange(p,p)};
+  $("#gq").onclick=()=>start("prac",shuffle(GLQ).slice(0,20),"Glosario");
+}
+
+/* ===================== SESIÓN DE PREGUNTAS ===================== */
+function start(mode,qs,label){
+  if(!qs.length) return;
+  S={mode,label,i:0,items:qs.map(inst)};
+  if(mode==="exam"){S.end=Date.now()+EXAM_MIN*60000;clearInterval(timerId);timerId=setInterval(tick,1000)}
+  render();
+}
+function tick(){
+  if(!S||S.mode!=="exam") return; const el=$("#timer"), left=Math.max(0,S.end-Date.now());
+  if(el){const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;el.textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`;el.classList.toggle("low",left<180000)}
+  if(left<=0){clearInterval(timerId);finish(true)}
+}
+function render(){
+  const it=S.items[S.i],tot=S.items.length,exam=S.mode==="exam",answered=it.pick!==null,reveal=!exam&&answered;
+  const title=exam?"Simulacro":S.mode==="fail"?"Repaso de fallos":S.label;
+  const okAns=it.pick===it.a;
+  const extraImg=reveal&&it.item&&!it.img&&it.item.imgs.length?fig(it.item.imgs[0]):"";
+  app.innerHTML=`<div class="topbar"><button class="link" id="back">← Salir</button>${exam?`<span class="pill timer" id="timer"></span>`:`<span class="pill">${esc(title)}</span>`}</div>
+  <div class="progress"><div style="width:${(S.i+(answered?1:0))/tot*100}%"></div></div>
+  <div class="card">
+    <div class="qmeta"><span>Pregunta ${S.i+1} de ${tot}</span><span>${it.belt!=="glos"&&it.belt!==mem.belt?BELTS[it.belt].name+" · ":""}${esc(SECNAME(it.sec).split(" · ")[0])}</span></div>
+    ${it.img?fig(it.img,"qimg"):""}
+    <p class="q">${esc(it.q)}</p>
+    <div class="opts">${it.opts.map((o,k)=>{let c="";if(reveal){if(o===it.a)c="right";else if(o===it.pick)c="wrong"}else if(o===it.pick)c="sel";
+      return `<button class="opt ${c}" data-k="${k}" ${reveal?"disabled":""}><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`}).join("")}</div>
+    ${reveal?`<div class="exp"><b>${okAns?"¡Correcto!":"Respuesta correcta: "+esc(it.a)}</b>${esc(it.exp||"")}${extraImg}</div>`:""}
+  </div>
+  <div class="actions">${exam&&S.i>0?`<button class="btn ghost" id="prev">Anterior</button>`:""}<button class="btn" id="next" ${answered?"":"disabled"}>${S.i===tot-1?(exam?"Entregar examen":"Ver resultado"):"Siguiente"}</button></div>`;
+  if(exam) tick();
+  $("#back").onclick=()=>{const b=$("#back");if(S.items.some(x=>x.pick!==null)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="¿Seguro? Pulsa otra vez";return}home()};
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(reveal)return;it.pick=it.opts[+b.dataset.k];if(!exam)track(it);render()});
+  $("#next").onclick=()=>{if(S.i<tot-1){S.i++;render();window.scrollTo(0,0)}else finish()};
+  const p=$("#prev"); if(p) p.onclick=()=>{S.i--;render()};
+}
+function track(it){ if(it.pick===it.a) delete mem.fails[it.id]; else mem.fails[it.id]=1; save() }
+function finish(timeout){
+  clearInterval(timerId);
+  const exam=S.mode==="exam",tot=S.items.length; if(exam) S.items.forEach(track);
+  const wrong=S.items.filter(x=>x.pick!==x.a),ok=tot-wrong.length;
+  let verdict="";
+  if(exam){
+    const pass=wrong.length<=EXAM_MAX_ERR, ex=mem.exams[mem.belt]||{done:0,pass:0}; ex.done++; if(pass)ex.pass++; mem.exams[mem.belt]=ex;
+    if(mem.best[mem.belt]==null||ok>mem.best[mem.belt]) mem.best[mem.belt]=ok; save();
+    verdict=`<div class="verdict ${pass?"ok":"ko"}">${pass?"APTO":"NO APTO"}</div><p class="sub">${timeout?"Se acabó el tiempo. ":""}${wrong.length} fallo${wrong.length!==1?"s":""} (máximo: ${EXAM_MAX_ERR})</p>`;
+  }
+  const by={}; wrong.forEach(w=>by[w.sec]=(by[w.sec]||0)+1);
+  const weak=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  app.innerHTML=`<div class="topbar"><button class="link" id="back">← Inicio</button><span class="pill">${exam?"Simulacro":"Resultado"}</span></div>
+  <div class="card result"><div class="big">${ok}<span style="font-size:32px;color:var(--muted)">/${tot}</span></div>${verdict}
+   <div class="dots">${S.items.map(x=>`<i class="${x.pick===x.a?"":"x"}"></i>`).join("")}</div>
+   ${weak.length?`<p class="sub" style="margin-top:12px">Repasa: ${weak.map(w=>`<b>${esc(SECNAME(w[0]))}</b> (${w[1]})`).join(", ")}</p>`:`<p class="sub" style="margin-top:12px">¡Pleno! Oss 🥋</p>`}
+   <div class="actions" style="justify-content:center">${wrong.length?`<button class="btn ghost" id="redo">Repetir los fallos</button>`:""}<button class="btn" id="again">${exam?"Otro simulacro":"Otra ronda"}</button></div></div>
+  ${wrong.length?`<h2 style="margin:24px 0 4px">Corrección</h2><div class="review">${wrong.map(w=>`<div class="rv">${w.img?`<img src="img/${w.img}" data-zoom alt="">`:""}<div class="rq">${esc(w.q)}</div><div class="bad">✗ ${w.pick===null?"Sin responder":esc(w.pick)}</div><div class="good">✓ ${esc(w.a)}</div><div class="why">${esc(w.exp||"")}</div></div>`).join("")}</div>`:""}`;
+  $("#back").onclick=home;
+  const base=S.items.map(x=>ALLQ[x.id]);
+  $("#again").onclick=()=>exam?start("exam",balanced(examPool(),EXAM_N)):start(S.mode,shuffle(base),S.label);
+  const r=$("#redo"); if(r) r.onclick=()=>start("prac",shuffle(wrong.map(w=>ALLQ[w.id])),"Fallos de esta ronda");
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>

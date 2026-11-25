@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17324f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Árbol BJJ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Árbol BJJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --mat:#17324f;--mat2:#1d3d60;--seam:#24496f;--gi:#f2f4f7;--weave:#e6eaf0;--ink:#151a22;--ink2:#56606f;
+ --belt:#1b1b1b;--red:#d6333f;--ok:#2f9e63;--mu:#a3b6ca;--gold:#e8b931;
+ --cond:'Barlow Condensed',system-ui,sans-serif;--body:'Barlow',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:16px/1.45 var(--body);color:#eef3f8;min-height:100vh;
+ background:
+  linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.18) 49.6%,rgba(0,0,0,.18) 50.4%,transparent 50.4%) 0 0/50vw 100%,
+  linear-gradient(0deg,transparent 49.6%,rgba(0,0,0,.14) 49.6%,rgba(0,0,0,.14) 50.4%,transparent 50.4%) 0 0/100% 420px,
+  radial-gradient(120% 80% at 50% 0%,#1f4570 0%,var(--mat) 60%);
+ background-attachment:fixed}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;padding:0 calc(16px + env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+header.top{display:flex;align-items:baseline;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 2px 8px}
+.brand{font:800 26px/1 var(--cond);letter-spacing:.01em}
+.brand i{display:inline-block;width:26px;height:8px;background:var(--belt);border-radius:2px;margin-right:8px;vertical-align:middle;position:relative;box-shadow:inset -8px 0 0 var(--red)}
+#sync{font-size:12px;color:var(--mu)}
+section.hidden{display:none}
+h3.sec{font:700 20px/1.1 var(--cond);margin:22px 0 10px;color:#fff}
+.muted{color:var(--mu);font-size:14px}
+
+/* Marcador */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,.25);border-radius:12px;overflow:hidden;margin:6px 0 16px}
+.stats div{background:rgba(255,255,255,.05);padding:8px 10px}
+.stats b{display:block;font:800 28px/1 var(--cond);font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--mu)}
+.stats .bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.25);color:var(--gold)}}
+
+/* Carta */
+.stage{position:relative;perspective:1400px;min-height:380px}
+.card{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card.deal{animation:deal .45s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes deal{from{transform:translateY(40px) rotate(-4deg) scale(.94);opacity:0}}
+.flip{position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.8,.3,1);min-height:380px}
+.card.flipped .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;
+ background:repeating-linear-gradient(45deg,var(--gi) 0 3px,var(--weave) 3px 4px);box-shadow:0 18px 40px rgba(4,14,28,.55),0 2px 0 rgba(255,255,255,.6) inset}
+.face.back{transform:rotateY(180deg)}
+.belt{height:22px;background:var(--belt);display:flex;justify-content:flex-end}
+.tip{width:92px;background:var(--red);display:flex;gap:6px;justify-content:center;align-items:center}
+.tip i{width:6px;height:22px;background:#fff}
+.back .tip{background:var(--belt)}
+.fb{padding:18px 20px 8px;flex:1;overflow:auto}
+.role{display:inline-block;font:700 15px/1 var(--cond);padding:5px 10px 4px;border-radius:6px;background:var(--mat);color:#fff;letter-spacing:.02em}
+.role.arriba{background:var(--red)}.role.neutral{background:var(--belt)}
+.card h2{font:800 46px/.95 var(--cond);margin:10px 0 4px;letter-spacing:-.005em}
+.obj{margin:0 0 16px;color:var(--ink2)}
+.seq{display:grid;gap:8px}
+.seq div{border-left:4px solid var(--mat);padding:2px 0 2px 12px}
+.seq .opp{border-color:var(--red)}
+.seq small{display:block;font-size:13px;color:var(--ink2)}
+.seq b{font-weight:600;font-size:18px;line-height:1.25}
+.rules{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:14px;color:var(--ink2)}
+.pct{font:800 22px/1 var(--cond);color:var(--ink);background:var(--gold);padding:4px 8px 3px;border-radius:6px}
+.tap{padding:10px 20px 14px;font-size:13px;color:var(--ink2)}
+.answer{font:700 30px/1.08 var(--cond);margin:10px 0 14px}
+.dest{font-size:15px}
+.dest a,.opts a{color:var(--mat);font-weight:600}
+.opts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.opts li{font-size:15px}
+.stamp{position:absolute;top:56px;padding:6px 14px;border:4px solid;border-radius:10px;font:800 30px/1 var(--cond);opacity:0;pointer-events:none;z-index:5;background:rgba(255,255,255,.85)}
+.stamp.s-ok{left:18px;color:var(--ok);transform:rotate(-12deg)}
+.stamp.s-ko{right:18px;color:var(--red);transform:rotate(12deg)}
+.card.fly-r{transition:transform .38s ease-in,opacity .38s;transform:translateX(140%) rotate(22deg)!important;opacity:0}
+.card.fly-l{transition:transform .38s ease-in,opacity .38s;transform:translateX(-140%) rotate(-22deg)!important;opacity:0}
+.empty{border:2px dashed rgba(255,255,255,.25);border-radius:18px;padding:40px 24px;text-align:center;color:var(--mu)}
+.empty b{display:block;font:800 30px/1.05 var(--cond);color:#fff;margin-bottom:8px}
+
+.tag{display:inline-block;font:700 13px/1 var(--cond);padding:4px 7px 3px;border-radius:5px;margin-right:6px;color:#fff;vertical-align:2px;letter-spacing:.02em}
+.k-barrido{background:#12807a}.k-sumision{background:#c62f3a}.k-pase{background:#5b4fd6}.k-escape{background:#a87a06}.k-transicion{background:#2b6cb0}.k-derribo{background:#c2630f}.k-control{background:#55606e}
+.new{display:inline-block;font:700 12px/1 var(--cond);padding:3px 6px 2px;border-radius:4px;background:var(--ok);color:#fff;margin-left:6px;vertical-align:2px}
+.new.mine{background:var(--gold);color:var(--ink)}
+
+/* Controles bajo la carta */
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin:18px 0 10px}
+.ctl button{border:0;border-radius:14px;padding:14px 10px;font:700 20px/1 var(--cond);color:#fff;transition:transform .12s}
+.ctl button:active{transform:scale(.95)}
+.b-ko{background:var(--red)}.b-ok{background:var(--ok)}
+.b-flip{background:rgba(255,255,255,.12);width:56px}
+.deal-btn{width:100%;border:2px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:14px;padding:13px;font:700 20px/1 var(--cond)}
+
+/* Reloj */
+.clock{margin-top:18px;background:rgba(0,0,0,.28);border-radius:16px;padding:14px 16px 12px}
+.tbar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transition:background .3s}
+#tdisp{font:800 84px/1 var(--cond);text-align:center;margin:10px 0 6px;font-variant-numeric:tabular-nums;cursor:pointer}
+.clock.warn #tdisp{color:var(--gold);animation:pulse 1s infinite}
+.clock.warn .tbar i{background:var(--red)}
+.clock.end #tdisp{color:var(--red)}
+@keyframes pulse{50%{opacity:.55}}
+.trow{display:flex;gap:8px}
+.trow>*{flex:1}
+.trow .ghost{margin-top:0}
+.trow select,.trow button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:10px;padding:10px}
+.trow select option{color:#000}
+#tgo{background:var(--gi);color:var(--ink);font-weight:600}
+
+/* Ajustes */
+details.set{margin-top:14px;background:rgba(0,0,0,.2);border-radius:14px;padding:12px 14px}
+details.set summary{font:700 18px/1 var(--cond);list-style:none}
+details.set summary::-webkit-details-marker{display:none}
+details.set summary::after{content:'+';float:right}
+details.set[open] summary::after{content:'–'}
+.seg{display:flex;background:rgba(0,0,0,.25);border-radius:10px;padding:3px;margin-top:10px}
+.seg button{flex:1;border:0;background:none;color:var(--mu);padding:8px 4px;border-radius:8px;font:600 15px/1.1 var(--body)}
+.seg button.on{background:var(--gi);color:var(--ink)}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:10px 0 0;font-size:15px}
+.sw input{width:44px;height:26px;appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.2);border-radius:13px;position:relative;transition:background .2s;flex:0 0 auto;margin:0}
+.sw input::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{transform:translateX(18px)}
+.setl{font-size:13px;color:var(--mu);margin-top:12px}
+
+/* Árbol */
+.ladder{display:grid;gap:10px;margin-top:6px}
+.rung small{display:block;font-size:12px;color:var(--mu);margin-bottom:5px}
+.rung div{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;border-radius:999px;padding:8px 13px;background:rgba(255,255,255,.1);color:#fff;font:600 15px/1 var(--body)}
+.chip.on{background:var(--gi);color:var(--ink)}
+.side{display:flex;align-items:center;gap:10px;margin:22px 0 8px}
+.side h3{font:800 24px/1 var(--cond);margin:0}
+.side span{color:var(--mu);font-size:14px}
+.side button{margin-left:auto;border:0;background:var(--gold);color:var(--ink);border-radius:8px;padding:7px 10px;font:700 15px/1 var(--cond)}
+.tech{background:var(--gi);color:var(--ink);border-radius:12px;margin-bottom:8px;overflow:hidden;position:relative}
+.tech::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--belt)}
+.tech summary{padding:12px 14px 12px 18px;list-style:none;font-weight:600;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tech summary::-webkit-details-marker{display:none}
+.lv{margin-left:auto;display:flex;gap:3px}
+.lv i{width:5px;height:16px;background:#c9d0da;border-radius:1px}
+.lv i.f{background:var(--belt)}
+.tbody{padding:0 14px 12px 18px;font-size:15px;color:var(--ink2)}
+.tbody ul{margin:6px 0 0;padding-left:18px}
+.tbody li{margin:5px 0}
+.tbody a,.mine-c a{color:var(--mat);font-weight:600}
+.del{background:none;border:0;color:var(--red);font-size:14px;padding:8px 0 0;font-weight:600}
+
+/* Débiles */
+.wk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:rgba(0,0,0,.2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.wk b{font:700 19px/1.1 var(--cond)}
+.wk .bar{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.wk .bar i{display:block;height:100%;background:var(--red)}
+.wk button,.ghost{border:0;background:var(--gi);color:var(--ink);border-radius:8px;padding:7px 11px;font:700 15px/1 var(--cond)}
+.ghost{background:rgba(255,255,255,.12);color:#fff;margin-top:12px;padding:11px 14px}
+
+/* Añadir */
+textarea,.form input:not([type]),.form select{width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;font-size:16px}
+.form label{display:block;font-size:13px;color:var(--mu);margin-top:12px}
+.form label input,.form label select{margin-top:4px}
+.big{width:100%;border:0;border-radius:14px;padding:15px;background:var(--gold);color:var(--ink);font:800 21px/1 var(--cond);margin-top:10px}
+.big:disabled{opacity:.6}
+.big.go{background:var(--ok);color:#fff}
+.rxrow{display:grid;gap:6px;margin-top:8px;padding:10px;border-radius:12px;background:rgba(0,0,0,.2)}
+.rxrow select{background:var(--gi);color:var(--ink);border:0;border-radius:10px;padding:10px}
+.mine-c{background:var(--gi);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.mine-c .muted{color:var(--ink2)}
+details.man{margin-top:18px}
+details.man summary{font:700 18px/1 var(--cond);list-style:none}
+details.man summary::-webkit-details-marker{display:none}
+.chk{display:flex!important;align-items:center;gap:8px}
+.chk input{width:auto!important}
+
+/* Barra inferior */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(10,24,40,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;justify-content:center;padding:6px calc(8px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));z-index:10;border-top:1px solid rgba(255,255,255,.08)}
+nav.tabs div{display:flex;max-width:560px;width:100%}
+nav.tabs button{flex:1;border:0;background:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px/1 var(--body);padding:6px 0}
+nav.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:#fff}
+nav.tabs button.on svg{stroke:var(--gold)}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--gi);color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:90%;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:15;animation:flash .5s forwards}
+.flash.ok{background:radial-gradient(circle,rgba(47,158,99,.35),transparent 70%)}
+.flash.ko{background:radial-gradient(circle,rgba(214,51,63,.3),transparent 70%)}
+@keyframes flash{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><i></i>Árbol BJJ</div><div id="sync">Conectando…</div></header>
+
+<section id="gen">
+ <div class="stats"><div><b id="sN">0</b><span>rondas hoy</span></div><div><b id="sR">–</b><span>acierto</span></div><div><b id="sS">0</b><span>racha</span></div></div>
+ <div class="stage" id="stage"><div class="empty"><b>Sube al tatami</b>Pulsa «Nueva situación» y te repartimos la primera.</div></div>
+ <div class="ctl" id="ctl" hidden>
+  <button class="b-ko" id="bKo" aria-label="No lo conseguí">Fallé</button>
+  <button class="b-flip" id="bFlip" aria-label="Ver respuesta">↻</button>
+  <button class="b-ok" id="bOk" aria-label="Lo conseguí">Conseguido</button>
+ </div>
+ <button class="deal-btn" id="btnGen">Nueva situación</button>
+ <div class="clock" id="clock">
+  <div class="tbar"><i id="tbar"></i></div>
+  <div id="tdisp" title="Toca para iniciar o pausar">1:00</div>
+  <div class="trow">
+   <select id="dur" aria-label="Duración de la ronda"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="90">1:30</option><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
+   <button id="tgo">Iniciar</button>
+   <button id="trs">Reiniciar</button>
+  </div>
+ </div>
+ <details class="set">
+  <summary>Ajustes de la sesión</summary>
+  <div class="setl">Nivel</div>
+  <div class="seg" id="segL"><button data-v="1">Básico</button><button data-v="2">Intermedio</button><button data-v="3">Avanzado</button></div>
+  <div class="setl">Resistencia del rival</div>
+  <div class="seg" id="segM"><button data-v="50">Drill 50%</button><button data-v="75">Posicional 75%</button><button data-v="100">Compe 100%</button></div>
+  <label class="sw">Con kimono<input type="checkbox" id="gi"></label>
+  <label class="sw">Priorizar lo nuevo<input type="checkbox" id="prio"></label>
+  <label class="sw">Solo lo de mi academia<input type="checkbox" id="mine"></label>
+  <label class="sw">Encadenar ramas al acertar o fallar<input type="checkbox" id="chain"></label>
+  <label class="sw">Arrancar el reloj con cada carta<input type="checkbox" id="autoT"></label>
+ </details>
+</section>
+
+<section id="arbol" class="hidden">
+ <div class="ladder" id="ladder"></div>
+ <div id="tree"></div>
+</section>
+
+<section id="debil" class="hidden">
+ <h3 class="sec">Tus puntos débiles</h3>
+ <p class="muted">Cada fallo hace que esa posición salga más. Cada acierto la baja.</p>
+ <div id="weak"></div>
+ <button class="ghost" id="resetW">Reiniciar pesos</button>
+</section>
+
+<section id="add" class="hidden">
+ <div id="aiBox">
+  <h3 class="sec">¿Qué has aprendido hoy?</h3>
+  <p class="muted">Escríbelo o díctalo con el teclado. Claude lo convierte en técnicas y entran al momento en el generador.</p>
+  <textarea id="notes" rows="6" placeholder="Desde media guardia abajo: underhook, subir a dogfight y si mete whizzer, kimura. Después knee cut desde guardia abierta; si pone escudo de rodilla, cambiar a toreando."></textarea>
+  <input id="tok" type="password" placeholder="Contraseña de la app (la de api.php)" autocomplete="current-password" hidden style="width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;margin-top:8px">
+  <button class="big" id="aiGo">Convertir en técnicas</button>
+  <div id="aiOut"></div>
+ </div>
+ <details class="man" id="manual"><summary>+ Añadir a mano</summary>
+  <div class="form">
+   <label>Nombre<input id="fT" placeholder="Barrido de tijera"></label>
+   <label>Posición de inicio<select id="fP"></select></label>
+   <label>Tipo<select id="fK"><option value="barrido">Barrido</option><option value="sumision">Sumisión</option><option value="pase">Pase</option><option value="escape">Escape</option><option value="transicion">Transición</option><option value="derribo">Derribo</option><option value="control">Control</option></select></label>
+   <label>Nivel<select id="fL"><option value="1">Básico</option><option value="2">Intermedio</option><option value="3">Avanzado</option></select></label>
+   <label>Si sale bien, acabas en<select id="fTo"></select></label>
+   <label class="chk"><input type="checkbox" id="fG"> Solo con kimono</label>
+   <label>Reacciones del rival (opcional)</label>
+   <div id="fRx"></div>
+   <button class="ghost" id="fAddRx">+ Otra reacción</button>
+   <button class="big go" id="fSave">Guardar técnica</button>
+  </div>
+ </details>
+ <h3 class="sec">Técnicas de tu academia</h3>
+ <div id="mineList"></div>
+ <h3 class="sec">Copia de seguridad</h3>
+ <p class="muted">Guarda tus técnicas y tus puntos débiles, o pásalos a otro dispositivo.</p>
+ <div class="trow"><button class="ghost" id="bExp">Exportar</button><button class="ghost" id="bImp">Importar</button></div>
+ <div id="impBox" hidden>
+  <textarea id="impTxt" rows="4" placeholder="Pega aquí la copia" style="margin-top:10px"></textarea>
+  <input type="file" id="impFile" accept=".json,application/json" style="margin-top:8px;color:var(--mu)">
+  <button class="big go" id="impGo">Importar copia</button>
+ </div>
+</section>
+</div>
+
+<nav class="tabs"><div>
+ <button data-v="gen" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Entrenar</button>
+ <button data-v="arbol"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg>Árbol</button>
+ <button data-v="debil"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Débiles</button>
+ <button data-v="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir</button>
+</div></nav>
+<div id="toast" role="status"></div>
+
+<script>
+const POS = {
+ pie:{n:'De pie',r:{neutral:[
+  ['Single leg','derribo',1,'cien:arriba',[['Hace sprawl y mete peso','Cabeza fuera; cambia a doble pierna o corre la pierna','cien:arriba'],['Mete whizzer y salta a la pata coja','Pierna a tu cadera y trip por detrás de su pierna de apoyo','cien:arriba']]],
+  ['Doble pierna','derribo',1,'media:arriba',[['Sprawl profundo','Suelta, sube la cabeza y rodea hasta su espalda (go-behind)','tortuga:arriba'],['Te mete guillotina','Cabeza al lado del brazo, cae hacia ese lado y pasa','cien:arriba']]],
+  ['Tirar a guardia','transicion',1,'cerrada:abajo',[['Se aleja y no te deja cerrar','Siéntate, pies a sus caderas y juega guardia abierta','abierta:abajo']]],
+  ['Ouchi gari','derribo',2,'cerrada:arriba',[['Retira la pierna atacada','Encadena kouchi gari o single leg','cien:arriba']]],
+  ['Snap down a tortuga','transicion',2,'tortuga:arriba',[['Levanta la cabeza para recuperar postura','Front headlock y guillotina','fin']]]
+ ]}},
+ cerrada:{n:'Guardia cerrada',r:{abajo:[
+  ['Barrido de tijera','barrido',1,'montada:arriba',[['Hunde el peso hacia delante','Cambia a barrido de péndulo (flower sweep)','montada:arriba'],['Se pone de pie','Pasa a guardia abierta y controla tobillos','abierta:abajo']]],
+  ['Hip bump (barrido de cadera)','barrido',1,'montada:arriba',[['Apoya la mano atrás para frenar','Atrapa ese brazo: kimura','fin'],['Baja la cabeza para aguantar','Guillotina','fin']]],
+  ['Kimura','sumision',1,'fin',[['Se agarra su cinturón o su pierna','Hip bump rodando hacia ese lado','montada:arriba'],['Recupera la postura','Sube las piernas: triángulo','fin']]],
+  ['Triángulo','sumision',1,'fin',[['Postura y empuja tu rodilla','Saca ángulo y termina con armlock desde el triángulo','fin'],['Te apila (stack)','Gira la cadera a 90º o pasa a omoplata','fin']]],
+  ['Armlock desde guardia','sumision',1,'fin',[['Saca el brazo apilando','Cierra el triángulo','fin'],['Junta las manos','Pierna por delante de su cara: omoplata','fin']]],
+  ['Arm drag a la espalda','transicion',2,'espalda:arriba',[['Retira el brazo','Encadena hip bump o kimura','montada:arriba']]],
+  ['Omoplata','sumision',2,'fin',[['Rueda hacia delante','Síguele y termina arriba en cien kilos','cien:arriba'],['Postura y se aleja','Barrido de omoplata agarrando su cadera','cien:arriba']]],
+  ['Estrangulamiento cruzado de solapa','sumision',2,'fin',[['Se postura y se lleva tus codos','Suelta, rompe postura y encadena armlock','fin']],1]
+ ],arriba:[
+  ['Postura y abrir de pie','pase',1,'abierta:arriba',[['Ataca con armlock','Postura recta, codos dentro, retira el brazo atrapado','cerrada:arriba'],['Sube las piernas para triángulo','Ambos brazos dentro o ambos fuera, nunca uno y uno; aplasta la cadera','cerrada:arriba']]],
+  ['Abrir de rodillas (rodilla al centro)','pase',1,'media:arriba',[['Te tira el barrido de tijera','Base ancha, mano al suelo, cambia la rodilla','media:arriba'],['Te rompe la postura','Manos a su pecho o cadera, cabeza arriba, reinicia','cerrada:arriba']]],
+  ['Pase apilando (stack pass)','pase',2,'cien:arriba',[['Te encierra en triángulo','Postura, controla cadera y saca el brazo atrapado','cerrada:arriba']]]
+ ]}},
+ media:{n:'Media guardia',r:{abajo:[
+  ['Escudo de rodilla y recuperar guardia','escape',1,'cerrada:abajo',[['Crossface y aplasta','Frame en cuello y cadera, escapa la cadera','media:abajo'],['Intenta knee slice','Underhook profundo y sube a rodillas (dogfight)','espalda:arriba']]],
+  ['Underhook y dogfight','transicion',2,'espalda:arriba',[['Mete whizzer','Kimura sobre su brazo o barrido old school','cien:arriba'],['Te aplasta hacia atrás','Cambia a deep half o recupera guardia','media:abajo']]],
+  ['Barrido old school','barrido',2,'cien:arriba',[['Bloquea con la pierna libre','Levantada técnica o single leg','pie:neutral']]],
+  ['Deep half','barrido',3,'media:arriba',[['Pone la base atrás','Waiter sweep hacia el lado contrario','media:arriba']]]
+ ],arriba:[
+  ['Crossface + underhook, sacar la rodilla','pase',1,'cien:arriba',[['Recupera el underhook','Whizzer y cambio de cadera, reinicia el control','media:arriba'],['Pone escudo de rodilla','Knee slice por encima del escudo','cien:arriba']]],
+  ['Knee slice','pase',2,'cien:arriba',[['Te agarra con underhook profundo','Backstep o cambia de lado','media:arriba']]],
+  ['Kimura desde arriba','sumision',2,'fin',[['Se agarra el cinturón','Usa la kimura como palanca para pasar','cien:arriba']]],
+  ['Montada directa saltando la pierna','pase',2,'montada:arriba',[['Recupera la media','Crossface y repite','media:arriba']]]
+ ]}},
+ abierta:{n:'Guardia abierta',r:{abajo:[
+  ['Recuperar guardia cerrada','control',1,'cerrada:abajo',[['Te rodea (toreando)','Pies a caderas, escapa cadera y mete rodilla dentro','abierta:abajo']]],
+  ['Levantada técnica','transicion',1,'pie:neutral',[['Te empuja mientras te levantas','Mano atrás, base y distancia','pie:neutral']]],
+  ['Barrido de mariposa','barrido',2,'montada:arriba',[['Lleva el peso atrás','Sube a single leg o entra en guardia X','pie:neutral']]],
+  ['Triángulo desde guardia araña','sumision',2,'fin',[['Rompe un agarre de manga','Recupera araña o cambia a lazo','abierta:abajo']],1],
+  ['Barrido De La Riva','barrido',3,'cien:arriba',[['Libera la pierna','Recupera DLR o cambia a araña','abierta:abajo']]]
+ ],arriba:[
+  ['Toreando','pase',1,'cien:arriba',[['Te persigue con las piernas','Cambia de dirección (doble toreando)','cien:arriba'],['Te agarra el pantalón','Rompe agarres antes de pasar','abierta:arriba']]],
+  ['Knee cut','pase',2,'cien:arriba',[['Mete escudo de rodilla y underhook','Cambia a toreando hacia el otro lado','cien:arriba']]],
+  ['Over-under','pase',2,'cien:arriba',[['Gira hacia ti','Presión de hombro y camina hacia su cabeza','cien:arriba']]],
+  ['Leg drag','pase',3,'cien:arriba',[['Sube la rodilla para reguardar','Toma su espalda','espalda:arriba']]]
+ ]}},
+ cien:{n:'Cien kilos',r:{abajo:[
+  ['Frames + escape de cadera a guardia','escape',1,'abierta:abajo',[['Te monta','Escape codo-rodilla','montada:abajo'],['Pone rodilla en el vientre','Empuja la rodilla y escapa la cadera hacia fuera','cien:abajo']]],
+  ['Ir a rodillas con underhook','escape',2,'tortuga:abajo',[['Crossface profundo','Reframe y recupera guardia','abierta:abajo'],['Va a tu espalda','Single leg desde rodillas','pie:neutral']]]
+ ],arriba:[
+  ['Pasar a montada','control',1,'montada:arriba',[['Bloquea con la rodilla','Rodilla en el vientre y luego monta','montada:arriba']]],
+  ['Americana','sumision',1,'fin',[['Estira el brazo','Cambia a armlock','fin']]],
+  ['Kimura','sumision',1,'fin',[['Junta las manos','Usa la kimura para tomar la espalda','espalda:arriba']]],
+  ['Rodilla en el vientre → armlock','sumision',2,'fin',[['Empuja tu rodilla','Gira al armlock del brazo lejano','fin']]],
+  ['Estrangulamiento baseball bat','sumision',3,'fin',[['Gira hacia ti','Termina rodando por encima de su cabeza','fin']],1]
+ ]}},
+ montada:{n:'Montada',r:{abajo:[
+  ['Upa (puente y rodar)','escape',1,'cerrada:arriba',[['Abre las piernas para base','Escape codo-rodilla','media:abajo'],['Sube a montada alta','Codos dentro, protege brazos, upa cuando suba','montada:abajo']]],
+  ['Escape codo-rodilla','escape',1,'media:abajo',[['Aplasta tu rodilla','Upa hacia el lado contrario','cerrada:arriba']]]
+ ],arriba:[
+  ['Armlock (cruz)','sumision',1,'fin',[['Junta los brazos','Palanca para separarlos o cambia a triángulo de brazo','fin'],['Se gira para escapar','Toma la espalda','espalda:arriba']]],
+  ['Americana','sumision',1,'fin',[['Esconde el brazo','Sube a montada alta','montada:arriba']]],
+  ['Triángulo de brazo','sumision',2,'fin',[['Gira hacia ti','Baja al lado (cien) y aprieta','fin']]],
+  ['Montada alta / S-mount','control',2,'montada:arriba',[['Empuja tu codo','Armlock desde S-mount','fin']]],
+  ['Estrangulamiento cruzado de solapa','sumision',2,'fin',[['Hace upa','Base con la mano libre y mantén','montada:arriba']],1]
+ ]}},
+ espalda:{n:'Espalda',r:{abajo:[
+  ['Defensa de manos + escape al lado del gancho de abajo','escape',1,'media:abajo',[['Cambia el seatbelt','Dos manos al brazo que estrangula, hombros abajo','espalda:abajo'],['Pone body triangle','Cruza el tobillo por encima y rompe con presión','espalda:abajo']]],
+  ['Quitar gancho y girar','escape',2,'cerrada:arriba',[['Te sube a montada','Escape codo-rodilla','montada:abajo']]]
+ ],arriba:[
+  ['Mata león','sumision',1,'fin',[['Esconde la barbilla','Short choke o ataca el brazo','fin'],['Te pelea la mano','Cambia de mano o pasa a armlock','fin']]],
+  ['Bow and arrow','sumision',2,'fin',[['Defiende el cuello','Armlock desde la espalda','fin']],1],
+  ['Remontar cuando escapa','control',2,'montada:arriba',[['Saca los ganchos','Pasa a montada','montada:arriba']]]
+ ]}},
+ tortuga:{n:'Tortuga',r:{abajo:[
+  ['Codos a rodillas, defender ganchos','escape',1,'tortuga:abajo',[['Mete seatbelt','Baja el hombro hacia el lado contrario','media:abajo']]],
+  ['Single leg desde rodillas','derribo',1,'cien:arriba',[['Sprawl','Recupera guardia','abierta:abajo']]],
+  ['Sit-out / Granby a guardia','escape',2,'abierta:abajo',[['Sigue tu cabeza','Granby roll al otro lado','abierta:abajo']]]
+ ],arriba:[
+  ['Seatbelt y ganchos','control',1,'espalda:arriba',[['Cierra los codos','Clock choke (kimono) o rueda','espalda:arriba'],['Hace granby','Síguele y estabiliza en cien kilos','cien:arriba']]],
+  ['Clock choke','sumision',2,'fin',[['Se levanta','Toma la espalda de pie','espalda:arriba']],1],
+  ['Crucifijo','control',3,'fin',[['Libera el brazo','Seatbelt y espalda','espalda:arriba']]]
+ ]}}
+};
+const OBJ={'pie:neutral':'Llevarlo al suelo con ventaja','cerrada:abajo':'Barrer o someter','cerrada:arriba':'Abrir y pasar la guardia','media:abajo':'Barrer, ir a la espalda o recuperar guardia','media:arriba':'Pasar a cien kilos o montada','abierta:abajo':'Barrer, someter o levantarte','abierta:arriba':'Pasar la guardia','cien:abajo':'Escapar a guardia','cien:arriba':'Someter o montar','montada:abajo':'Escapar','montada:arriba':'Someter sin perder la montada','espalda:abajo':'Defender el cuello y escapar','espalda:arriba':'Terminar','tortuga:abajo':'Recuperar guardia o derribar','tortuga:arriba':'Tomar la espalda'};
+const RULES=['Si lo consigues, cambiad de rol','El rival gana si escapa o pasa','Sin agarres de kimono','Tres intentos seguidos sin descanso','Solo vale una técnica que no domines','Empezad con el agarre del rival ya puesto',''];
+const ROL={abajo:'ABAJO',arriba:'ARRIBA',neutral:'DE PIE'};
+
+const ROLW={abajo:'Abajo',arriba:'Arriba',neutral:'De pie'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let W={},cur=null,cfg={lvl:2,mode:75,gi:true,prio:true,mine:false,chain:true,autoT:true},CUSTOM=[];
+try{const s=JSON.parse(localStorage.getItem('bjj-arbol-v1')||'{}');W=s.W||{};Object.assign(cfg,s.cfg||{});CUSTOM=s.C||[]}catch(e){}
+const today=new Date().toDateString();let S={d:today,n:0,ok:0,st:0};
+try{const s=JSON.parse(localStorage.getItem('bjj-ses')||'null');if(s&&s.d===today)S=s}catch(e){}
+function saveS(){try{localStorage.setItem('bjj-ses',JSON.stringify(S))}catch(e){}}
+function renderStats(b){$('#sN').textContent=S.n;$('#sR').textContent=S.n?Math.round(S.ok/S.n*100)+'%':'–';$('#sS').textContent=S.st;if(b){const e=$(b);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
+
+// --- Almacenamiento: nube (db privada del usuario) con copia local ---
+let db=null,perfil=null,tecCol=null,saveT=null,saving=false,pending=false,SAMPLE=null;
+function local(){try{localStorage.setItem('bjj-arbol-v1',JSON.stringify({W,cfg,C:db?[]:CUSTOM}))}catch(e){}}
+function save(){local();if(!perfil)return;clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+async function flush(){if(saving){pending=true;return}saving=true;try{await perfil.set({W,cfg})}catch(e){}saving=false;if(pending){pending=false;flush()}}
+function setSync(t){$('#sync').textContent=t}
+function noAI(){$('#aiBox').classList.add('hidden');$('#manual').open=true}
+(async()=>{
+ if(!window.claude||!claude.use){setSync('Guardado en este móvil');noAI();detectApi();regSW();return}
+ try{
+  const [u,d]=await Promise.all([claude.use('user'),claude.use('db')]);
+  const uid=u&&await u.id();
+  if(d&&uid){
+   db=d;perfil=db.doc('data/users/'+uid+'/perfil');tecCol=perfil.collection('tecnicas');
+   const legacy=CUSTOM.slice();let first=true;
+   const to=setTimeout(()=>setSync('Sin conexión: copia local'),10000);
+   perfil.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(to);
+    if(s.exists){const v=s.data();if(!s.metadata.hasPendingWrites){W=Object.assign({},v.W||{});Object.assign(cfg,v.cfg||{});applyCfg()}}
+    else if(first&&Object.keys(W).length)flush();
+    first=false;renderWeak();setSync('Sincronizado')},e=>setSync('Sin conexión: copia local'));
+   tecCol.onSnapshot(q=>{CUSTOM=q.docs.map(x=>Object.assign({id:x.id},x.data()));renderAll()},e=>{});
+   for(const c of legacy){const o=Object.assign({},c);delete o.id;try{await tecCol.doc(c.id).set(o)}catch(e){}}
+   local();
+  }else setSync('Guardado en este dispositivo');
+ }catch(e){setSync('Guardado en este dispositivo')}
+ try{SAMPLE=await claude.use('sample')}catch(e){}
+ if(!SAMPLE)noAI();
+})();
+
+// --- Ajustes ---
+function seg(id,key){const el=$(id);el.querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg[key]=+b.dataset.v;save();applyCfg();renderAll()})}
+seg('#segL','lvl');seg('#segM','mode');
+function applyCfg(){
+ $('#segL').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.lvl));
+ $('#segM').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.mode));
+ ['gi','prio','mine','chain','autoT'].forEach(id=>$('#'+id).checked=!!cfg[id]);
+}
+['gi','prio','mine','chain','autoT'].forEach(id=>$('#'+id).onchange=e=>{cfg[id]=e.target.checked;save();renderAll()});
+applyCfg();
+function renderAll(){renderTree();renderWeak();renderMine()}
+
+// --- Técnicas ---
+const RECENT=21*864e5;
+const isNew=a=>a[6]&&Date.now()-(a[6].ts||0)<RECENT;
+const mineActs=(p,r)=>CUSTOM.filter(c=>c.p===p&&c.r===r).map(c=>[c.t,c.k,+c.l||1,c.to||'fin',(c.rx||[]).map(o=>[o.x,o.s,o.to||'fin']),c.g?1:0,{id:c.id,ts:c.ts}]);
+const acts=(p,r)=>{const all=(cfg.mine?[]:(POS[p].r[r]||[])).concat(mineActs(p,r));return all.filter(a=>a[2]<=cfg.lvl&&(cfg.gi||!a[5]))};
+const keys=()=>{const k=[];for(const p in POS)for(const r in POS[p].r)if(acts(p,r).length)k.push(p+':'+r);return k};
+const lab=k=>{const[p,r]=k.split(':');return r==='neutral'?POS[p].n:POS[p].n+' '+ROLW[r].toLowerCase()};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const KN={sumision:'Sumisión',transicion:'Transición',barrido:'Barrido',pase:'Pase',escape:'Escape',derribo:'Derribo',control:'Control'};
+const tag=k=>`<span class="tag k-${esc(k)}">${KN[k]||esc(k)}</span>`;
+const NB=a=>(a[6]?'<span class="new mine">Tatami</span>':'')+(isNew(a)?'<span class="new">Nueva</span>':'');
+const validTo=t=>t==='fin'||(typeof t==='string'&&t.includes(':')&&!!POS[t.split(':')[0]]&&POS[t.split(':')[0]].r[t.split(':')[1]]!==undefined);
+const goTo=t=>!validTo(t)||t==='fin'?'<b>finalización</b>':`<a class="go" href="#" data-k="${t}">${lab(t)}</a>`;
+const stripes=n=>'<i></i>'.repeat(n||0);
+const wPick=(arr,wf)=>{let t=0;const w=arr.map(x=>{const v=wf(x);t+=v;return v});let x=Math.random()*t;for(let i=0;i<arr.length;i++){x-=w[i];if(x<=0)return arr[i]}return arr[0]};
+function pickKey(){return wPick(keys(),k=>{let v=W[k]||1;if(cfg.prio){const[p,r]=k.split(':');v*=1+acts(p,r).filter(isNew).length}return v})}
+
+// --- Generador / carta ---
+function gen(force){
+ const st=$('#stage');
+ if(!keys().length){st.innerHTML='<div class="empty"><b>No hay técnicas con estos ajustes</b>Añade las de tu academia o desactiva «Solo lo de mi academia».</div>';$('#ctl').hidden=true;return}
+ const k=force&&keys().includes(force)?force:pickKey();const[p,r]=k.split(':');const A=acts(p,r);
+ const withRx=A.filter(x=>x[4].length);
+ const chain=withRx.length&&Math.random()<.65;const a=chain?wPick(withRx,x=>cfg.prio&&isNew(x)?4:1):null;const rx=a?rnd(a[4]):null;
+ cur={k,a,rx,done:false};
+ const rule=rnd(RULES);
+ const front=`<div class="belt"><span class="tip">${stripes(a?a[2]:0)}</span></div><div class="fb">
+  <span class="role ${r}">${ROLW[r]}</span>
+  <h2>${POS[p].n}</h2><p class="obj">${OBJ[k]}</p>
+  <div class="seq">${chain?`<div><small>Buscas</small><b>${tag(a[1])}${esc(a[0])}${NB(a)}</b></div><div class="opp"><small>Y el rival</small><b>${esc(rx[0])}</b></div>`:`<div class="opp"><small>Arranque libre</small><b>El rival reacciona como quiera</b></div>`}</div>
+  <div class="rules"><span class="pct">${cfg.mode}%</span><span>${rule||'Sin regla extra'}</span></div>
+ </div><div class="tap">Toca la carta para ver la respuesta</div>`;
+ const back=`<div class="belt"><span class="tip"></span></div><div class="fb">
+  <span class="role ${r}">${chain?'La respuesta':'Tus opciones'}</span>
+  ${chain?`<p class="answer">${esc(rx[1])}</p><div class="dest">Te lleva a ${goTo(rx[2])}</div>`:`<ul class="opts">${A.map(x=>`<li>${tag(x[1])}${esc(x[0])}${NB(x)}<br><span style="color:var(--ink2);font-size:14px">acabas en ${goTo(x[3])}</span></li>`).join('')}</ul>`}
+ </div><div class="tap">Desliza a la derecha si lo conseguiste, a la izquierda si no</div>`;
+ st.innerHTML=`<div class="card deal" id="card"><div class="stamp s-ok">Conseguido</div><div class="stamp s-ko">Fallado</div><div class="flip"><div class="face front">${front}</div><div class="face back">${back}</div></div></div>`;
+ $('#ctl').hidden=false;
+ bindCard($('#card'));
+ if(cfg.autoT)tStart(true);
+}
+function flipCard(){const c=$('#card');if(c)c.classList.toggle('flipped')}
+function bindCard(c){
+ let x0=null,dx=0,moved=false,id=null;
+ const sOk=c.querySelector('.s-ok'),sKo=c.querySelector('.s-ko');
+ c.addEventListener('pointerdown',e=>{if(cur.done)return;x0=e.clientX;dx=0;moved=false;id=e.pointerId});
+ c.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;if(Math.abs(dx)>8){moved=true;c.style.transition='none';c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;sOk.style.opacity=Math.max(0,dx/110);sKo.style.opacity=Math.max(0,-dx/110)}});
+ const end=e=>{if(x0===null)return;x0=null;
+  if(moved&&Math.abs(dx)>95){mark(dx>0);return}
+  c.style.transition='transform .3s';c.style.transform='';sOk.style.opacity=0;sKo.style.opacity=0;
+  if(!moved&&!e.target.closest('a'))flipCard()};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',()=>{x0=null;c.style.transform='';sOk.style.opacity=0;sKo.style.opacity=0});
+}
+function mark(ok){
+ if(!cur||cur.done)return;cur.done=true;
+ W[cur.k]=Math.min(6,Math.max(.5,(W[cur.k]||1)+(ok?-.5:1)));save();renderWeak();
+ S.n++;if(ok){S.ok++;S.st++}else S.st=0;saveS();renderStats(ok?'#sS':'#sN');
+ const c=$('#card');c.querySelector(ok?'.s-ok':'.s-ko').style.opacity=1;
+ c.classList.add(ok?'fly-r':'fly-l');
+ const f=document.createElement('div');f.className='flash '+(ok?'ok':'ko');document.body.appendChild(f);setTimeout(()=>f.remove(),600);
+ try{navigator.vibrate&&navigator.vibrate(ok?40:[30,60,30])}catch(e){}
+ const next=cfg.chain&&cur.rx&&cur.rx[2]!=='fin'&&validTo(cur.rx[2])?cur.rx[2]:null;
+ setTimeout(()=>gen(next),400);
+}
+$('#bOk').onclick=()=>mark(true);$('#bKo').onclick=()=>mark(false);$('#bFlip').onclick=flipCard;
+$('#btnGen').onclick=()=>gen();
+document.addEventListener('click',e=>{const g=e.target.closest('a.go');if(!g)return;e.preventDefault();e.stopPropagation();const k=g.dataset.k;
+ if(!$('#arbol').classList.contains('hidden')){showPos(k.split(':')[0]);return}view('gen');gen(k)});
+
+// --- Árbol ---
+const RUNGS=[['Inicio del combate',['pie']],['Guardias',['cerrada','media','abierta']],['Posiciones dominantes',['cien','montada','espalda','tortuga']]];
+let selP='cerrada';
+function renderTree(){
+ $('#ladder').innerHTML=RUNGS.map(([t,ps])=>`<div class="rung"><small>${t}</small><div>${ps.map(p=>`<button class="chip ${p===selP?'on':''}" data-p="${p}">${POS[p].n}</button>`).join('')}</div></div>`).join('');
+ $('#ladder').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>showPos(b.dataset.p));
+ let h='';
+ for(const r in POS[selP].r){const A=acts(selP,r);if(!A.length)continue;
+  h+=`<div class="side"><h3>${ROLW[r]}</h3><span>${OBJ[selP+':'+r]}</span><button data-g="${selP}:${r}">Entrenar</button></div>`;
+  h+=A.map(a=>`<details class="tech"><summary>${tag(a[1])}${esc(a[0])}${NB(a)}${a[5]?'<span class="new" style="background:#55606e">Kimono</span>':''}<span class="lv" title="Nivel ${a[2]}">${[1,2,3].map(n=>`<i class="${n<=a[2]?'f':''}"></i>`).join('')}</span></summary>
+   <div class="tbody">Si sale, acabas en ${goTo(a[3])}${a[4].length?`<ul>${a[4].map(x=>`<li>Si ${esc(String(x[0]).charAt(0).toLowerCase()+String(x[0]).slice(1))}: ${esc(x[1])} (${goTo(x[2])})</li>`).join('')}</ul>`:''}
+   ${a[6]?`<button class="del" data-del="${esc(a[6].id)}">Borrar técnica</button>`:''}</div></details>`).join('');
+ }
+ $('#tree').innerHTML=h||'<p class="muted" style="margin-top:20px">No hay técnicas de esta posición con tus ajustes.</p>';
+ $('#tree').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{view('gen');gen(b.dataset.g)});
+}
+function showPos(p){selP=p;renderTree();window.scrollTo({top:0,behavior:'smooth'})}
+
+// --- Débiles ---
+function renderWeak(){
+ const ks=Object.keys(W).filter(k=>W[k]>1&&validTo(k)).sort((a,b)=>W[b]-W[a]);
+ $('#weak').innerHTML=ks.length?ks.map(k=>`<div class="wk"><b>${lab(k)}</b><button data-g="${k}">Entrenar</button><div class="bar"><i style="width:${Math.min(100,(W[k]-1)/5*100)}%"></i></div></div>`).join(''):'<div class="empty" style="padding:28px"><b>Sin fallos todavía</b>Cuando marques un fallo, la posición aparecerá aquí.</div>';
+ $('#weak').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{view('gen');gen(b.dataset.g)});
+}
+$('#resetW').onclick=()=>{W={};save();renderWeak()};
+
+function view(v){document.querySelectorAll('.app>section').forEach(s=>s.classList.toggle('hidden',s.id!==v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+
+// --- Técnicas propias ---
+const KINDS=Object.keys(KN);
+const KEYS_ALL=()=>{const k=[];for(const p in POS)for(const r in POS[p].r)k.push(p+':'+r);return k};
+function fillDest(sel,withFin){sel.innerHTML=(withFin?'<option value="fin">Finalización</option>':'')+KEYS_ALL().map(k=>`<option value="${k}">${lab(k)}</option>`).join('')}
+function toast(t){const d=$('#toast');d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',2600)}
+function clean(o){if(!o||typeof o!=='object')return null;const p=String(o.p||''),r=String(o.r||'');if(!POS[p]||!POS[p].r[r])return null;const t=String(o.t||'').trim().slice(0,80);if(!t)return null;const k=KINDS.includes(o.k)?o.k:'transicion';const l=Math.min(3,Math.max(1,parseInt(o.l)||1));const to=validTo(o.to)?o.to:(k==='sumision'?'fin':p+':'+r);const rx=(Array.isArray(o.rx)?o.rx:[]).slice(0,4).map(x=>({x:String(x&&x.x||'').trim().slice(0,140),s:String(x&&x.s||'').trim().slice(0,160),to:validTo(x&&x.to)?x.to:'fin'})).filter(x=>x.x&&x.s);return{p,r,t,k,l,g:!!o.g,to,rx}}
+async function addTec(o){const ts0=o&&+o.ts||0;o=clean(o);if(!o)return false;o.ts=ts0&&ts0<=Date.now()?ts0:Date.now();
+ if(tecCol){try{await tecCol.doc().set(o);return true}catch(e){toast(e&&e.code==='quota_exceeded'?'Espacio lleno: borra alguna técnica':'No se pudo guardar. Inténtalo otra vez');return false}}
+ o.id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);CUSTOM.push(o);local();renderAll();return true}
+async function delTec(id){if(tecCol){try{await tecCol.doc(id).delete()}catch(e){toast('No se pudo borrar')}}else{CUSTOM=CUSTOM.filter(c=>c.id!==id);local();renderAll()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();if(b.dataset.arm){delTec(b.dataset.del);return}b.dataset.arm=1;const t=b.textContent;b.textContent='Toca otra vez para borrar';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent=t}},3000)});
+function renderMine(){const L=CUSTOM.filter(c=>validTo(c.p+':'+c.r)).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ $('#mineList').innerHTML=L.length?L.map(c=>`<div class="mine-c">${tag(c.k)}<b>${esc(c.t)}</b>${Date.now()-(c.ts||0)<RECENT?'<span class="new">Nueva</span>':''}<div class="muted" style="margin-top:4px">Desde ${lab(c.p+':'+c.r)}, acabas en ${goTo(c.to)}. Añadida el ${new Date(c.ts||0).toLocaleDateString('es-ES')}${(c.rx||[]).length?', con '+c.rx.length+(c.rx.length>1?' reacciones':' reacción'):''}.</div><button class="del" data-del="${esc(c.id)}">Borrar</button></div>`).join(''):'<div class="empty" style="padding:28px"><b>Aún no hay técnicas tuyas</b>Escribe arriba lo que viste en la última clase.</div>'}
+fillDest($('#fP'),false);fillDest($('#fTo'),true);
+function addRxRow(){const d=document.createElement('div');d.className='rxrow';d.innerHTML='<input class="rx-x" placeholder="Si el rival… (ej: hunde la base)"><input class="rx-s" placeholder="Tú… (ej: barrido de péndulo)"><select class="rx-to" aria-label="Dónde acabas"></select>';fillDest(d.querySelector('.rx-to'),true);d.querySelectorAll('input').forEach(i=>i.style.cssText='width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:10px;padding:10px');$('#fRx').appendChild(d)}
+$('#fAddRx').onclick=addRxRow;addRxRow();
+$('#fSave').onclick=async()=>{const t=$('#fT').value.trim();if(!t){$('#fT').focus();return}const[p,r]=$('#fP').value.split(':');
+ const rx=[...document.querySelectorAll('#fRx .rxrow')].map(d=>({x:d.querySelector('.rx-x').value,s:d.querySelector('.rx-s').value,to:d.querySelector('.rx-to').value}));
+ if(await addTec({p,r,t,k:$('#fK').value,l:+$('#fL').value,g:$('#fG').checked,to:$('#fTo').value,rx})){$('#fT').value='';$('#fRx').innerHTML='';addRxRow();toast('Técnica guardada en el árbol')}};
+let PREV=[];
+const PROMPT=n=>`Eres un entrenador de jiu-jitsu brasileño. Convierte estas notas de clase en técnicas para un árbol de juego.
+Devuelve SOLO un array JSON, sin texto alrededor. Cada elemento:
+{"p":posición,"r":rol,"t":"nombre corto en español","k":tipo,"l":nivel 1|2|3,"g":true si solo funciona con kimono,"to":destino,"rx":[{"x":"reacción del rival","s":"respuesta correcta","to":destino}]}
+Posiciones y roles válidos (p:[r]): pie:[neutral]; cerrada:[abajo,arriba]; media:[abajo,arriba]; abierta:[abajo,arriba] (incluye mariposa, araña, lazo, De La Riva, X); cien:[abajo,arriba] (incluye rodilla en el vientre y norte-sur); montada:[abajo,arriba]; espalda:[abajo,arriba]; tortuga:[abajo,arriba].
+"abajo"/"arriba" es el practicante. Tipos k: barrido, sumision, pase, escape, transicion, derribo, control.
+"to" es "posicion:rol" donde queda el practicante si sale bien (ej. "montada:arriba"), o "fin" si es una sumisión.
+rx: 1 a 3 reacciones típicas del rival con la respuesta; usa las de las notas y, si no hay, las más estándar.
+Si las notas describen una cadena (técnica → reacción → otra técnica), ponla como reacción de la primera. Crea una técnica por cada técnica enseñada, sin inventar otras. Nivel 1 = fundamento, 2 = intermedio, 3 = avanzado.
+Notas:
+"""${n}"""`;
+function renderPrev(){
+ if(!PREV.length){$('#aiOut').innerHTML='<p class="muted">No he sacado técnicas de esas notas. Nombra la posición y la técnica, por ejemplo «desde montada arriba, armlock».</p>';return}
+ $('#aiOut').innerHTML='<h3 class="sec">Revisa antes de guardar</h3>'+PREV.map((c,i)=>`<div class="mine-c">${tag(c.k)}<b>${esc(c.t)}</b><div class="muted" style="margin-top:4px">Desde ${lab(c.p+':'+c.r)}, acabas en ${c.to==='fin'?'finalización':lab(c.to)}. Nivel ${c.l}${c.g?', solo con kimono':''}.</div>${c.rx.length?`<ul style="margin:6px 0 0;padding-left:18px;font-size:15px">${c.rx.map(x=>`<li>Si ${esc(x.x)}: ${esc(x.s)}</li>`).join('')}</ul>`:''}<button class="del" data-rm="${i}">Quitar</button></div>`).join('')+`<button class="big go" id="savePrev">Guardar ${PREV.length} ${PREV.length>1?'técnicas':'técnica'}</button>`;
+ $('#aiOut').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{PREV.splice(+b.dataset.rm,1);renderPrev()});
+ $('#savePrev').onclick=async()=>{$('#savePrev').disabled=true;let ok=0;for(const c of PREV)if(await addTec(c))ok++;PREV=[];$('#aiOut').innerHTML='';$('#notes').value='';toast(ok+(ok===1?' técnica guardada':' técnicas guardadas')+' en el árbol')};
+}
+$('#aiGo').onclick=async()=>{const n=$('#notes').value.trim();if(!n){$('#notes').focus();return}if(!SAMPLE&&!API)return;
+ if(!SAMPLE&&!getTok()){$('#tok').hidden=false;$('#tok').focus();return}
+ const b=$('#aiGo');b.disabled=true;b.textContent='Analizando la clase…';$('#aiOut').innerHTML='';
+ try{const v=SAMPLE?await SAMPLE.json(PROMPT(n),{modelTier:'default'}):await apiConvert(n);const arr=Array.isArray(v)?v:(v&&Array.isArray(v.tecnicas)?v.tecnicas:[]);PREV=arr.map(clean).filter(Boolean);renderPrev()}
+ catch(e){const c=e&&e.code;$('#aiOut').innerHTML=`<p class="muted">${c==='token'?'La contraseña de la app no es correcta. Escríbela otra vez.':c==='not_granted'?'Sin permiso para usar Claude aquí. Añádelas a mano abajo.':c==='rate_limited'?'Demasiadas peticiones seguidas. Espera un minuto y vuelve a intentarlo.':'No se pudo procesar. Vuelve a intentarlo o añádelas a mano.'}</p>`;if(c==='not_granted')$('#manual').open=true;if(c==='token'){try{localStorage.removeItem('bjj-token')}catch(_){}$('#tok').value='';$('#tok').hidden=false}}
+ b.disabled=false;b.textContent='Convertir en técnicas'};
+
+
+// --- Versión alojada: IA vía api.php, instalación y copias ---
+let API=false;
+function getTok(){const v=$('#tok').value.trim();if(v){try{localStorage.setItem('bjj-token',v)}catch(e){}return v}try{return localStorage.getItem('bjj-token')||''}catch(e){return ''}}
+async function detectApi(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('api.php',{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.configured){API=true;$('#aiBox').classList.remove('hidden');$('#manual').open=false;if(!getTok())$('#tok').hidden=false}}catch(e){}}
+async function apiConvert(n){const r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':getTok()},body:JSON.stringify({notes:n})});
+ if(r.status===401)throw{code:'token'};if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{code:'api'};
+ const j=await r.json();const s=String(j.text||'');const a=s.indexOf('['),b=s.lastIndexOf(']');if(a<0||b<a)return[];return JSON.parse(s.slice(a,b+1))}
+function regSW(){try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+const inClaude=()=>!!(window.claude&&claude.use);
+$('#bExp').onclick=async()=>{const data=JSON.stringify({app:'arbol-bjj',v:1,fecha:new Date().toISOString(),W,cfg,C:CUSTOM.map(c=>{const o=Object.assign({},c);delete o.id;return o})});
+ if(!inClaude()){try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='arbol-bjj-copia-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Copia descargada');return}catch(e){}}
+ try{await navigator.clipboard.writeText(data);toast('Copia en el portapapeles. Pégala en la otra app')}catch(e){$('#impBox').hidden=false;$('#impTxt').value=data;$('#impTxt').select();toast('Copia el texto del recuadro')}};
+$('#bImp').onclick=()=>{$('#impBox').hidden=!$('#impBox').hidden;$('#impTxt').value=''};
+$('#impFile').onchange=async e=>{const f=e.target.files[0];if(f)$('#impTxt').value=await f.text()};
+$('#impGo').onclick=async()=>{let d;try{d=JSON.parse($('#impTxt').value)}catch(e){toast('El texto no es una copia válida');return}
+ if(!d||d.app!=='arbol-bjj'){toast('El texto no es una copia de Árbol BJJ');return}
+ const seen=new Set(CUSTOM.map(c=>c.p+'|'+c.r+'|'+String(c.t).toLowerCase()));let n=0;
+ for(const c of (Array.isArray(d.C)?d.C:[])){const key=c.p+'|'+c.r+'|'+String(c.t).toLowerCase();if(seen.has(key))continue;seen.add(key);const ts=c.ts;if(await addTec(c)){n++}}
+ if(d.W&&typeof d.W==='object')for(const k in d.W)if(validTo(k)&&typeof d.W[k]==='number')W[k]=Math.max(W[k]||1,d.W[k]);
+ save();renderAll();$('#impBox').hidden=true;toast(n+(n===1?' técnica importada':' técnicas importadas'))};
+
+// --- Reloj ---
+let end=0,left=60,total=60,iv=null,ac=null,warned=false;
+function show(s){const c=Math.ceil(s);$('#tdisp').textContent=Math.floor(c/60)+':'+String(c%60).padStart(2,'0');$('#tbar').style.transform=`scaleX(${total?s/total:1})`;const k=$('#clock');k.classList.toggle('warn',c>0&&c<=10&&!!iv);k.classList.toggle('end',c===0)}
+function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.value=.25;o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function tick(){left=Math.max(0,(end-Date.now())/1000);show(left);if(left<=10&&!warned){warned=true;beep(660,.15)}if(left<=0){clearInterval(iv);iv=null;show(0);beep(880,.6);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}$('#tgo').textContent='Iniciar'}}
+function tStart(reset){if(reset){clearInterval(iv);iv=null;total=left=+$('#dur').value}if(iv)return;if(left<=0)total=left=+$('#dur').value;warned=left<=10;end=Date.now()+left*1000;beep(520,.12);iv=setInterval(tick,100);$('#tgo').textContent='Pausa'}
+function tPause(){clearInterval(iv);iv=null;show(left);$('#tgo').textContent='Seguir'}
+const tToggle=()=>iv?tPause():tStart(false);
+$('#tgo').onclick=tToggle;$('#tdisp').onclick=tToggle;
+$('#trs').onclick=()=>{clearInterval(iv);iv=null;total=left=+$('#dur').value;show(left);$('#tgo').textContent='Iniciar'};
+$('#dur').onchange=()=>{if(!iv){total=left=+$('#dur').value;show(left)}};
+show(60);renderStats();renderAll();
+</script>
+</body>
+</html>
