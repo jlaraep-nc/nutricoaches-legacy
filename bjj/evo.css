@@ -1,0 +1,43 @@
+.evo-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 4px}
+.evo-sum div{background:rgba(0,0,0,.22);border-radius:10px;padding:9px 4px;text-align:center}
+.evo-sum b{display:block;font:800 26px/1 var(--cond)}.evo-sum span{font-size:11px;color:var(--mu)}
+.stg{display:inline-block;font:700 12px/1 var(--cond);padding:3px 6px 2px;border-radius:4px;background:#d4dae3;color:#27303d;margin-left:6px}
+.stg.s1{background:#cfe0f5;color:#173f70}.stg.s2{background:#d8cff7;color:#3b2b86}.stg.s3{background:#f6dfae;color:#5e4100}.stg.s4{background:#c9ecd7;color:#0f5130}
+.due{background:var(--red);color:#fff}
+.row{background:var(--gi);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.row>div{flex:1;min-width:0}.row small{display:block;color:var(--ink2);font-size:14px}
+.row button,.mini{border:0;background:var(--gold);color:var(--ink);border-radius:8px;padding:9px 12px;font:700 15px/1 var(--cond)}
+details.route{background:rgba(0,0,0,.2);border-radius:12px;margin-bottom:8px;padding:12px 14px}
+details.route summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+details.route summary::-webkit-details-marker{display:none}
+details.route summary b{font:700 19px/1.1 var(--cond)}
+.meter{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.meter i{display:block;height:100%;background:var(--gold)}
+.lvh{font:700 15px/1 var(--cond);color:var(--mu);margin:14px 0 6px}
+.tl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 0;border-top:1px solid rgba(255,255,255,.1);width:100%;background:none;border-width:1px 0 0;color:#fff;text-align:left}
+.tl .stg{margin-left:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{border:1px solid #b9c2cf;background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px;font:600 14px/1 var(--body)}
+.acts button.on{background:var(--ink);color:#fff}
+.evid{margin:8px 0 0;font-size:14px}
+.tbody input.f,.tbody textarea.f{width:100%;background:#fff;color:var(--ink);border:1px solid #b9c2cf;border-radius:8px;padding:9px;margin-top:8px;font-size:16px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.filters input{grid-column:1/-1}
+.filters input,.filters select,.form input,.form textarea{width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;font-size:16px}
+.form input[type=checkbox]{width:auto;padding:0}
+.weeks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:90px;margin-top:6px}
+.weeks div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--mu)}
+.weeks i{display:block;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pick button{border:0;border-radius:999px;background:var(--gi);color:var(--ink);padding:8px 11px;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog.sheet{border:0;border-radius:18px;background:var(--gi);color:var(--ink);padding:18px;width:min(92vw,460px);max-height:80vh;overflow:auto}
+dialog.sheet::backdrop{background:rgba(4,14,28,.7)}
+dialog.sheet h3{font:800 26px/1 var(--cond);margin:0 0 12px}
+dialog.sheet button{display:block;width:100%;text-align:left;border:1px solid #b9c2cf;background:#fff;color:var(--ink);border-radius:10px;padding:12px;margin-top:8px}
+
+.vid{margin-top:10px;display:grid;gap:6px}
+.vid small{opacity:.75;line-height:1.35;overflow-wrap:anywhere}
+.vplay{min-height:44px;width:100%;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:600 16px Barlow,sans-serif;cursor:pointer}
+.vplay[hidden]{display:none}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlinks{display:flex;flex-wrap:wrap;gap:4px 16px}
+.vlinks a{color:inherit;display:inline-flex;align-items:center;min-height:44px}

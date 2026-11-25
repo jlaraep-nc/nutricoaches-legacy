@@ -196,6 +196,7 @@ nav.tabs button.on svg{stroke:var(--gold)}
 @keyframes flash{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="evo.css">
 </head>
 <body>
 <div class="app">
@@ -209,6 +210,7 @@ nav.tabs button.on svg{stroke:var(--gold)}
   <button class="b-flip" id="bFlip" aria-label="Ver respuesta">↻</button>
   <button class="b-ok" id="bOk" aria-label="Lo conseguí">Conseguido</button>
  </div>
+ <div id="cardVid"></div>
  <button class="deal-btn" id="btnGen">Nueva situación</button>
  <div class="clock" id="clock">
   <div class="tbar"><i id="tbar"></i></div>
@@ -222,7 +224,7 @@ nav.tabs button.on svg{stroke:var(--gold)}
  <details class="set">
   <summary>Ajustes de la sesión</summary>
   <div class="setl">Nivel</div>
-  <div class="seg" id="segL"><button data-v="1">Básico</button><button data-v="2">Intermedio</button><button data-v="3">Avanzado</button></div>
+  <div class="seg" id="segL"><button data-v="0">Auto</button><button data-v="1">Básico</button><button data-v="2">Intermedio</button><button data-v="3">Avanzado</button></div>
   <div class="setl">Resistencia del rival</div>
   <div class="seg" id="segM"><button data-v="50">Drill 50%</button><button data-v="75">Posicional 75%</button><button data-v="100">Compe 100%</button></div>
   <label class="sw">Con kimono<input type="checkbox" id="gi"></label>
@@ -234,15 +236,36 @@ nav.tabs button.on svg{stroke:var(--gold)}
 </section>
 
 <section id="arbol" class="hidden">
+ <div class="filters"><input id="q" type="search" placeholder="Buscar técnica" aria-label="Buscar técnica"><select id="qK" aria-label="Tipo"></select><select id="qS" aria-label="Estado"></select></div><div id="lib" hidden></div>
  <div class="ladder" id="ladder"></div>
  <div id="tree"></div>
 </section>
 
 <section id="debil" class="hidden">
+ <h3 class="sec">Tu evolución</h3><div class="evo-sum" id="evoSum"></div>
+ <p class="muted">Cada técnica sube al demostrarla: drill, posicional y combate.</p>
+ <h3 class="sec">Siguiente paso</h3><div id="evoNext"></div>
+ <h3 class="sec">Rutas por posición</h3><div id="evoRoutes"></div>
+ <h3 class="sec">Mi juego</h3><div id="evoPlan"></div>
  <h3 class="sec">Tus puntos débiles</h3>
  <p class="muted">Cada fallo hace que esa posición salga más. Cada acierto la baja.</p>
  <div id="weak"></div>
  <button class="ghost" id="resetW">Reiniciar pesos</button>
+</section>
+
+<section id="diario" class="hidden">
+ <div id="dStats"></div>
+ <details class="man" id="dNew"><summary>+ Apuntar sesión</summary><div class="form">
+  <div class="row2"><label>Fecha<input type="date" id="dDate"></label><label>Minutos<input type="number" id="dMin" min="0" max="600" value="60"></label></div>
+  <label>Tipo<select id="dType"></select></label>
+  <label class="chk"><input type="checkbox" id="dGi" checked> Con kimono</label>
+  <label>Técnicas que vimos<input id="i_seen" list="dl" placeholder="Busca y elige"></label><div class="pick" id="p_seen"></div>
+  <label>Me salió en sparring (cuenta como 100%)<input id="i_hit" list="dl" placeholder="Busca y elige"></label><div class="pick" id="p_hit"></div>
+  <label>Me finalizaron con<input id="dTap" maxlength="160" placeholder="Armlock, mata león…"></label>
+  <label>Posición que más me costó<select id="dPos"></select></label>
+  <label>Notas, sensaciones o grado<textarea id="dNote" rows="4" maxlength="1500"></textarea></label>
+  <button class="big go" id="dSave">Guardar sesión</button></div></details>
+ <datalist id="dl"></datalist><h3 class="sec">Sesiones</h3><div id="dList"></div>
 </section>
 
 <section id="add" class="hidden">
@@ -284,9 +307,11 @@ nav.tabs button.on svg{stroke:var(--gold)}
 <nav class="tabs"><div>
  <button data-v="gen" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Entrenar</button>
  <button data-v="arbol"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg>Árbol</button>
- <button data-v="debil"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Débiles</button>
+ <button data-v="debil"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Evolución</button>
+ <button data-v="diario"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Diario</button>
  <button data-v="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir</button>
 </div></nav>
+<dialog class="sheet" id="sheet"></dialog>
 <div id="toast" role="status"></div>
 
 <script>
@@ -380,7 +405,8 @@ const ROL={abajo:'ABAJO',arriba:'ARRIBA',neutral:'DE PIE'};
 const ROLW={abajo:'Abajo',arriba:'Arriba',neutral:'De pie'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let W={},cur=null,cfg={lvl:2,mode:75,gi:true,prio:true,mine:false,chain:true,autoT:true},CUSTOM=[];
+var EVO_ON=false;
+let W={},cur=null,cfg={lvl:0,mode:75,gi:true,prio:true,mine:false,chain:true,autoT:true},CUSTOM=[];
 try{const s=JSON.parse(localStorage.getItem('bjj-arbol-v1')||'{}');W=s.W||{};Object.assign(cfg,s.cfg||{});CUSTOM=s.C||[]}catch(e){}
 const today=new Date().toDateString();let S={d:today,n:0,ok:0,st:0};
 try{const s=JSON.parse(localStorage.getItem('bjj-ses')||'null');if(s&&s.d===today)S=s}catch(e){}
@@ -426,13 +452,13 @@ function applyCfg(){
 }
 ['gi','prio','mine','chain','autoT'].forEach(id=>$('#'+id).onchange=e=>{cfg[id]=e.target.checked;save();renderAll()});
 applyCfg();
-function renderAll(){renderTree();renderWeak();renderMine()}
+function renderAll(){renderTree();renderWeak();renderMine();if(EVO_ON)EVO.render()}
 
 // --- Técnicas ---
 const RECENT=21*864e5;
 const isNew=a=>a[6]&&Date.now()-(a[6].ts||0)<RECENT;
 const mineActs=(p,r)=>CUSTOM.filter(c=>c.p===p&&c.r===r).map(c=>[c.t,c.k,+c.l||1,c.to||'fin',(c.rx||[]).map(o=>[o.x,o.s,o.to||'fin']),c.g?1:0,{id:c.id,ts:c.ts}]);
-const acts=(p,r)=>{const all=(cfg.mine?[]:(POS[p].r[r]||[])).concat(mineActs(p,r));return all.filter(a=>a[2]<=cfg.lvl&&(cfg.gi||!a[5]))};
+const acts=(p,r)=>{const all=(cfg.mine?[]:(POS[p].r[r]||[])).concat(mineActs(p,r));const L=EVO_ON?EVO.lvl(p,r):(cfg.lvl||1);return all.filter(a=>a[2]<=L&&(cfg.gi||!a[5]))};
 const keys=()=>{const k=[];for(const p in POS)for(const r in POS[p].r)if(acts(p,r).length)k.push(p+':'+r);return k};
 const lab=k=>{const[p,r]=k.split(':');return r==='neutral'?POS[p].n:POS[p].n+' '+ROLW[r].toLowerCase()};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -443,29 +469,31 @@ const validTo=t=>t==='fin'||(typeof t==='string'&&t.includes(':')&&!!POS[t.split
 const goTo=t=>!validTo(t)||t==='fin'?'<b>finalización</b>':`<a class="go" href="#" data-k="${t}">${lab(t)}</a>`;
 const stripes=n=>'<i></i>'.repeat(n||0);
 const wPick=(arr,wf)=>{let t=0;const w=arr.map(x=>{const v=wf(x);t+=v;return v});let x=Math.random()*t;for(let i=0;i<arr.length;i++){x-=w[i];if(x<=0)return arr[i]}return arr[0]};
-function pickKey(){return wPick(keys(),k=>{let v=W[k]||1;if(cfg.prio){const[p,r]=k.split(':');v*=1+acts(p,r).filter(isNew).length}return v})}
+function pickKey(){return wPick(keys(),k=>{let v=EVO.pw(k);if(cfg.prio){const[p,r]=k.split(':');v*=1+acts(p,r).filter(isNew).length}return v})}
 
 // --- Generador / carta ---
-function gen(force){
+function gen(force,want){
  const st=$('#stage');
- if(!keys().length){st.innerHTML='<div class="empty"><b>No hay técnicas con estos ajustes</b>Añade las de tu academia o desactiva «Solo lo de mi academia».</div>';$('#ctl').hidden=true;return}
- const k=force&&keys().includes(force)?force:pickKey();const[p,r]=k.split(':');const A=acts(p,r);
+ if(!keys().length&&!want){st.innerHTML='<div class="empty"><b>No hay técnicas con estos ajustes</b>Añade las de tu academia o desactiva «Solo lo de mi academia».</div>';$('#ctl').hidden=true;return}
+ const k=force&&(want||keys().includes(force))?force:pickKey();const[p,r]=k.split(':');const A=acts(p,r);
+ const wa=want&&EVO.all(p,r).find(a=>EVO.tid(p,r,a)===want);
  const withRx=A.filter(x=>x[4].length);
- const chain=withRx.length&&Math.random()<.65;const a=chain?wPick(withRx,x=>cfg.prio&&isNew(x)?4:1):null;const rx=a?rnd(a[4]):null;
- cur={k,a,rx,done:false};
+ const a=wa||(withRx.length&&Math.random()<.65?wPick(withRx,x=>(cfg.prio&&isNew(x)?4:1)*EVO.weight(p,r,x)):null);const rx=a&&a[4].length?rnd(a[4]):null;const chain=!!a;
+ cur={k,a,rx,done:false,id:a?EVO.tid(p,r,a):null};
  const rule=rnd(RULES);
  const front=`<div class="belt"><span class="tip">${stripes(a?a[2]:0)}</span></div><div class="fb">
   <span class="role ${r}">${ROLW[r]}</span>
   <h2>${POS[p].n}</h2><p class="obj">${OBJ[k]}</p>
-  <div class="seq">${chain?`<div><small>Buscas</small><b>${tag(a[1])}${esc(a[0])}${NB(a)}</b></div><div class="opp"><small>Y el rival</small><b>${esc(rx[0])}</b></div>`:`<div class="opp"><small>Arranque libre</small><b>El rival reacciona como quiera</b></div>`}</div>
+  <div class="seq">${chain?`<div><small>Buscas</small><b>${tag(a[1])}${esc(a[0])}${NB(a)}${EVO.badge(EVO.tid(p,r,a))}</b></div><div class="opp"><small>Y el rival</small><b>${esc(rx?rx[0]:"Resiste como quiera")}</b></div>`:`<div class="opp"><small>Arranque libre</small><b>El rival reacciona como quiera</b></div>`}</div>
   <div class="rules"><span class="pct">${cfg.mode}%</span><span>${rule||'Sin regla extra'}</span></div>
  </div><div class="tap">Toca la carta para ver la respuesta</div>`;
  const back=`<div class="belt"><span class="tip"></span></div><div class="fb">
   <span class="role ${r}">${chain?'La respuesta':'Tus opciones'}</span>
-  ${chain?`<p class="answer">${esc(rx[1])}</p><div class="dest">Te lleva a ${goTo(rx[2])}</div>`:`<ul class="opts">${A.map(x=>`<li>${tag(x[1])}${esc(x[0])}${NB(x)}<br><span style="color:var(--ink2);font-size:14px">acabas en ${goTo(x[3])}</span></li>`).join('')}</ul>`}
+  ${chain?`<p class="answer">${esc(rx?rx[1]:a[0])}</p><div class="dest">Te lleva a ${goTo(rx?rx[2]:a[3])}</div>`:`<ul class="opts">${A.map(x=>`<li>${tag(x[1])}${esc(x[0])}${NB(x)}<br><span style="color:var(--ink2);font-size:14px">acabas en ${goTo(x[3])}</span></li>`).join('')}</ul>`}
  </div><div class="tap">Desliza a la derecha si lo conseguiste, a la izquierda si no</div>`;
  st.innerHTML=`<div class="card deal" id="card"><div class="stamp s-ok">Conseguido</div><div class="stamp s-ko">Fallado</div><div class="flip"><div class="face front">${front}</div><div class="face back">${back}</div></div></div>`;
  $('#ctl').hidden=false;
+ $('#cardVid').innerHTML=EVO_ON&&cur.id?EVO.video(cur.id):'';
  bindCard($('#card'));
  if(cfg.autoT)tStart(true);
 }
@@ -482,7 +510,7 @@ function bindCard(c){
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',()=>{x0=null;c.style.transform='';sOk.style.opacity=0;sKo.style.opacity=0});
 }
 function mark(ok){
- if(!cur||cur.done)return;cur.done=true;
+ if(!cur||cur.done)return;cur.done=true;const was=cur,wm=cfg.mode;
  W[cur.k]=Math.min(6,Math.max(.5,(W[cur.k]||1)+(ok?-.5:1)));save();renderWeak();
  S.n++;if(ok){S.ok++;S.st++}else S.st=0;saveS();renderStats(ok?'#sS':'#sN');
  const c=$('#card');c.querySelector(ok?'.s-ok':'.s-ko').style.opacity=1;
@@ -490,7 +518,8 @@ function mark(ok){
  const f=document.createElement('div');f.className='flash '+(ok?'ok':'ko');document.body.appendChild(f);setTimeout(()=>f.remove(),600);
  try{navigator.vibrate&&navigator.vibrate(ok?40:[30,60,30])}catch(e){}
  const next=cfg.chain&&cur.rx&&cur.rx[2]!=='fin'&&validTo(cur.rx[2])?cur.rx[2]:null;
- setTimeout(()=>gen(next),400);
+ if(was.id)EVO.record(was.id,ok,wm);
+ setTimeout(()=>{gen(next);if(!was.id&&ok){if(iv)tPause();EVO.ask(was.k,wm)}},400);
 }
 $('#bOk').onclick=()=>mark(true);$('#bKo').onclick=()=>mark(false);$('#bFlip').onclick=flipCard;
 $('#btnGen').onclick=()=>gen();
@@ -504,11 +533,11 @@ function renderTree(){
  $('#ladder').innerHTML=RUNGS.map(([t,ps])=>`<div class="rung"><small>${t}</small><div>${ps.map(p=>`<button class="chip ${p===selP?'on':''}" data-p="${p}">${POS[p].n}</button>`).join('')}</div></div>`).join('');
  $('#ladder').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>showPos(b.dataset.p));
  let h='';
- for(const r in POS[selP].r){const A=acts(selP,r);if(!A.length)continue;
+ for(const r in POS[selP].r){const A=EVO_ON?EVO.all(selP,r).filter(a=>cfg.gi||!a[5]):acts(selP,r);if(!A.length)continue;
   h+=`<div class="side"><h3>${ROLW[r]}</h3><span>${OBJ[selP+':'+r]}</span><button data-g="${selP}:${r}">Entrenar</button></div>`;
-  h+=A.map(a=>`<details class="tech"><summary>${tag(a[1])}${esc(a[0])}${NB(a)}${a[5]?'<span class="new" style="background:#55606e">Kimono</span>':''}<span class="lv" title="Nivel ${a[2]}">${[1,2,3].map(n=>`<i class="${n<=a[2]?'f':''}"></i>`).join('')}</span></summary>
+  h+=A.map(a=>`<details class="tech" data-t="${esc(EVO_ON?EVO.tid(selP,r,a):"")}"><summary>${tag(a[1])}${esc(a[0])}${NB(a)}${EVO_ON?EVO.badge(EVO.tid(selP,r,a)):''}${a[5]?'<span class="new" style="background:#55606e">Kimono</span>':''}<span class="lv" title="Nivel ${a[2]}">${[1,2,3].map(n=>`<i class="${n<=a[2]?'f':''}"></i>`).join('')}</span></summary>
    <div class="tbody">Si sale, acabas en ${goTo(a[3])}${a[4].length?`<ul>${a[4].map(x=>`<li>Si ${esc(String(x[0]).charAt(0).toLowerCase()+String(x[0]).slice(1))}: ${esc(x[1])} (${goTo(x[2])})</li>`).join('')}</ul>`:''}
-   ${a[6]?`<button class="del" data-del="${esc(a[6].id)}">Borrar técnica</button>`:''}</div></details>`).join('');
+   ${EVO_ON?EVO.panel(EVO.tid(selP,r,a)):''}${a[6]?`<button class="del" data-del="${esc(a[6].id)}">Borrar técnica</button>`:''}</div></details>`).join('');
  }
  $('#tree').innerHTML=h||'<p class="muted" style="margin-top:20px">No hay técnicas de esta posición con tus ajustes.</p>';
  $('#tree').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{view('gen');gen(b.dataset.g)});
@@ -517,8 +546,8 @@ function showPos(p){selP=p;renderTree();window.scrollTo({top:0,behavior:'smooth'
 
 // --- Débiles ---
 function renderWeak(){
- const ks=Object.keys(W).filter(k=>W[k]>1&&validTo(k)).sort((a,b)=>W[b]-W[a]);
- $('#weak').innerHTML=ks.length?ks.map(k=>`<div class="wk"><b>${lab(k)}</b><button data-g="${k}">Entrenar</button><div class="bar"><i style="width:${Math.min(100,(W[k]-1)/5*100)}%"></i></div></div>`).join(''):'<div class="empty" style="padding:28px"><b>Sin fallos todavía</b>Cuando marques un fallo, la posición aparecerá aquí.</div>';
+ const w=k=>EVO_ON?EVO.pw(k):(W[k]||1);const ks=KEYS_ALL().filter(k=>w(k)>1).sort((a,b)=>w(b)-w(a));
+ $('#weak').innerHTML=ks.length?ks.map(k=>`<div class="wk"><b>${lab(k)}</b><button data-g="${k}">Entrenar</button><div class="bar"><i style="width:${Math.min(100,(w(k)-1)/5*100)}%"></i></div></div>`).join(''):'<div class="empty" style="padding:28px"><b>Sin fallos todavía</b>Cuando marques un fallo, la posición aparecerá aquí.</div>';
  $('#weak').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{view('gen');gen(b.dataset.g)});
 }
 $('#resetW').onclick=()=>{W={};save();renderWeak()};
@@ -579,17 +608,17 @@ async function apiConvert(n){const r=await fetch('api.php',{method:'POST',header
  const j=await r.json();const s=String(j.text||'');const a=s.indexOf('['),b=s.lastIndexOf(']');if(a<0||b<a)return[];return JSON.parse(s.slice(a,b+1))}
 function regSW(){try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 const inClaude=()=>!!(window.claude&&claude.use);
-$('#bExp').onclick=async()=>{const data=JSON.stringify({app:'arbol-bjj',v:1,fecha:new Date().toISOString(),W,cfg,C:CUSTOM.map(c=>{const o=Object.assign({},c);delete o.id;return o})});
+$('#bExp').onclick=async()=>{const data=JSON.stringify({app:'arbol-bjj',v:2,fecha:new Date().toISOString(),W,cfg,evo:EVO.dump(),C:CUSTOM});
  if(!inClaude()){try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='arbol-bjj-copia-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Copia descargada');return}catch(e){}}
  try{await navigator.clipboard.writeText(data);toast('Copia en el portapapeles. Pégala en la otra app')}catch(e){$('#impBox').hidden=false;$('#impTxt').value=data;$('#impTxt').select();toast('Copia el texto del recuadro')}};
 $('#bImp').onclick=()=>{$('#impBox').hidden=!$('#impBox').hidden;$('#impTxt').value=''};
 $('#impFile').onchange=async e=>{const f=e.target.files[0];if(f)$('#impTxt').value=await f.text()};
 $('#impGo').onclick=async()=>{let d;try{d=JSON.parse($('#impTxt').value)}catch(e){toast('El texto no es una copia válida');return}
  if(!d||d.app!=='arbol-bjj'){toast('El texto no es una copia de Árbol BJJ');return}
- const seen=new Set(CUSTOM.map(c=>c.p+'|'+c.r+'|'+String(c.t).toLowerCase()));let n=0;
- for(const c of (Array.isArray(d.C)?d.C:[])){const key=c.p+'|'+c.r+'|'+String(c.t).toLowerCase();if(seen.has(key))continue;seen.add(key);const ts=c.ts;if(await addTec(c)){n++}}
+ const seen=new Set(CUSTOM.map(c=>c.p+'|'+c.r+'|'+String(c.t).toLowerCase()));let n=0;const map={};
+ for(const c of (Array.isArray(d.C)?d.C:[])){const key=c.p+'|'+c.r+'|'+String(c.t).toLowerCase();const old=CUSTOM.find(x=>x.p+'|'+x.r+'|'+String(x.t).toLowerCase()===key);if(seen.has(key)){if(old&&c.id)map[c.id]=old.id;continue}seen.add(key);const cid=c.id;if(await addTec(c)){n++;if(cid&&!tecCol)map[cid]=CUSTOM[CUSTOM.length-1].id}}
  if(d.W&&typeof d.W==='object')for(const k in d.W)if(validTo(k)&&typeof d.W[k]==='number')W[k]=Math.max(W[k]||1,d.W[k]);
- save();renderAll();$('#impBox').hidden=true;toast(n+(n===1?' técnica importada':' técnicas importadas'))};
+ EVO.merge(d.evo,map);save();renderAll();$('#impBox').hidden=true;toast(n+(n===1?' técnica importada':' técnicas importadas'))};
 
 // --- Reloj ---
 let end=0,left=60,total=60,iv=null,ac=null,warned=false;
@@ -602,7 +631,10 @@ const tToggle=()=>iv?tPause():tStart(false);
 $('#tgo').onclick=tToggle;$('#tdisp').onclick=tToggle;
 $('#trs').onclick=()=>{clearInterval(iv);iv=null;total=left=+$('#dur').value;show(left);$('#tgo').textContent='Iniciar'};
 $('#dur').onchange=()=>{if(!iv){total=left=+$('#dur').value;show(left)}};
-show(60);renderStats();renderAll();
+show(60);renderStats();
 </script>
+<script src="tecnicas.js"></script>
+<script src="videos.js"></script>
+<script src="evo.js"></script>
 </body>
 </html>

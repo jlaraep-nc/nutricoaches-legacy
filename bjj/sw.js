@@ -1,6 +1,6 @@
 // Árbol BJJ: funciona sin conexión. Sube el número de versión al cambiar archivos.
-const CACHE = 'arbol-bjj-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'arbol-bjj-v4';
+const SHELL = ['./', './index.html', './evo.css', './tecnicas.js', './videos.js', './evo.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('arbol-bjj') && k !== CACHE).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 
