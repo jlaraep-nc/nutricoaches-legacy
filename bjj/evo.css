@@ -28,10 +28,10 @@ details.route summary b{font:700 19px/1.1 var(--cond)}
 .weeks i{display:block;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pick button{border:0;border-radius:999px;background:var(--gi);color:var(--ink);padding:8px 11px;font-size:14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-dialog.sheet{border:0;border-radius:18px;background:var(--gi);color:var(--ink);padding:18px;width:min(92vw,460px);max-height:80vh;overflow:auto}
-dialog.sheet::backdrop{background:rgba(4,14,28,.7)}
-dialog.sheet h3{font:800 26px/1 var(--cond);margin:0 0 12px}
-dialog.sheet button{display:block;width:100%;text-align:left;border:1px solid #b9c2cf;background:#fff;color:var(--ink);border-radius:10px;padding:12px;margin-top:8px}
+dialog.dsheet{border:0;border-radius:18px;background:var(--gi);color:var(--ink);padding:18px;width:min(92vw,460px);max-height:80vh;overflow:auto}
+dialog.dsheet::backdrop{background:rgba(4,14,28,.7)}
+dialog.dsheet h3{font:800 26px/1 var(--cond);margin:0 0 12px}
+dialog.dsheet button{display:block;width:100%;text-align:left;border:1px solid #b9c2cf;background:#fff;color:var(--ink);border-radius:10px;padding:12px;margin-top:8px}
 
 .vid{margin-top:10px;display:grid;gap:6px}
 .vid small{opacity:.75;line-height:1.35;overflow-wrap:anywhere}
