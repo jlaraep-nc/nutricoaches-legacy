@@ -262,6 +262,33 @@ details.sol[open] summary::after{content:' –'}
 .nota{margin-top:8px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(232,185,49,.12);font-size:15px;border-radius:0 8px 8px 0;white-space:pre-wrap}
 input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;font-size:16px;margin-top:4px}
 .form select{margin-top:4px}
+.brand{cursor:pointer}
+.hi{font:800 34px/1 var(--cond);margin:8px 0 6px}
+.hstat{color:var(--mu);font-size:15px;margin-bottom:16px}
+.tile{display:block;width:100%;text-align:left;border:0;border-radius:16px;color:#fff;background:rgba(255,255,255,.07);padding:14px 14px 13px;position:relative}
+.tile svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:10px}
+.tile b{display:block;font:800 22px/1.05 var(--cond)}
+.tile small{display:block;font-size:13px;color:var(--mu);margin-top:4px;line-height:1.3}
+.tile .tb{position:absolute;top:12px;right:12px;font:700 13px/1 var(--cond);background:var(--gold);color:var(--ink);padding:4px 7px 3px;border-radius:6px}
+.tile .tb.red{background:var(--red);color:#fff}
+.tile:active{transform:scale(.98)}
+.tile-main{background:repeating-linear-gradient(45deg,var(--gi) 0 3px,var(--weave) 3px 4px);color:var(--ink);overflow:hidden;padding:0;margin-bottom:12px;box-shadow:0 14px 30px rgba(4,14,28,.45)}
+.tile-main .belt{height:16px}
+.tile-main .tip{width:70px}
+.tile-main .tip i{height:16px;width:5px}
+.tile-main .tin{padding:14px 16px 16px;display:flex;align-items:center;gap:14px}
+.tile-main svg{stroke:var(--ink);width:40px;height:40px;margin:0;flex:0 0 auto}
+.tile-main b{font-size:34px}
+.tile-main small{color:var(--ink2);font-size:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hlist{margin-top:14px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.2)}
+.hlist button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:#fff;padding:14px;font:600 16px/1.2 var(--body);text-align:left;border-top:1px solid rgba(255,255,255,.07)}
+.hlist button:first-child{border-top:0}
+.hlist button span{color:var(--mu);font-size:20px}
+.backbar{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.backbar .back{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:8px 12px 8px 9px;font:600 15px/1 var(--body);display:flex;align-items:center;gap:4px}
+.backbar .back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.backbar h2{font:800 26px/1 var(--cond);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="evo.css">
@@ -270,7 +297,27 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
 <div class="app">
 <header class="top"><div class="brand"><i></i>Árbol BJJ</div><div id="sync">Conectando…</div></header>
 
-<section id="gen">
+<section id="home">
+ <p class="hi">¿Qué toca hoy?</p>
+ <div class="hstat" id="hStat"></div>
+ <button class="tile tile-main" data-go="gen"><div class="belt"><span class="tip"><i></i><i></i><i></i></span></div><div class="tin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><div><b>Entrenar</b><small>Situaciones en cartas, con reloj de ronda</small></div></div></button>
+ <div class="tiles">
+  <button class="tile" data-go="repaso" data-all="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><b>Repaso</b><small id="hRep">Recordar lo que viste en clase</small><span class="tb red" id="hRepB" hidden></span></button>
+  <button class="tile" data-go="debil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"/></svg><b>Estudiar</b><small id="hEst">Tu lista de técnicas a aprender</small></button>
+  <button class="tile" data-go="arbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg><b>Árbol</b><small>Posiciones, técnicas y cómo se conectan</small></button>
+  <button class="tile" data-go="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Añadir</b><small>Lo que te han enseñado hoy</small></button>
+  <button class="tile" data-go="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-6 4 3 7-9M15 8h5v5"/></svg><b>Evolución</b><small id="hEvo">Cómo avanza cada técnica</small></button>
+  <button class="tile" data-go="diario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>Diario</b><small id="hDia">Apunta cada clase</small></button>
+ </div>
+ <div class="hlist">
+  <button data-go="add" data-to="mineH">Mis técnicas<span>›</span></button>
+  <button data-go="evo" data-to="weakH">Puntos débiles<span>›</span></button>
+  <button data-go="gen" data-to="setD">Ajustes de la sesión<span>›</span></button>
+  <button data-go="add" data-to="bakH">Copia de seguridad<span>›</span></button>
+ </div>
+</section>
+
+<section id="gen" class="hidden">
  <div id="dueBanner"></div>
  <div class="stats"><div><b id="sN">0</b><span>rondas hoy</span></div><div><b id="sR">–</b><span>acierto</span></div><div><b id="sS">0</b><span>racha</span></div></div>
  <div class="stage" id="stage"><div class="empty"><b>Sube al tatami</b>Pulsa «Nueva situación» y te repartimos la primera.</div></div>
@@ -311,7 +358,6 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
 </section>
 
 <section id="repaso" class="hidden">
- <h3 class="sec">Repaso de tus técnicas</h3>
  <div class="prog" id="revProg"></div>
  <div class="stage" id="revStage"></div>
  <div class="rctl" id="revCtl" hidden>
@@ -406,12 +452,12 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
 </div>
 
 <nav class="tabs"><div>
- <button data-v="gen" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Entrenar</button>
+ <button data-v="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Inicio</button>
+ <button data-v="gen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Entrenar</button>
  <button data-v="repaso"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Repaso<span class="badge" id="badge" hidden></span></button>
  <button data-v="arbol"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg>Árbol</button>
  <button data-v="debil"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"/></svg>Estudiar</button>
  <button data-v="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir</button>
- <button id="mBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
 </div></nav>
 <dialog class="dsheet" id="sheet"></dialog>
 <div id="toast" role="status"></div>
@@ -590,7 +636,7 @@ function applyCfg(){
 }
 ['gi','prio','mine','chain','autoT'].forEach(id=>$('#'+id).onchange=e=>{cfg[id]=e.target.checked;save();renderAll()});
 applyCfg();
-function renderAll(){renderTree();renderWeak();renderMine();renderBadge();renderEst();if(EVO_ON)EVO.render()}
+function renderAll(){renderTree();renderWeak();renderMine();renderBadge();renderEst();if(EVO_ON)EVO.render();renderHome()}
 
 // --- Técnicas ---
 const RECENT=21*864e5;
@@ -650,7 +696,7 @@ function bindCard(c){
 function mark(ok){
  if(!cur||cur.done)return;cur.done=true;const was=cur,wm=cfg.mode;
  W[cur.k]=Math.min(6,Math.max(.5,(W[cur.k]||1)+(ok?-.5:1)));save();renderWeak();
- S.n++;if(ok){S.ok++;S.st++}else S.st=0;saveS();renderStats(ok?'#sS':'#sN');
+ S.n++;if(ok){S.ok++;S.st++}else S.st=0;saveS();renderHome();renderStats(ok?'#sS':'#sN');
  const c=$('#card');c.querySelector(ok?'.s-ok':'.s-ko').style.opacity=1;
  c.classList.add(ok?'fly-r':'fly-l');
  const f=document.createElement('div');f.className='flash '+(ok?'ok':'ko');document.body.appendChild(f);setTimeout(()=>f.remove(),600);
@@ -690,10 +736,25 @@ function renderWeak(){
 }
 $('#resetW').onclick=()=>{W={};save();renderWeak()};
 
-function view(v){const inTabs=!!document.querySelector('nav.tabs button[data-v="'+v+'"]');setTimeout(()=>$('#mBtn').classList.toggle('on',!inTabs),0);document.querySelectorAll('.app>section').forEach(s=>s.classList.toggle('hidden',s.id!==v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
+const TITLES={gen:'Entrenar',repaso:'Repaso',arbol:'Árbol',debil:'Estudiar',add:'Añadir técnica',evo:'Evolución',diario:'Diario'};
+document.querySelectorAll('.app>section').forEach(s=>{if(!TITLES[s.id])return;const d=document.createElement('div');d.className='backbar';d.innerHTML='<button class="back" data-back aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Inicio</button><h2>'+TITLES[s.id]+'</h2>';s.prepend(d)});
+function view(v,fromHash){const s=document.getElementById(v);if(!s||s.tagName!=='SECTION')v='home';
+ document.querySelectorAll('.app>section').forEach(x=>x.classList.toggle('hidden',x.id!==v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);
+ if(v==='home')renderHome();if(!fromHash&&location.hash.slice(1)!==v){try{location.hash=v}catch(e){}}}
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'home',c=document.querySelector('.app>section:not(.hidden)');if(!c||c.id!==v){view(v,true);if(v==='repaso')startRepaso(false)}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-back]')){e.preventDefault();view('home')}});
+$('.brand').onclick=()=>view('home');
+function openSec(b){view(b.dataset.go);if(b.dataset.go==='repaso')startRepaso(b.dataset.all==='1');
+ if(b.dataset.to){const t=$('#'+b.dataset.to);if(t){if(t.tagName==='DETAILS')t.open=true;setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60)}}}
+$('#home').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openSec(b)});
+function renderHome(){if(!$('#home'))return;const due=dueList().length,pend=EST.filter(x=>stOf(x)==='pend'||stOf(x)==='prac').length;
+ $('#hStat').textContent=S.n?`Hoy llevas ${S.n} ${S.n===1?'ronda':'rondas'}${S.n?', '+Math.round(S.ok/S.n*100)+' % de acierto':''}.`:(due?'Empieza por el repaso: es lo que más fija lo aprendido.':'Elige por dónde empezar.');
+ $('#hRepB').hidden=!due;$('#hRepB').textContent=due;$('#hRep').textContent=due?(due===1?'1 técnica toca hoy':due+' técnicas tocan hoy'):(CUSTOM.length?'Al día':'Recordar lo que viste en clase');
+ $('#hEst').textContent=EST.length?pend+(pend===1?' por trabajar':' por trabajar')+' de '+EST.length:'Tu lista de técnicas a aprender';
+ if(EVO_ON){try{let n=0;for(const k of KEYS_ALL()){const[p,r]=k.split(':');for(const a of EVO.all(p,r))if(EVO.stage(EVO.tid(p,r,a))===4)n++}$('#hEvo').textContent=n?n+(n===1?' técnica dominada':' técnicas dominadas'):'Cómo avanza cada técnica';
+  const D=(EVO.dump().D||[]).filter(e=>e.type!=='grado');const m=new Date();m.setHours(0,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);const w=D.filter(e=>new Date(e.date+'T12:00')>=m).length;$('#hDia').textContent=w?(w===1?'1 sesión esta semana':w+' sesiones esta semana'):'Apunta cada clase'}catch(e){}}}
 document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.onclick=()=>{view(b.dataset.v);if(b.dataset.v==='repaso')startRepaso(false)});
-function openMenu(o){$('#menu').hidden=!o;$('#mBtn').setAttribute('aria-expanded',o?'true':'false')}
-$('#mBtn').onclick=()=>openMenu($('#menu').hidden);
+function openMenu(o){$('#menu').hidden=!o}
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b){if(e.target.id==='menu')openMenu(false);return}
  openMenu(false);view(b.dataset.go);if(b.dataset.go==='repaso')startRepaso(!!b.dataset.all);
  if(b.dataset.to){const t=$('#'+b.dataset.to);if(t.tagName==='DETAILS')t.open=true;setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60)}});
@@ -1040,7 +1101,7 @@ const tToggle=()=>iv?tPause():tStart(false);
 $('#tgo').onclick=tToggle;$('#tdisp').onclick=tToggle;
 $('#trs').onclick=()=>{clearInterval(iv);iv=null;total=left=+$('#dur').value;show(left);$('#tgo').textContent='Iniciar'};
 $('#dur').onchange=()=>{if(!iv){total=left=+$('#dur').value;show(left)}};
-show(60);renderStats();renderAll();renderFThumbs();
+show(60);renderStats();view(location.hash.slice(1)||'home',true);renderAll();renderFThumbs();
 </script>
 <script src="tecnicas.js"></script>
 <script src="videos.js"></script>
