@@ -1,5 +1,5 @@
 // Árbol BJJ: funciona sin conexión. Sube el número de versión al cambiar archivos.
-const CACHE = 'arbol-bjj-v6';
+const CACHE = 'arbol-bjj-v7';
 const SHELL = ['./', './index.html', './evo.css', './tecnicas.js', './videos.js', './evo.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -15,7 +15,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.pathname.endsWith('api.php')) return;
+  if (req.method !== 'GET' || url.pathname.endsWith('api.php') || url.hostname.startsWith('bjj-api.') || url.port === '8787') return;
 
   // Página: primero la red (para recibir actualizaciones), si no hay conexión, la copia guardada.
   if (req.mode === 'navigate') {

@@ -326,7 +326,7 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
  <p class="muted">Lo que quieres aprender, con vídeos para estudiarlo y un clic para pasarlo a tus técnicas.</p>
  <div id="sAI">
   <div class="form"><label>¿Qué quieres mejorar?<input id="sGoal" placeholder="Ej: salir del triángulo, pasar la media guardia"></label></div>
-  <input id="tok2" type="password" placeholder="Contraseña de la app (la de api.php)" autocomplete="current-password" hidden style="width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;margin-top:8px">
+  <input id="tok2" type="password" placeholder="Contraseña de la app" autocomplete="current-password" hidden style="width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;margin-top:8px">
   <button class="big" id="sGen">Generar lista</button>
   <button class="ghost" id="sWeak" style="width:100%">Sugerir según mis puntos débiles</button>
   <div id="sOut"></div>
@@ -370,7 +370,7 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
   <h3 class="sec">¿Qué has aprendido hoy?</h3>
   <p class="muted">Escríbelo o díctalo con el teclado. Claude lo convierte en técnicas y entran al momento en el generador.</p>
   <textarea id="notes" rows="6" placeholder="Desde media guardia abajo: underhook, subir a dogfight y si mete whizzer, kimura. Después knee cut desde guardia abierta; si pone escudo de rodilla, cambiar a toreando."></textarea>
-  <input id="tok" type="password" placeholder="Contraseña de la app (la de api.php)" autocomplete="current-password" hidden style="width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;margin-top:8px">
+  <input id="tok" type="password" placeholder="Contraseña de la app" autocomplete="current-password" hidden style="width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;margin-top:8px">
   <button class="big" id="aiGo">Convertir en técnicas</button>
   <div id="aiOut"></div>
  </div>
@@ -747,14 +747,15 @@ $('#aiGo').onclick=async()=>{const n=$('#notes').value.trim();if(!n){$('#notes')
  b.disabled=false;b.textContent='Convertir en técnicas'};
 
 
-// --- Versión alojada: IA vía api.php, instalación y copias ---
+// --- Versión alojada: IA vía Worker de Cloudflare (o api.php en otro hosting), instalación y copias ---
 let API=false;
+function apiUrl(){const h=location.hostname;return /(^|\.)nutri-coaches\.com$/.test(h)?'https://bjj-api.nutri-coaches.com/':/^(localhost|127\.0\.0\.1)$/.test(h)?'http://localhost:8787/':'api.php'}
 function getTok(){const v=($('#tok').value||$('#tok2').value).trim();if(v){try{localStorage.setItem('bjj-token',v)}catch(e){}return v}try{return localStorage.getItem('bjj-token')||''}catch(e){return ''}}
-async function detectApi(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('api.php',{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.configured){API=true;$('#aiBox').classList.remove('hidden');$('#manual').open=false;if(!getTok())$('#tok').hidden=false}}catch(e){}}
+async function detectApi(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch(apiUrl(),{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.configured){API=true;$('#aiBox').classList.remove('hidden');$('#manual').open=false;if(!getTok())$('#tok').hidden=false}}catch(e){}}
 async function apiConvert(n){return apiCall({notes:n})}
-async function apiCall(body){const r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':getTok()},body:JSON.stringify(body)});
+async function apiCall(body){const r=await fetch(apiUrl(),{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':getTok()},body:JSON.stringify(body)});
  if(r.status===401)throw{code:'token'};if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{code:'api'};
- const j=await r.json();const s=String(j.text||'');const a=s.indexOf('['),b=s.lastIndexOf(']');if(a<0||b<a)return[];return JSON.parse(s.slice(a,b+1))}
+ const j=await r.json();const s=String(j.text||'');const ia=s.indexOf('['),io=s.indexOf('{');const obj=io>=0&&(ia<0||io<ia);const a=obj?io:ia,b=s.lastIndexOf(obj?'}':']');if(a<0||b<a)return[];return JSON.parse(s.slice(a,b+1))}
 function regSW(){try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 const inClaude=()=>!!(window.claude&&claude.use);
 $('#bExp').onclick=async()=>{const I={};for(const c of CUSTOM)for(const i of (c.img||[])){const d=await imgGet(i);if(d)I[i]=d}
