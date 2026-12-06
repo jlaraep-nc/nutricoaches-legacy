@@ -1,5 +1,5 @@
 // Árbol BJJ: funciona sin conexión. Sube el número de versión al cambiar archivos.
-const CACHE = 'arbol-bjj-v8';
+const CACHE = 'arbol-bjj-v9';
 const SHELL = ['./', './index.html', './evo.css', './tecnicas.js', './videos.js', './evo.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

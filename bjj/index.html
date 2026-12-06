@@ -289,6 +289,24 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
 .backbar .back{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:8px 12px 8px 9px;font:600 15px/1 var(--body);display:flex;align-items:center;gap:4px}
 .backbar .back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .backbar h2{font:800 26px/1 var(--cond);margin:0}
+.beltbar{position:relative;height:30px;border-radius:6px;display:flex;justify-content:flex-end;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.25)}
+.beltbar .btip{width:34%;max-width:120px;display:flex;gap:6px;justify-content:center;align-items:center;border-radius:0 5px 5px 0}
+.beltbar .btip i{width:6px;height:100%;background:#fff}
+.beltbar.sm{height:16px;width:64px;border-radius:4px}.beltbar.sm .btip{gap:3px}.beltbar.sm .btip i{width:3px}
+.pchip{display:flex;align-items:center;gap:10px;border:0;background:rgba(255,255,255,.07);color:#fff;border-radius:12px;padding:9px 12px;margin:4px 0 8px;font:600 15px/1.2 var(--body);width:100%;text-align:left}
+.pchip b{white-space:nowrap}
+.pchip span{color:var(--mu);font-weight:500;margin-left:auto;font-size:13px;text-align:right}
+.pcard{background:rgba(0,0,0,.22);border-radius:16px;padding:16px}
+.pcard h3{font:800 30px/1 var(--cond);margin:14px 0 4px}
+.pcard .muted{margin:0}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pstats div{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 8px}
+.pstats b{display:block;font:800 24px/1 var(--cond)}.pstats span{font-size:12px;color:var(--mu)}
+.hrow{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;background:rgba(0,0,0,.2);border-radius:12px;padding:12px;margin-bottom:8px}
+.hrow b{display:block;font:700 18px/1.1 var(--cond)}.hrow small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+.hrow .del{color:#ff8a8f;padding:0;font-size:13px}
+.hint{font-size:13px;color:var(--mu);margin:6px 0 0}
+.syncode{font:800 21px/1.2 var(--cond);letter-spacing:.04em;background:var(--gi);color:var(--ink);border-radius:12px;padding:12px;text-align:center;margin:10px 0;user-select:all;word-break:break-all}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="evo.css">
@@ -298,6 +316,7 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
 <header class="top"><div class="brand"><i></i>Árbol BJJ</div><div id="sync">Conectando…</div></header>
 
 <section id="home">
+ <button class="pchip" data-go="perfil" id="hBelt"></button>
  <p class="hi">¿Qué toca hoy?</p>
  <div class="hstat" id="hStat"></div>
  <button class="tile tile-main" data-go="gen"><div class="belt"><span class="tip"><i></i><i></i><i></i></span></div><div class="tin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><div><b>Entrenar</b><small>Situaciones en cartas, con reloj de ronda</small></div></div></button>
@@ -305,14 +324,16 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
   <button class="tile" data-go="repaso" data-all="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><b>Repaso</b><small id="hRep">Recordar lo que viste en clase</small><span class="tb red" id="hRepB" hidden></span></button>
   <button class="tile" data-go="debil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"/></svg><b>Estudiar</b><small id="hEst">Tu lista de técnicas a aprender</small></button>
   <button class="tile" data-go="arbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg><b>Árbol</b><small>Posiciones, técnicas y cómo se conectan</small></button>
-  <button class="tile" data-go="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Añadir</b><small>Lo que te han enseñado hoy</small></button>
+  <button class="tile" data-go="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Clase de hoy</b><small>Apunta lo que viste al salir</small></button>
   <button class="tile" data-go="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-6 4 3 7-9M15 8h5v5"/></svg><b>Evolución</b><small id="hEvo">Cómo avanza cada técnica</small></button>
-  <button class="tile" data-go="diario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>Diario</b><small id="hDia">Apunta cada clase</small></button>
+  <button class="tile" data-go="diario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>Diario</b><small id="hDia">Tus clases y sesiones</small></button>
  </div>
  <div class="hlist">
+  <button data-go="perfil">Perfil y cinturones<span>›</span></button>
   <button data-go="add" data-to="mineH">Mis técnicas<span>›</span></button>
   <button data-go="evo" data-to="weakH">Puntos débiles<span>›</span></button>
   <button data-go="gen" data-to="setD">Ajustes de la sesión<span>›</span></button>
+  <button data-go="perfil" data-to="syncH">Sincronizar dispositivos<span>›</span></button>
   <button data-go="add" data-to="bakH">Copia de seguridad<span>›</span></button>
  </div>
 </section>
@@ -398,29 +419,51 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
 
 <section id="diario" class="hidden">
  <div id="dStats"></div>
- <details class="man" id="dNew"><summary>+ Apuntar sesión</summary><div class="form">
-  <div class="row2"><label>Fecha<input type="date" id="dDate"></label><label>Minutos<input type="number" id="dMin" min="0" max="600" value="60"></label></div>
-  <label>Tipo<select id="dType"></select></label>
-  <label class="chk"><input type="checkbox" id="dGi" checked> Con kimono</label>
-  <label>Técnicas que vimos<input id="i_seen" list="dl" placeholder="Busca y elige"></label><div class="pick" id="p_seen"></div>
-  <label>Me salió en sparring (cuenta como 100%)<input id="i_hit" list="dl" placeholder="Busca y elige"></label><div class="pick" id="p_hit"></div>
-  <label>Me finalizaron con<input id="dTap" maxlength="160" placeholder="Armlock, mata león…"></label>
-  <label>Posición que más me costó<select id="dPos"></select></label>
-  <label>Notas, sensaciones o grado<textarea id="dNote" rows="4" maxlength="1500"></textarea></label>
-  <button class="big go" id="dSave">Guardar sesión</button></div></details>
+ <button class="big go" data-go2="add">Apuntar la clase de hoy</button>
  <datalist id="dl"></datalist><h3 class="sec">Sesiones</h3><div id="dList"></div>
 </section>
 
+<section id="perfil" class="hidden">
+ <div class="pcard" id="pCard"></div>
+ <h3 class="sec">Historial de cinturones y grados</h3>
+ <div id="pHist"></div>
+ <details class="man" id="pAdd"><summary>+ Añadir cinturón o grado</summary><div class="form">
+  <label>Cinturón<select id="pbB"></select></label>
+  <label>Grados (rayas)<select id="pbS"></select></label>
+  <label>Fecha<input type="date" id="pbD"></label>
+  <label>Nota (opcional)<input id="pbN" maxlength="120" placeholder="Examen, quién te lo dio…"></label>
+  <button class="big go" id="pbSave">Guardar</button></div></details>
+ <h3 class="sec">Tus datos</h3>
+ <div class="form">
+  <label>Nombre<input id="pfName" maxlength="40" placeholder="Opcional"></label>
+  <label>Academia<input id="pfAcad" maxlength="60" placeholder="Opcional"></label>
+  <label>Días de entreno por semana</label><div class="seg" id="pfDays" style="margin-top:4px"></div>
+  <label>Tu objetivo</label><div class="seg" id="pfGoal" style="margin-top:4px"><button data-v="progresar">Progresar</button><button data-v="competir">Competir</button><button data-v="salud">Salud</button></div>
+ </div>
+ <h3 class="sec" id="syncH">Sincronizar dispositivos</h3>
+ <div id="syncBox"></div>
+</section>
+
 <section id="add" class="hidden">
+ <p class="muted">Apúntala al salir: en un minuto queda todo en tu repaso, tu evolución y tu diario.</p>
+ <details class="man cf" id="dNew" open><summary hidden>Clase</summary><div class="form">
+  <div class="row2"><label>Fecha<input type="date" id="dDate"></label><label>Minutos<input type="number" id="dMin" min="0" max="600" value="60"></label></div>
+  <label>Tipo<select id="dType"></select></label>
+  <label class="chk"><input type="checkbox" id="dGi" checked> Con kimono</label>
+  <label>Qué os enseñaron<textarea id="notes" rows="5" placeholder="Desde media guardia abajo: underhook, subir a dogfight y si mete whizzer, kimura. Después knee cut; si pone escudo de rodilla, cambiar a toreando."></textarea></label>
+  <p class="hint" id="notesHint">Escríbelo o díctalo. Al guardar, Claude lo convierte en técnicas para tu árbol y tu repaso.</p>
+  <label>Técnicas que ya tenías y repasasteis<input id="i_seen" list="dl" placeholder="Busca y elige"></label><div class="pick" id="p_seen"></div>
+  <label>Me salió en sparring (cuenta como 100%)<input id="i_hit" list="dl" placeholder="Busca y elige"></label><div class="pick" id="p_hit"></div>
+  <label>Me finalizaron con<input id="dTap" maxlength="160" placeholder="Armlock, mata león…"></label>
+  <label>Posición que más me costó<select id="dPos"></select></label>
+  <label>Sensaciones o notas<textarea id="dNote" rows="3" maxlength="1500"></textarea></label>
+  <button class="big go" id="dSave">Guardar clase</button></div></details>
  <div id="aiBox">
-  <h3 class="sec">¿Qué has aprendido hoy?</h3>
-  <p class="muted">Escríbelo o díctalo con el teclado. Claude lo convierte en técnicas y entran al momento en el generador.</p>
-  <textarea id="notes" rows="6" placeholder="Desde media guardia abajo: underhook, subir a dogfight y si mete whizzer, kimura. Después knee cut desde guardia abierta; si pone escudo de rodilla, cambiar a toreando."></textarea>
   <input id="tok" type="password" placeholder="Contraseña de la app" autocomplete="current-password" hidden style="width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;margin-top:8px">
-  <button class="big" id="aiGo">Convertir en técnicas</button>
+  <button class="ghost" id="aiGo" style="width:100%" hidden>Convertir en técnicas</button>
   <div id="aiOut"></div>
  </div>
- <details class="man" id="manual"><summary>+ Añadir a mano</summary>
+ <details class="man" id="manual"><summary>+ Añadir técnica a mano</summary>
   <div class="form">
    <label>Nombre<input id="fT" placeholder="Barrido de tijera"></label>
    <label>Posición de inicio<select id="fP"></select></label>
@@ -457,7 +500,7 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
  <button data-v="repaso"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Repaso<span class="badge" id="badge" hidden></span></button>
  <button data-v="arbol"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg>Árbol</button>
  <button data-v="debil"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"/></svg>Estudiar</button>
- <button data-v="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir</button>
+ <button data-v="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Clase</button>
 </div></nav>
 <dialog class="dsheet" id="sheet"></dialog>
 <div id="toast" role="status"></div>
@@ -468,16 +511,6 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
  <div class="thumbs" id="eImgs"></div>
  <label class="ghost filebtn">+ Añadir foto<input type="file" id="eFile" accept="image/*" multiple hidden></label>
  <div class="trow" style="margin-top:16px"><button class="ghost" id="eCancel" style="margin-top:0">Cancelar</button><button class="big go" id="eSave" style="margin-top:0">Guardar cambios</button></div>
-</div></div>
-<div class="sheet" id="menu" hidden><div class="sheet-in menu-in">
- <div class="menu-h">Más opciones</div>
- <button data-go="evo"><b>Evolución</b><span>Cómo avanza cada técnica, siguiente paso y tu juego</span></button>
- <button data-go="diario"><b>Diario</b><span>Apunta cada clase: qué viste y qué te salió</span></button>
- <button data-go="evo" data-to="weakH"><b>Puntos débiles</b><span>Las posiciones donde más fallas</span></button>
- <button data-go="add" data-to="mineH"><b>Mis técnicas</b><span>Las de tu academia: editar, fotos y borrar</span></button>
- <button data-go="repaso" data-all="1"><b>Repasar todas</b><span>Un repaso libre, sin esperar al día que toca</span></button>
- <button data-go="gen" data-to="setD"><b>Ajustes de la sesión</b><span>Nivel, resistencia, kimono y reloj</span></button>
- <button data-go="add" data-to="bakH"><b>Copia de seguridad</b><span>Exportar o importar tus datos</span></button>
 </div></div>
 <div class="sheet" id="sEdit" hidden><div class="sheet-in">
  <h3 class="sec">Editar técnica de estudio</h3>
@@ -600,7 +633,7 @@ function local(){try{localStorage.setItem('bjj-arbol-v1',JSON.stringify({W,cfg,C
 function save(){local();if(!perfil)return;clearTimeout(saveT);saveT=setTimeout(flush,1200)}
 async function flush(){if(saving){pending=true;return}saving=true;try{await perfil.set({W,cfg})}catch(e){}saving=false;if(pending){pending=false;flush()}}
 function setSync(t){$('#sync').textContent=t}
-function noAI(){$('#aiBox').classList.add('hidden');$('#manual').open=true}
+function noAI(){$('#aiBox').classList.add('hidden');$('#notesHint').textContent='Se guardará en las notas de la clase. Para pasarlo al árbol, usa «Añadir técnica a mano».'}
 (async()=>{
  if(!window.claude||!claude.use){setSync('Guardado en este móvil');noAI();detectApi();regSW();return}
  try{
@@ -636,7 +669,7 @@ function applyCfg(){
 }
 ['gi','prio','mine','chain','autoT'].forEach(id=>$('#'+id).onchange=e=>{cfg[id]=e.target.checked;save();renderAll()});
 applyCfg();
-function renderAll(){renderTree();renderWeak();renderMine();renderBadge();renderEst();if(EVO_ON)EVO.render();renderHome()}
+function renderAll(){renderTree();renderWeak();renderMine();renderBadge();renderEst();if(EVO_ON)EVO.render();renderHome();renderPerfil()}
 
 // --- Técnicas ---
 const RECENT=21*864e5;
@@ -736,7 +769,7 @@ function renderWeak(){
 }
 $('#resetW').onclick=()=>{W={};save();renderWeak()};
 
-const TITLES={gen:'Entrenar',repaso:'Repaso',arbol:'Árbol',debil:'Estudiar',add:'Añadir técnica',evo:'Evolución',diario:'Diario'};
+const TITLES={gen:'Entrenar',repaso:'Repaso',arbol:'Árbol',debil:'Estudiar',add:'Clase de hoy',evo:'Evolución',diario:'Diario',perfil:'Perfil'};
 document.querySelectorAll('.app>section').forEach(s=>{if(!TITLES[s.id])return;const d=document.createElement('div');d.className='backbar';d.innerHTML='<button class="back" data-back aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Inicio</button><h2>'+TITLES[s.id]+'</h2>';s.prepend(d)});
 function view(v,fromHash){const s=document.getElementById(v);if(!s||s.tagName!=='SECTION')v='home';
  document.querySelectorAll('.app>section').forEach(x=>x.classList.toggle('hidden',x.id!==v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);
@@ -747,18 +780,15 @@ $('.brand').onclick=()=>view('home');
 function openSec(b){view(b.dataset.go);if(b.dataset.go==='repaso')startRepaso(b.dataset.all==='1');
  if(b.dataset.to){const t=$('#'+b.dataset.to);if(t){if(t.tagName==='DETAILS')t.open=true;setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60)}}}
 $('#home').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openSec(b)});
-function renderHome(){if(!$('#home'))return;const due=dueList().length,pend=EST.filter(x=>stOf(x)==='pend'||stOf(x)==='prac').length;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go2]');if(b)view(b.dataset.go2)});
+function renderHome(){if(!$('#home'))return;renderBeltChip();const due=dueList().length,pend=EST.filter(x=>stOf(x)==='pend'||stOf(x)==='prac').length;
  $('#hStat').textContent=S.n?`Hoy llevas ${S.n} ${S.n===1?'ronda':'rondas'}${S.n?', '+Math.round(S.ok/S.n*100)+' % de acierto':''}.`:(due?'Empieza por el repaso: es lo que más fija lo aprendido.':'Elige por dónde empezar.');
  $('#hRepB').hidden=!due;$('#hRepB').textContent=due;$('#hRep').textContent=due?(due===1?'1 técnica toca hoy':due+' técnicas tocan hoy'):(CUSTOM.length?'Al día':'Recordar lo que viste en clase');
  $('#hEst').textContent=EST.length?pend+(pend===1?' por trabajar':' por trabajar')+' de '+EST.length:'Tu lista de técnicas a aprender';
  if(EVO_ON){try{let n=0;for(const k of KEYS_ALL()){const[p,r]=k.split(':');for(const a of EVO.all(p,r))if(EVO.stage(EVO.tid(p,r,a))===4)n++}$('#hEvo').textContent=n?n+(n===1?' técnica dominada':' técnicas dominadas'):'Cómo avanza cada técnica';
   const D=(EVO.dump().D||[]).filter(e=>e.type!=='grado');const m=new Date();m.setHours(0,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);const w=D.filter(e=>new Date(e.date+'T12:00')>=m).length;$('#hDia').textContent=w?(w===1?'1 sesión esta semana':w+' sesiones esta semana'):'Apunta cada clase'}catch(e){}}}
 document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.onclick=()=>{view(b.dataset.v);if(b.dataset.v==='repaso')startRepaso(false)});
-function openMenu(o){$('#menu').hidden=!o}
-$('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b){if(e.target.id==='menu')openMenu(false);return}
- openMenu(false);view(b.dataset.go);if(b.dataset.go==='repaso')startRepaso(!!b.dataset.all);
- if(b.dataset.to){const t=$('#'+b.dataset.to);if(t.tagName==='DETAILS')t.open=true;setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){openMenu(false);$('#viewer').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#viewer').hidden=true});
 
 // --- Técnicas propias ---
 const KINDS=Object.keys(KN);
@@ -812,7 +842,7 @@ $('#aiGo').onclick=async()=>{const n=$('#notes').value.trim();if(!n){$('#notes')
 let API=false;
 function apiUrl(){const h=location.hostname;return /(^|\.)nutri-coaches\.com$/.test(h)?'https://bjj-api.nutri-coaches.com/':/^(localhost|127\.0\.0\.1)$/.test(h)?'http://localhost:8787/':'api.php'}
 function getTok(){const v=($('#tok').value||$('#tok2').value).trim();if(v){try{localStorage.setItem('bjj-token',v)}catch(e){}return v}try{return localStorage.getItem('bjj-token')||''}catch(e){return ''}}
-async function detectApi(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch(apiUrl(),{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.configured){API=true;$('#aiBox').classList.remove('hidden');$('#manual').open=false;if(!getTok())$('#tok').hidden=false}}catch(e){}}
+async function detectApi(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch(apiUrl(),{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.configured){API=true;$('#aiBox').classList.remove('hidden');$('#notesHint').textContent='Escríbelo o díctalo. Al guardar, Claude lo convierte en técnicas para tu árbol y tu repaso.';renderSync();syStart()}}catch(e){}}
 async function apiConvert(n){return apiCall({notes:n})}
 async function apiCall(body){const r=await fetch(apiUrl(),{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':getTok()},body:JSON.stringify(body)});
  if(r.status===401)throw{code:'token'};if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{code:'api'};
@@ -1014,7 +1044,7 @@ async function genStudy(goal){goal=goal.trim().slice(0,400);if(!goal){$('#sGoal'
  if(!SAMPLE&&!getTok()){$('#tok2').hidden=false;$('#tok2').focus();toast('Escribe la contraseña de la app');return}
  const b=$('#sGen');b.disabled=true;b.textContent='Preparando la lista…';$('#sOut').innerHTML='';
  const known=[...new Set(CUSTOM.map(c=>c.t).concat(EST.map(e=>e.t)))].slice(0,80).join(', ');
- try{const v=SAMPLE?await SAMPLE.json(STUDY_PROMPT(goal,cfg.lvl,known),{modelTier:'default'}):await apiCall({mode:'estudio',goal,lvl:cfg.lvl,known});
+ try{const v=SAMPLE?await SAMPLE.json(STUDY_PROMPT(goal,aiLvl(),known),{modelTier:'default'}):await apiCall({mode:'estudio',goal,lvl:aiLvl(),known});
   const arr=Array.isArray(v)?v:(v&&Array.isArray(v.tecnicas)?v.tecnicas:[]);
   SPREV=arr.map(o=>{const tc=clean(o);return tc?{t:tc.t,why:String(o.why||'').trim().slice(0,200),pri:normPri(o.pri),tec:tc,on:true}:null}).filter(Boolean).slice(0,10);
   if(!SPREV.length)$('#sOut').innerHTML='<p class="muted">No salió ninguna técnica. Prueba a concretar más, por ejemplo «escapar de la montada sin que me sometan».</p>';else renderSPrev()}
@@ -1084,11 +1114,108 @@ async function solveItem(id,t){if(SOLV[id])return;
  if(!SAMPLE&&!API){toast('Para ver soluciones hace falta Claude');return}
  if(!SAMPLE&&!getTok()){$('#tok2').hidden=false;$('#tok2').focus();toast('Escribe la contraseña de la app');return}
  SOLV[id]=1;renderEst();
- try{const v=SAMPLE?await SAMPLE.json(SOL_PROMPT(t,cfg.lvl),{modelTier:'default'}):await apiCall({mode:'soluciones',goal:t,lvl:cfg.lvl});
+ try{const v=SAMPLE?await SAMPLE.json(SOL_PROMPT(t,aiLvl()),{modelTier:'default'}):await apiCall({mode:'soluciones',goal:t,lvl:aiLvl()});
   const sol=cleanSol(Array.isArray(v)?{soluciones:v}:v);delete SOLV[id];
   if(!sol){toast('No salieron soluciones. Prueba a escribirla más concreta');renderEst();return}
   await estUpd(id,{sol});setTimeout(()=>{const d=[...document.querySelectorAll('#sList [data-sol="'+CSS.escape(id)+'"]')].map(b=>b.closest('details.sol')).find(Boolean);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'nearest'})}},80)}
  catch(e){delete SOLV[id];const c=e&&e.code;toast(c==='token'?'La contraseña de la app no es correcta':c==='rate_limited'?'Demasiadas peticiones. Espera un minuto':'No se pudieron generar las soluciones');if(c==='token'){try{localStorage.removeItem('bjj-token')}catch(_){}$('#tok2').hidden=false}renderEst()}}
+
+// --- Perfil: cinturones, grados y datos de cada usuario ---
+const BELTS={blanco:['Blanco','#f3f3f1',1],gris:['Gris','#9aa0a6',1],amarillo:['Amarillo','#f2c811',1],naranja:['Naranja','#f28c1b',1],verde:['Verde','#2e9e4f',1],azul:['Azul','#1f5fbf',2],morado:['Morado','#6b3fa0',3],marron:['Marrón','#6b4226',3],negro:['Negro','#151515',3],rojinegro:['Rojo y negro','repeating-linear-gradient(90deg,#c62828 0 22px,#151515 22px 44px)',3],rojiblanco:['Rojo y blanco','repeating-linear-gradient(90deg,#c62828 0 22px,#f3f3f1 22px 44px)',3],rojo:['Rojo','#c62828',3]};
+const GOALS={progresar:'Progresar',competir:'Competir',salud:'Salud'};
+function prof(){const p=cfg.prof&&typeof cfg.prof==='object'?cfg.prof:{};if(!Array.isArray(p.belts))p.belts=[];cfg.prof=p;return p}
+const okD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!isNaN(new Date(s+'T12:00'));
+const isoD=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>new Date(s+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+function beltHist(){return prof().belts.filter(x=>x&&BELTS[x.b]&&okD(x.d)).slice().sort((a,b)=>a.d.localeCompare(b.d)||(a.ts||0)-(b.ts||0))}
+const curBelt=()=>{const H=beltHist();return H[H.length-1]||null};
+function beltBar(b,s,sm){const B=BELTS[b]||BELTS.blanco,tip=b==='negro'?'#c62828':'#151515';return`<span class="beltbar${sm?' sm':''}" style="background:${B[1]}"><span class="btip" style="background:${tip}">${'<i></i>'.repeat(Math.min(+s||0,b==='negro'?6:4))}</span></span>`}
+const beltName=x=>x?BELTS[x.b][0]+(+x.s?' · '+x.s+(+x.s===1?' grado':' grados'):''):'';
+function since(d,to){const a=new Date(d+'T12:00'),n=to?new Date(to+'T12:00'):new Date();let m=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth();if(n.getDate()<a.getDate())m--;
+ if(m<1){const days=Math.max(0,Math.round((n-a)/864e5));return days===1?'1 día':days+' días'}const y=Math.floor(m/12),r=m%12;return(y?y+(y===1?' año':' años'):'')+(y&&r?' y ':'')+(r?r+(r===1?' mes':' meses'):'')}
+function sessions(){return EVO_ON?(EVO.dump().D||[]).filter(e=>e.type!=='grado'):[]}
+function classesBetween(a,b){const S=sessions().filter(e=>e.date>=a&&(!b||e.date<b));return{n:S.length,min:S.reduce((s,e)=>s+(+e.min||0),0)}}
+const hrs=m=>(m/60).toFixed(m%60?1:0).replace('.',',');
+function aiLvl(){if(cfg.lvl)return cfg.lvl;const c=curBelt();return c?BELTS[c.b][2]:2}
+function renderBeltChip(){const c=curBelt(),el=$('#hBelt');if(!el)return;const p=prof();
+ el.innerHTML=c?`${beltBar(c.b,c.s,1)}<b>${esc(beltName(c))}</b><span>${p.name?esc(p.name)+' · ':''}desde hace ${since(c.d)}</span>`:`${beltBar('blanco',0,1)}<b>Configura tu cinturón</b><span>Perfil</span>`}
+function renderPerfil(){if(!$('#pCard'))return;const p=prof(),c=curBelt(),H=beltHist();
+ const all=classesBetween('0000-00-00'),cur=c?classesBetween(c.d):all;
+ $('#pCard').innerHTML=c?`${beltBar(c.b,c.s)}<h3>${esc(beltName(c))}</h3><p class="muted">${p.name?esc(p.name)+' · ':''}${p.acad?esc(p.acad)+' · ':''}desde el ${fmtD(c.d)} (${since(c.d)})</p>
+  <div class="pstats"><div><b>${cur.n}</b><span>clases en este grado</span></div><div><b>${hrs(cur.min)}</b><span>horas en este grado</span></div><div><b>${all.n}</b><span>clases en total</span></div></div>${EVO_ON?'':'<p class="hint">Las clases se cuentan desde tu Diario.</p>'}`
+  :`${beltBar('blanco',0)}<h3>Tu cinturón</h3><p class="muted">Añade tu cinturón y tus grados abajo. Puedes poner también los anteriores para ver tu historial.</p>`;
+ $('#pHist').innerHTML=H.length?H.slice().reverse().map((x,i,arr)=>{const next=i>0?arr[i-1].d:null,k=classesBetween(x.d,next);
+  return`<div class="hrow">${beltBar(x.b,x.s,1)}<div><b>${esc(beltName(x))}</b><small>${fmtD(x.d)}${next?' · '+since(x.d,next):' · actual'}${EVO_ON?' · '+k.n+(k.n===1?' clase':' clases'):''}${x.n?' · '+esc(x.n):''}</small></div><button class="del" data-pdel="${esc(x.id)}">Borrar</button></div>`}).join('')
+  :'<div class="empty" style="padding:24px"><b>Sin historial</b>Añade tu primer cinturón.</div>';
+ $('#pHist').querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Seguro?';return}p.belts=p.belts.filter(x=>x.id!==b.dataset.pdel);save();renderPerfil();renderHome()});
+ if(document.activeElement!==$('#pfName'))$('#pfName').value=p.name||'';if(document.activeElement!==$('#pfAcad'))$('#pfAcad').value=p.acad||'';
+ $('#pfDays').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+p.days));
+ $('#pfGoal').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===p.goal));
+ renderSync()}
+// formulario
+$('#pbB').innerHTML=Object.entries(BELTS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+function fillStripes(){const max=$('#pbB').value==='negro'?6:4;const v=$('#pbS').value;$('#pbS').innerHTML=[...Array(max+1)].map((_,i)=>`<option value="${i}">${i===0?'Sin grados':i+(i===1?' grado':' grados')}</option>`).join('');if(+v<=max)$('#pbS').value=v||'0'}
+$('#pbB').onchange=fillStripes;fillStripes();$('#pbD').value=isoD();$('#pbD').max=isoD();
+$('#pbSave').onclick=()=>{const b=$('#pbB').value,s=+$('#pbS').value,d=$('#pbD').value;if(!BELTS[b])return;if(!okD(d)||d>isoD()){toast('Revisa la fecha');return}
+ const p=prof();p.belts.push({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),b,s,d,n:$('#pbN').value.trim().slice(0,120),ts:Date.now()});p.belts=p.belts.slice(-40);
+ save();$('#pbN').value='';$('#pAdd').open=false;renderPerfil();renderHome();toast('Guardado: '+beltName({b,s}))};
+$('#pfDays').innerHTML=[1,2,3,4,5,6,7].map(n=>`<button data-v="${n}">${n}</button>`).join('');
+$('#pfDays').onclick=e=>{const b=e.target.closest('button');if(!b)return;prof().days=+b.dataset.v;save();renderPerfil()};
+$('#pfGoal').onclick=e=>{const b=e.target.closest('button');if(!b)return;prof().goal=b.dataset.v;save();renderPerfil()};
+['pfName','pfAcad'].forEach(id=>$('#'+id).onchange=e=>{prof()[id==='pfName'?'name':'acad']=e.target.value.trim().slice(0,60);save();renderPerfil();renderHome()});
+
+// --- Clase de hoy: un solo guardado alimenta diario, árbol y repaso ---
+$('#dSave').addEventListener('click',()=>{const n=$('#notes').value.trim();if(!EVO_ON)return;const before=EVO.dump().D.length;
+ if(n&&!SAMPLE&&!API){const t=$('#dNote');t.value=(t.value?t.value+'\n':'')+'Vimos: '+n}
+ setTimeout(()=>{if(EVO.dump().D.length<=before)return;$('#dNew').open=true;$('#dDate').value=isoD();renderHome();renderPerfil();
+  if(!n)return;if(SAMPLE||API){$('#aiGo').hidden=false;$('#aiGo').click()}else{$('#notes').value='';toast('Clase guardada. Las técnicas nuevas, añádelas a mano')}},60)},true);
+
+// --- Sincronización entre dispositivos (versión web) ---
+const SYK='bjj-sync';let SY={key:'',at:0,snap:''},syT=null,syBusy=false,syOn=false;
+try{Object.assign(SY,JSON.parse(localStorage.getItem(SYK)||'{}'))}catch(e){}
+const sySave=()=>{try{localStorage.setItem(SYK,JSON.stringify(SY))}catch(e){}};
+const syOK=()=>!inClaude()&&API&&/^(https:|http:\/\/localhost:)/.test(apiUrl());
+const syUrl=()=>apiUrl().replace(/\/?$/,'/')+'sync';
+const snap=()=>JSON.stringify({a:localStorage.getItem('bjj-arbol-v1'),e:localStorage.getItem('bjj-evo-v2')});
+function newKey(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(24));return[...r].map(x=>A[x%A.length]).join('')}
+const fmtKey=k=>k.replace(/(.{4})(?=.)/g,'$1-');
+async function syReq(method,body){const r=await fetch(syUrl(),{method,headers:{'Content-Type':'application/json','X-App-Token':getTok(),'X-Sync-Key':SY.key},body:body?JSON.stringify(body):undefined});
+ if(r.status===401)throw{code:'token'};if(r.status===429)throw{code:'rate_limited'};return r}
+function syApply(d){if(d&&typeof d.a==='string')localStorage.setItem('bjj-arbol-v1',d.a);if(d&&typeof d.e==='string')localStorage.setItem('bjj-evo-v2',d.e)}
+async function syPull(force){const r=await syReq('GET');if(!r.ok)throw{code:'api'};const j=await r.json();
+ if(!j||!j.data){return false}
+ if(force||j.at>SY.at){if(!force&&snap()!==SY.snap){try{localStorage.setItem('bjj-sync-backup',snap())}catch(e){}}
+  syApply(j.data);SY.at=j.at;SY.snap=snap();sySave();location.reload();return true}
+ return false}
+async function syPush(){if(!SY.key||syBusy)return;const s=snap();if(s===SY.snap)return;syBusy=true;
+ try{const r=await syReq('PUT',{base:SY.at,data:JSON.parse(s)});if(r.status===409){await syPull(false);return}if(!r.ok)throw{code:'api'};
+  const j=await r.json();SY.at=j.at;SY.snap=s;sySave();setSync('Sincronizado')}
+ catch(e){setSync(e&&e.code==='token'?'Sincronización: falta la contraseña':'Sin sincronizar (sin conexión)')}finally{syBusy=false}}
+async function syStart(){if(syOn||!SY.key||!syOK())return;syOn=true;
+ try{if(!(await syPull(false)))setSync('Sincronizado')}catch(e){setSync(e&&e.code==='token'?'Sincronización: falta la contraseña':'Sin sincronizar (sin conexión)')}
+ setInterval(()=>{if(SY.key&&!syT&&snap()!==SY.snap)syT=setTimeout(()=>{syT=null;syPush()},5000)},4000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syPush();else syPull(false).catch(()=>{})})}
+function renderSync(){const b=$('#syncBox');if(!b)return;
+ if(inClaude()){b.innerHTML='<p class="muted">En esta versión tus datos ya se guardan en tu cuenta de Claude y los ves en todos tus dispositivos.</p>';return}
+ if(!syOK()){b.innerHTML='<p class="muted">La sincronización necesita conexión con el servidor de la app. Mientras tanto, usa la copia de seguridad.</p>';return}
+ if(!getTok()){b.innerHTML='<p class="muted">Para sincronizar, escribe primero la contraseña de la app.</p><input id="syTok" type="password" placeholder="Contraseña de la app" style="width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;margin-top:8px"><button class="big" id="syTokGo">Continuar</button>';
+  $('#syTokGo').onclick=()=>{const v=$('#syTok').value.trim();if(!v)return;try{localStorage.setItem('bjj-token',v)}catch(e){}$('#tok').value=v;renderSync()};return}
+ if(!SY.key){b.innerHTML=`<p class="muted">Guarda tus datos en el servidor para tenerlos en el móvil y en el ordenador, y no perderlos si cambias de móvil. Las fotos se quedan solo en cada dispositivo.</p>
+  <button class="big go" id="syNew">Activar en este dispositivo</button><button class="ghost" id="syHave" style="width:100%">Ya tengo un código</button>
+  <div id="syHaveBox" hidden><input id="syIn" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" style="width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;margin-top:8px"><p class="hint">Los datos de este dispositivo se sustituirán por los del código.</p><button class="big" id="syJoin">Usar este código</button></div>`;
+  $('#syNew').onclick=async()=>{SY={key:newKey(),at:0,snap:''};sySave();try{await syPush();syStart();toast('Sincronización activada');renderSync()}catch(e){toast('No se pudo activar. Revisa la conexión')}};
+  $('#syHave').onclick=()=>{$('#syHaveBox').hidden=!$('#syHaveBox').hidden};
+  $('#syJoin').onclick=async()=>{const k=$('#syIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length!==24){toast('El código tiene 24 letras y números');return}
+   const old=SY;SY={key:k,at:0,snap:''};try{if(!(await syPull(true))){SY=old;toast('Ese código no tiene datos guardados')}}catch(e){SY=old;toast(e&&e.code==='token'?'La contraseña de la app no es correcta':'No se pudo conectar')}};return}
+ b.innerHTML=`<p class="muted">Activada. Para usar tus datos en otro dispositivo, abre la app allí, ve a Perfil → Sincronizar dispositivos → «Ya tengo un código» y escribe este código. Guárdalo en Bitwarden: es la llave de tus datos.</p>
+  <div class="syncode">${fmtKey(SY.key)}</div>
+  <div class="trow"><button class="ghost" id="syCopy" style="margin-top:0">Copiar código</button><button class="ghost" id="syNow" style="margin-top:0">Sincronizar ahora</button></div>
+  <p class="hint">${SY.at?'Última sincronización: '+new Date(SY.at).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}):'Pendiente de la primera sincronización'}</p>
+  <button class="del" id="syOff">Desactivar en este dispositivo</button>`;
+ $('#syCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fmtKey(SY.key));toast('Código copiado')}catch(e){toast('Mantén pulsado el código para copiarlo')}};
+ $('#syNow').onclick=async()=>{try{if(!(await syPull(false)))await syPush();toast('Sincronizado');renderSync()}catch(e){toast('No se pudo sincronizar')}};
+ $('#syOff').onclick=()=>{const x=$('#syOff');if(!x.dataset.arm){x.dataset.arm=1;x.textContent='Toca otra vez: este dispositivo dejará de sincronizar';return}SY={key:'',at:0,snap:''};sySave();setSync('Guardado en este móvil');renderSync()}}
+
 
 // --- Reloj ---
 let end=0,left=60,total=60,iv=null,ac=null,warned=false;
