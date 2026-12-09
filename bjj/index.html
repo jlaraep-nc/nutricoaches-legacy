@@ -281,6 +281,7 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
 .tile-main b{font-size:34px}
 .tile-main small{color:var(--ink2);font-size:14px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
 .hlist{margin-top:14px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.2)}
 .hlist button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:#fff;padding:14px;font:600 16px/1.2 var(--body);text-align:left;border-top:1px solid rgba(255,255,255,.07)}
 .hlist button:first-child{border-top:0}
@@ -307,6 +308,51 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
 .hrow .del{color:#ff8a8f;padding:0;font-size:13px}
 .hint{font-size:13px;color:var(--mu);margin:6px 0 0}
 .syncode{font:800 21px/1.2 var(--cond);letter-spacing:.04em;background:var(--gi);color:var(--ink);border-radius:12px;padding:12px;text-align:center;margin:10px 0;user-select:all;word-break:break-all}
+.form label.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#eef3f8;font-size:15px}
+.form .sw input{width:44px!important;height:26px;padding:0;margin:0;background:rgba(255,255,255,.2);border-radius:13px;flex:0 0 auto}
+.form .sw input:checked{background:var(--ok)}
+
+/* Manual de estudio */
+.msearch{width:100%;background:var(--gi);color:var(--ink);border:0;border-radius:12px;padding:12px;font-size:16px;margin:4px 0 6px}
+.mprog{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.mprog span{font-size:13px;color:var(--mu);background:rgba(255,255,255,.07);border-radius:999px;padding:5px 10px}
+.mprog b{color:#fff}
+.mcap{margin:22px 0 8px}
+.mcap h3{font:800 22px/1.05 var(--cond);margin:0;color:#fff}
+.mcap h3 small{font:600 13px/1 var(--body);color:var(--mu);margin-left:6px}
+.mcap p{margin:4px 0 0;font-size:14px;color:var(--mu)}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--gi);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.mrow .mn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--mat);color:#fff;font:800 16px/30px var(--cond);text-align:center}
+.mrow .mt{flex:1;min-width:0;font:700 18px/1.15 var(--cond)}
+.mrow .mt small{display:block;font:500 13px/1.3 var(--body);color:var(--ink2);margin-top:2px}
+.mst{flex:0 0 auto;font:700 12px/1 var(--cond);padding:4px 7px 3px;border-radius:5px;letter-spacing:.02em;background:#dfe4ea;color:var(--ink2)}
+.mst.s-prac{background:#2a6fb0;color:#fff}.mst.s-rolas{background:#1f8a8a;color:#fff}.mst.s-ok{background:var(--ok);color:#fff}
+.mf-cap{font:700 13px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--gold);margin-top:14px}
+.mf-t{font:800 27px/1.05 var(--cond);margin:6px 0 8px}
+.mf-q{font-size:15px;color:#d6e1ec;border-left:3px solid var(--gold);padding:2px 0 2px 10px}
+.mf-h{font:700 19px/1.1 var(--cond);color:#fff;margin:20px 0 8px}
+.mf-steps{list-style:none;margin:0;padding:0;counter-reset:p}
+.mf-steps li{counter-increment:p;position:relative;padding:9px 12px 9px 46px;margin-bottom:6px;background:var(--gi);color:var(--ink);border-radius:10px;font-size:15px}
+.mf-steps li::before{content:counter(p);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--mat);color:#fff;font:800 15px/26px var(--cond);text-align:center}
+.mf-err{list-style:none;margin:0;padding:0}
+.mf-err li{position:relative;padding:4px 0 4px 26px;font-size:15px;color:#eef3f8}
+.mf-err li::before{content:'✕';position:absolute;left:4px;top:4px;color:#ff8a8f;font-weight:700}
+.mf-x{background:rgba(255,255,255,.07);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:15px}
+.mf-x .si{color:var(--mu);font-size:13px}
+.mf-x .si b{color:#fff;font-weight:600;font-size:15px}
+.mf-x .haz{margin-top:3px;color:#fff}
+.mf-x .haz::before{content:'→ ';color:var(--gold);font-weight:700}
+.mf-d{background:rgba(232,185,49,.14);border-radius:10px;padding:10px 12px;font-size:15px}
+.mf-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mf-act a,.mf-act button{border:0;border-radius:10px;padding:11px 13px;background:rgba(255,255,255,.12);color:#fff;font:700 16px/1 var(--cond);text-decoration:none}
+.mf-act a.yt{background:#c62f3a}
+.mf-act button.go{background:var(--ok)}
+.mf-nav{display:flex;gap:8px;margin-top:14px}
+.mf-nav button{flex:1;border:0;border-radius:10px;padding:11px 8px;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;font:600 14px/1.2 var(--body)}
+.mf-nav button:disabled{opacity:.35}
+.mf-close{float:right;border:0;background:none;color:var(--mu);font-size:28px;line-height:1;padding:8px 2px}
+.sact button.man{background:var(--mat);color:#fff}
+nav.tabs button{font-size:11px;letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="evo.css">
@@ -323,6 +369,7 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
  <div class="tiles">
   <button class="tile" data-go="repaso" data-all="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><b>Repaso</b><small id="hRep">Recordar lo que viste en clase</small><span class="tb red" id="hRepB" hidden></span></button>
   <button class="tile" data-go="debil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"/></svg><b>Estudiar</b><small id="hEst">Tu lista de técnicas a aprender</small></button>
+  <button class="tile" data-go="libro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg><b>Manual</b><small>Fichas paso a paso para escapar y atacar</small></button>
   <button class="tile" data-go="arbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg><b>Árbol</b><small>Posiciones, técnicas y cómo se conectan</small></button>
   <button class="tile" data-go="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Clase de hoy</b><small>Apunta lo que viste al salir</small></button>
   <button class="tile" data-go="evo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-6 4 3 7-9M15 8h5v5"/></svg><b>Evolución</b><small id="hEvo">Cómo avanza cada técnica</small></button>
@@ -333,6 +380,7 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
   <button data-go="add" data-to="mineH">Mis técnicas<span>›</span></button>
   <button data-go="evo" data-to="weakH">Puntos débiles<span>›</span></button>
   <button data-go="gen" data-to="setD">Ajustes de la sesión<span>›</span></button>
+  <button data-go="perfil" data-to="notifH">Avisos<span>›</span></button>
   <button data-go="perfil" data-to="syncH">Sincronizar dispositivos<span>›</span></button>
   <button data-go="add" data-to="bakH">Copia de seguridad<span>›</span></button>
  </div>
@@ -440,8 +488,18 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
   <label>Días de entreno por semana</label><div class="seg" id="pfDays" style="margin-top:4px"></div>
   <label>Tu objetivo</label><div class="seg" id="pfGoal" style="margin-top:4px"><button data-v="progresar">Progresar</button><button data-v="competir">Competir</button><button data-v="salud">Salud</button></div>
  </div>
+ <h3 class="sec" id="notifH">Avisos</h3>
+ <div id="notifBox"></div>
  <h3 class="sec" id="syncH">Sincronizar dispositivos</h3>
  <div id="syncBox"></div>
+</section>
+
+<section id="libro" class="hidden">
+ <h3 class="sec">Manual de estudio</h3>
+ <p class="muted">Escapa y enlaza con el ataque. Cada ficha trae el paso a paso, los errores típicos, qué hacer según reaccione, un drill y un vídeo.</p>
+ <input class="msearch" id="mQ" type="search" placeholder="Buscar: triángulo, montada, toreando…" aria-label="Buscar en el manual">
+ <div class="mprog" id="mProg"></div>
+ <div id="mList"></div>
 </section>
 
 <section id="add" class="hidden">
@@ -500,6 +558,7 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
  <button data-v="repaso"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Repaso<span class="badge" id="badge" hidden></span></button>
  <button data-v="arbol"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg>Árbol</button>
  <button data-v="debil"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"/></svg>Estudiar</button>
+ <button data-v="libro"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Manual</button>
  <button data-v="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Clase</button>
 </div></nav>
 <dialog class="dsheet" id="sheet"></dialog>
@@ -526,9 +585,401 @@ input[type=date]{width:100%;background:var(--gi);color:var(--ink);border:0;borde
  <div class="trow" style="margin-top:16px"><button class="ghost" id="seCancel" style="margin-top:0">Cancelar</button><button class="big go" id="seSave" style="margin-top:0">Guardar cambios</button></div>
  <button class="del" id="seDel" style="margin-top:12px;color:#ff8a8f">Quitar de la lista</button>
 </div></div>
+<div class="sheet" id="mSheet" hidden><div class="sheet-in" id="mBody"></div></div>
 <div class="viewer" id="viewer" hidden><img id="viewImg" alt="Foto de la técnica"></div>
 
 <script>
+// --- Manual de estudio: datos ---
+const MAN_CAP=[
+ {id:'subm',n:'Escapes de sumisión',i:'Primero sobrevives, luego sales y en el mismo movimiento pasas o tomas posición. Nada de escapar y quedarte esperando.'},
+ {id:'inmo',n:'Escapes de inmovilización',i:'Montada y control lateral: marcos, cadera y puente para crear espacio, y enlace directo con guardia, barrida o espalda.'},
+ {id:'gcab',n:'Guardia cerrada abajo',i:'Rompe la postura antes de atacar. Cada ataque prepara el siguiente según cómo defienda.'},
+ {id:'gcar',n:'Guardia cerrada arriba y pases',i:'Postura, abrir y pasar. La postura te protege de todo lo del capítulo anterior.'},
+ {id:'ctrl',n:'Control y finalización',i:'Lo que haces cuando el escape o el pase te dejan arriba.'},
+ {id:'resto',n:'Guardia abierta y de pie',i:'Para mantener la guardia y para empezar la pelea donde te interesa.'}
+];
+const MANUAL=[
+// ---------- Escapes de sumisión ----------
+{id:'tri',c:'subm',t:'Salida de triángulo → pase',al:['Salida de triángulo (ya cerrado)','Salida de triángulo'],
+ q:'Te ha cerrado el triángulo desde guardia y el brazo atrapado aún no está estirado.',
+ p:['Postura primero: cabeza arriba, espalda recta. No dejes que te tire de la cabeza hacia abajo.',
+  'Codo del brazo atrapado pegado a tu costado. No dejes que lo cruce por su línea media.',
+  'Levántate y carga tu peso sobre él (apilar): sus rodillas van hacia su cara y su cadera se despega del suelo.',
+  'Camina alrededor hasta cuadrarte de frente con él para quitarle el ángulo.',
+  'Desde el apilado, controla su cadera con la mano libre, saca la cabeza y pasa al lado hasta cien kilos.'],
+ e:['Quedarte de rodillas con la cabeza baja esperando a que afloje.',
+  'Empujarle el pecho con el brazo libre estirado: te lo cambia a armbar.',
+  'Dejar que el brazo atrapado cruce su línea media: el triángulo se cierra del todo.'],
+ x:[['Te baja la cabeza con las manos','Manos a su cadera y recupera la postura antes de intentar nada más'],
+  ['Abre las piernas para cambiar a armbar','Junta las manos y sal con hitchhiker o apilando'],
+  ['Suelta las piernas al notar el apilado','Pasa ya: presión de hombro y cien kilos']],
+ d:'Tu compañero cierra el triángulo al 30\u00a0%. Recuperas postura, apilas y pasas a cien kilos. 5 repeticiones por lado y luego al 50\u00a0%.',
+ v:'https://www.youtube.com/watch?v=v-uUEuCEqWI'},
+{id:'pretri',c:'subm',t:'Prevenir el triángulo en guardia cerrada',al:['Prevenir el triángulo'],
+ q:'Estás dentro de su guardia cerrada, antes de que te ataque.',
+ p:['Los dos brazos dentro o los dos fuera, nunca uno y uno.',
+  'Si un brazo se queda dentro y el otro fuera, mete o saca el otro enseguida.',
+  'Codos pegados a tus costillas y manos en su cadera.',
+  'Espalda recta y cabeza alta: sin postura no hay defensa.',
+  'Si sube una pierna hacia tu hombro, bájala con el codo y vuelve a cuadrarte.'],
+ e:['Agarrar su cinturón con un brazo dentro y otro fuera.',
+  'Apoyar las manos en su pecho con los brazos estirados.',
+  'Bajar la cabeza para «descansar» dentro de la guardia.'],
+ x:[['Te tira del brazo para cruzar la pierna','Codo atrás pegado a la cadera y bloquea su rodilla con el antebrazo'],
+  ['Cierra mal el triángulo','Apila y pasa antes de que ajuste'],
+  ['Abre la guardia','Controla sus piernas y empieza a pasar']],
+ d:'Guardia cerrada durante 1 minuto: tu compañero solo intenta subir la pierna a tu hombro y tú solo cuidas la posición de los brazos.',
+ v:'https://www.youtube.com/watch?v=v-uUEuCEqWI&t=172s'},
+{id:'hitch',c:'subm',t:'Salida de armbar: hitchhiker → pase',al:['Salida de armbar desde guardia','Salida de armbar'],
+ q:'Te ataca el armbar desde guardia y aún tienes las manos juntas.',
+ p:['Junta las manos (o agarra tu solapa) para que no pueda estirarte el brazo.',
+  'Controla su pierna del lado de tu cabeza para que no pueda girar a omoplata.',
+  'Gira el pulgar del brazo atacado hacia fuera, como si hicieras autostop.',
+  'Rota hacia su cabeza, nunca hacia sus piernas, hasta que el codo apunte al suelo.',
+  'Saca el brazo y cae de lado sobre sus piernas: knee slice o directo a cien kilos.'],
+ e:['Girar hacia sus piernas: le das el brazo.',
+  'Soltar las manos antes de haber rotado.',
+  'Dejar su pierna libre: te cambia a omoplata.'],
+ x:[['Te sigue tirando del brazo mientras giras','No sueltes las manos hasta haber rotado del todo'],
+  ['Intenta recuperar la guardia','Mantén la postura y empieza a pasar de nuevo'],
+  ['Se queda de lado','Knee slice o cien kilos con presión de hombro']],
+ d:'Tu compañero coloca el armbar desde abajo sin apretar. Hitchhiker y terminas en cien kilos. 5 por lado.',
+ v:'https://www.youtube.com/watch?v=rn4Cq7hGgdk'},
+{id:'stack',c:'subm',t:'Salida de armbar: apilar → toreando',al:[],
+ q:'El armbar está puesto pero el codo aún no ha pasado de su cadera.',
+ p:['Junta las manos y protege el codo.',
+  'Pon un pie en el suelo y levántate hacia él, sin echarte atrás.',
+  'Carga tu peso sobre sus hombros: su cadera sube y pierde fuerza en las piernas.',
+  'Saca el codo por el hueco cuando su cadera esté en el aire.',
+  'Recula ya de pie, agarra pantalón o rodillas y pasa con toreando.'],
+ e:['Apilar tarde, con el brazo ya estirado.',
+  'Quedarte de rodillas en vez de subir.',
+  'Sacar el brazo y quedarte lejos sin controlar sus piernas.'],
+ x:[['Al sacar el brazo cierra triángulo','Postura y salida de triángulo'],
+  ['Se queda en guardia abierta','Controla piernas y toreando']],
+ d:'Armbar al 30\u00a0%: apilar, sacar el codo y toreando hasta cien kilos. 5 por lado.',
+ v:'https://www.youtube.com/watch?v=04LT-fIPlgw'},
+{id:'guill',c:'subm',t:'Defensa de guillotina → cien kilos',al:['Defensa de guillotina'],
+ q:'Estás en su guardia y te mete una guillotina con tu brazo dentro.',
+ p:['Mano libre a su antebrazo, el que estrangula, y tira hacia abajo para respirar.',
+  'Barbilla abajo y hombro contra su cara.',
+  'Pasa hacia el lado del brazo que ahoga, saltando su pierna.',
+  'Baja la cadera y el peso: pecho contra pecho.',
+  'Asienta cien kilos en ese lado y saca la cabeza.'],
+ e:['Tirar de la cabeza hacia atrás: aprieta más.',
+  'Quedarte dentro de su guardia cerrada aguantando.',
+  'Pasar hacia el lado contrario al brazo que ahoga.'],
+ x:[['Te mantiene en guardia cerrada','No esperes: abre o salta la pierna hacia el lado del brazo que ahoga'],
+  ['Suelta para recuperar guardia','Ya estás arriba: crossface y kimura o americana']],
+ d:'Guillotina floja desde guardia. Pasas al lado del brazo y te quedas 10 segundos en cien kilos. 5 por lado.',
+ v:'https://www.youtube.com/watch?v=FOV0sMQoNkw'},
+{id:'kimd',c:'subm',t:'Defensa de kimura → pase',al:['Defensa de kimura'],
+ q:'Desde guardia te agarra la muñeca para la kimura.',
+ p:['Agarra tu cinturón o tu pantalón con la mano atacada.',
+  'Codo pegado al cuerpo: que no pueda separarte el brazo.',
+  'Postura recta, peso hacia delante.',
+  'Cuando se siente para hacerla, empújale de espaldas con tu peso.',
+  'Con él plano en el suelo, controla la cadera y pasa al lateral.'],
+ e:['Soltar el agarre del cinturón para empujar.',
+  'Echarte atrás: le das espacio para girarte el brazo.',
+  'Quedarte quieto mientras él se sienta y te barre.'],
+ x:[['Se sienta y te intenta barrer (hip bump)','Pon base con la mano libre y empújale de espaldas'],
+  ['Cambia a guillotina','Defensa de guillotina'],
+  ['Te suelta y cierra la guardia','Postura y abrir la guardia']],
+ d:'Tu compañero solo busca la kimura desde guardia y tú solo defiendes y empujas al suelo. Rondas de 1 minuto.',
+ v:'https://www.youtube.com/watch?v=aerArTFp0bo'},
+{id:'rnc',c:'subm',t:'Escape de mata-leão → quedar encima',al:['Escape de espalda'],
+ q:'Te ha tomado la espalda con ganchos y busca el cuello.',
+ p:['Barbilla abajo y dos manos a la mano que ahoga: tira hacia abajo.',
+  'Baja los hombros al suelo por el lado del brazo que ahoga.',
+  'Quita el gancho de ese lado con la mano o con el pie.',
+  'Pasa la cadera por encima de esa pierna hasta tener la espalda en el suelo.',
+  'Gira hacia él y quédate en su guardia o media guardia por arriba.'],
+ e:['Pelear con una sola mano contra su brazo.',
+  'Caer hacia el lado del brazo de abajo: te vuelve a montar.',
+  'Girar hacia él antes de tener los hombros en el suelo.'],
+ x:[['Te pone el triángulo de cuerpo','Primero el cuello; luego cambia la cadera de lado para abrir sus piernas'],
+  ['Te sigue con la montada al girar','Codo-rodilla desde la montada'],
+  ['Cambia de mano para ahogar','Cambia tú también de lado: siempre hacia el brazo que ahoga']],
+ d:'Empezáis en espalda con cinturón de seguridad. Él solo busca el cuello y tú solo escapas. 1 minuto, cambiáis.',
+ v:'https://www.youtube.com/watch?v=c_Y33XNvMH4'},
+// ---------- Escapes de inmovilización ----------
+{id:'upa',c:'inmo',t:'Montada: upa → abrir su guardia',al:['Escape de montada: upa (puente y rodar)','Upa'],
+ q:'Te ha montado y está bajo, con el pecho cerca del tuyo.',
+ p:['Atrapa un brazo suyo por encima del codo, pegado a tu pecho.',
+  'Bloquea con tu pie su pie del mismo lado.',
+  'Pies cerca del culo y puente alto en diagonal, hacia tu hombro contrario.',
+  'Rueda y cae dentro de su guardia con postura: codos dentro, cabeza arriba.',
+  'Empieza a abrir su guardia en el momento.'],
+ e:['Puente recto hacia arriba: no rueda nadie.',
+  'Atrapar el brazo pero no el pie: pone base y se queda.',
+  'Caer sin postura: te espera un triángulo o un armbar.'],
+ x:[['Pone la mano en el suelo para frenar','Ese hueco es tu codo-rodilla'],
+  ['Sube la montada a tus axilas','Marcos en su cadera, bájalo con un puente pequeño y empieza de nuevo'],
+  ['Te cierra la guardia al caer','Postura y abrir la guardia']],
+ d:'10 upas por lado al 50\u00a0%. Luego tu compañero defiende poniendo una mano y tú encadenas con codo-rodilla.',
+ v:'https://www.youtube.com/watch?v=UyxNPnR24hE'},
+{id:'codo',c:'inmo',t:'Montada: codo-rodilla → media guardia y barrida',al:['Escape de montada: codo-rodilla','Codo-rodilla'],
+ q:'Está en montada con las rodillas abiertas o sentado alto.',
+ p:['Ponte de lado y antebrazo como marco en su cadera o muslo.',
+  'Puente pequeño para levantar su peso y gamba hacia ese lado.',
+  'Mete el codo por dentro de su rodilla y empújala hacia abajo.',
+  'Mete tu rodilla y saca la pierna atrapada: media guardia.',
+  'Gana el underhook y sal a la espalda o barre. Si te sale guardia completa, rompe la postura.'],
+ e:['Empujar su pecho con los brazos estirados: americana o armbar.',
+  'Hacer gamba sin puente: su peso no te deja mover la cadera.',
+  'Quedarte plano en media guardia sin underhook.'],
+ x:[['Sube las rodillas para frenar la gamba','Ahora hay hueco para el upa'],
+  ['Te pone crossface en media guardia','Marco en su cara y vuelve a ganar el underhook'],
+  ['Pasa a cien kilos','Marcos y reponer guardia']],
+ d:'Codo-rodilla a un lado y al otro hasta guardia completa: 10 seguidas. Después al 50\u00a0% con resistencia.',
+ v:'https://www.youtube.com/watch?v=RvVX2kSTd8g'},
+{id:'combo-m',c:'inmo',t:'Montada: combo upa ↔ codo-rodilla',al:[],
+ q:'Las dos salidas de la montada juntas: lo que defienda una abre la otra.',
+ p:['Amenaza el upa de verdad: brazo y pie atrapados, puente fuerte.',
+  'Si pone la mano en el suelo para frenar, su rodilla se separa: gamba y codo-rodilla.',
+  'Si sube las rodillas para frenar la gamba, se queda alto y suelto: upa.',
+  'Alterna sin parar hasta que una entre.'],
+ e:['Hacer cada una a medias por miedo a la otra.',
+  'Parar entre intento e intento: le das tiempo a asentarse.'],
+ x:[['Pone base con la mano','Codo-rodilla'],['Sube las rodillas','Upa'],['Se tumba pesado sobre ti','Marcos en el cuello y la cadera y empieza otra vez']],
+ d:'Rondas de 1 minuto desde montada: él mantiene, tú solo puedes usar upa y codo-rodilla.',
+ v:'https://www.youtube.com/watch?v=qXMmwWjZnLU'},
+{id:'lat-g',c:'inmo',t:'Control lateral: reponer guardia → atacar',al:['Escape de control lateral (reponer guardia)','Escape de control lateral'],
+ q:'Te ha pasado y está en cien kilos.',
+ p:['Marcos: un antebrazo contra su cuello y el otro en su cadera.',
+  'Puente pequeño para crear espacio.',
+  'Gamba alejándote: mueves tú la cadera, no le empujas a él.',
+  'Mete la rodilla de abajo entre los dos y repón la guardia.',
+  'Nada más cerrar, rompe la postura y ataca: cruzada o triángulo.'],
+ e:['Brazos lejos del cuerpo: kimura o americana.',
+  'Empujar con los brazos en lugar de bloquear y mover la cadera.',
+  'Quedarte plano de espaldas.'],
+ x:[['Se pasa a montada cuando haces gamba','Codo-rodilla'],
+  ['Bloquea tu rodilla con su cadera','Cambia a ir a rodillas'],
+  ['Cambia de lado','Recoloca los marcos y repite']],
+ d:'Desde cien kilos al 50\u00a0%: repones guardia y atacas en los 5 segundos siguientes. 5 repeticiones.',
+ v:'https://www.youtube.com/watch?v=GFyuu8sAUtg'},
+{id:'lat-r',c:'inmo',t:'Control lateral: a rodillas → single leg o espalda',al:[],
+ q:'Te bloquea la reposición de guardia o se queda alto.',
+ p:['Marco en su cadera y gamba para crear hueco.',
+  'Mete el underhook con el brazo que tienes más cerca de sus caderas.',
+  'Gira hacia el suelo y sube a rodillas pegado a él, cabeza en su costado.',
+  'Agarra su pierna: single leg desde rodillas.',
+  'Si se queda alto o se separa, toma la espalda.'],
+ e:['Intentarlo con su crossface puesto.',
+  'Girar hacia el lado sin underhook: le das la espalda.',
+  'Subir a rodillas lejos de él: quedas en tortuga.'],
+ x:[['Te mete un whizzer','Cabeza pegada y cambia a single leg'],
+  ['Se echa encima de tu espalda','Vuelve a girar dentro y repón guardia'],
+  ['Se queda alto','Toma la espalda']],
+ d:'Desde cien kilos: underhook, subir a rodillas y single leg. 5 por lado.',
+ v:'https://www.youtube.com/watch?v=v7kmKKtBIpg'},
+{id:'media',c:'inmo',t:'Media guardia por debajo: underhook → espalda o barrida',al:['Media guardia por debajo: underhook','Media guardia underhook'],
+ q:'Estás en media guardia abajo, normalmente después de un escape.',
+ p:['Ponte de lado, nunca plano.',
+  'Gana el underhook en el lado de su pierna atrapada.',
+  'Cabeza pegada a su pecho, debajo de su barbilla.',
+  'Sube a rodillas a su lado (dogfight).',
+  'Si se queda alto, toma la espalda. Si echa el peso hacia ti, bárrele.'],
+ e:['Quedarte plano sin underhook.',
+  'Cabeza lejos de él: te pone crossface.',
+  'Agarrar sin moverte: el underhook es para salir, no para quedarse.'],
+ x:[['Mete un whizzer','Cabeza pegada, cambia a single leg o barre hacia ese lado'],
+  ['Te pone crossface','Marco en su cara y vuelve a ganar el underhook'],
+  ['Se echa hacia atrás','Sigue y toma la espalda']],
+ d:'Empezáis en media guardia: él busca crossface y tú el underhook. Gana quien lo consiga primero. 10 rondas.',
+ v:'https://www.youtube.com/watch?v=a1v2DgNI5rM'},
+// ---------- Guardia cerrada abajo ----------
+{id:'post',c:'gcab',t:'Guardia cerrada abajo: romper la postura',al:['Romper la postura en guardia cerrada','Romper la postura'],
+ q:'Lo primero en cuanto cierras la guardia.',
+ p:['Agarres: cuello y manga, o doble cuello.',
+  'Guardia alta: piernas por encima de su cadera, no en su culo.',
+  'Tira con las rodillas hacia tu pecho y a la vez con los brazos.',
+  'Cuando baje, abrázale la cabeza o mete un overhook.',
+  'Controla la postura antes de atacar.'],
+ e:['Tirar solo con los brazos.',
+  'Guardia baja: no le mueves.',
+  'Dejar que apoye las manos en tu pecho.'],
+ x:[['Pone las manos en tu cadera','Rompe un agarre y vuelve a tirar con las piernas'],
+  ['Se levanta','Abre la guardia y busca barrida o recupera agarres'],
+  ['Se echa atrás con fuerza','Barrida de cadera']],
+ d:'Tu compañero mantiene la postura al 50\u00a0% y tú solo intentas romperla. Rondas de 1 minuto.',
+ v:'https://www.youtube.com/watch?v=KJ5zWkGROM0'},
+{id:'cruz',c:'gcab',t:'Guardia cerrada abajo: combo cruz – triángulo – armbar',al:['Combo cruz – triángulo – armbar','Combo cruz triángulo armbar'],
+ q:'Con la postura rota y agarre en el cuello.',
+ p:['Primera mano profunda en el cuello cruzado, pulgar dentro.',
+  'Segunda mano en el otro lado del cuello y codos hacia fuera para la cruzada.',
+  'Si defiende levantando un brazo, ese brazo queda fuera: triángulo.',
+  'Si empuja tu pecho con el brazo estirado: armbar.',
+  'En los tres casos, cadera alta y ángulo antes de cerrar.'],
+ e:['Primera mano poco profunda: no hay amenaza.',
+  'Atacar sin ángulo: se escapa apilando.',
+  'Quedarte con una sola opción cuando defiende.'],
+ x:[['Levanta un brazo para quitarse la cruzada','Triángulo'],['Te empuja con el brazo estirado','Armbar'],['Apila contra el triángulo','Cambia a armbar o barre']],
+ d:'Cadena en bucle: cruzada → triángulo → armbar → cruzada, despacio y fluido. 3 minutos.',
+ v:'https://www.youtube.com/watch?v=KX8D-yGNiSI'},
+{id:'hip',c:'gcab',t:'Guardia cerrada abajo: barrida de cadera → kimura o guillotina',al:['Barrida de cadera (hip bump)','Barrida de cadera'],
+ q:'Cuando se sienta erguido y recupera la postura.',
+ p:['Abre la guardia y siéntate apoyado en el codo y luego en la mano.',
+  'Brazo libre por encima de su hombro.',
+  'Empuja con la cadera hacia arriba y hacia él.',
+  'Rueda y acaba en montada.',
+  'Si apoya la mano para no caer, kimura. Si baja la cabeza, guillotina.'],
+ e:['Sentarte despacio: ve venir la barrida.',
+  'No llegar por encima de su hombro.',
+  'Empujar solo con el brazo, sin cadera.'],
+ x:[['Apoya la mano en el suelo','Kimura'],['Te abraza y baja la cabeza','Guillotina'],['Se echa hacia atrás','Recupera la guardia y vuelve a empezar']],
+ d:'Barrida de cadera, kimura y guillotina en bucle según la reacción que elija tu compañero. 3 minutos.',
+ v:'https://www.youtube.com/watch?v=7KZ9FXvJjU0'},
+{id:'tij',c:'gcab',t:'Guardia cerrada abajo: barrida de tijera',al:['Barrida de tijera'],
+ q:'Con agarres de cuello y manga y él de rodillas.',
+ p:['Agarres de cuello y manga.',
+  'Abre la guardia y saca la cadera hacia un lado.',
+  'Espinilla de arriba cruzada en su cadera; pierna de abajo en su rodilla.',
+  'Tira de él hacia ti y arriba con los agarres.',
+  'Corta: pierna de abajo barre su rodilla y la de arriba empuja. Acaba en montada.'],
+ e:['No sacar la cadera: no hay ángulo.',
+  'Barrer sin cargar su peso antes.',
+  'Soltar la manga: pone base con ese brazo.'],
+ x:[['Pone base con la mano','Cambia a barrida de cadera'],['Se levanta','Guardia abierta y busca otra barrida']],
+ d:'10 tijeras por lado al 50\u00a0%.',
+ v:'https://www.youtube.com/watch?v=zXM-s4SeA9Y'},
+// ---------- Guardia cerrada arriba y pases ----------
+{id:'postA',c:'gcar',t:'Guardia cerrada arriba: postura y control',al:[],
+ q:'En cuanto te cierra la guardia.',
+ p:['Rodillas abiertas y cadera baja, adelantada.',
+  'Espalda recta y cabeza alta.',
+  'Una mano en sus solapas o pecho y la otra en su cadera.',
+  'Codos dentro, pegados al cuerpo.',
+  'Con la postura ganada, empieza a abrir.'],
+ e:['Manos lejos y codos abiertos.',
+  'Apoyarte en su pecho con los brazos estirados.',
+  'Cabeza baja.'],
+ x:[['Te rompe la postura','Manos a su cadera y vuelve a subir'],['Te ataca un brazo','Mira «Escapes de sumisión»'],['Se queda quieto','Abre la guardia']],
+ d:'Tu compañero intenta romper tu postura durante 1 minuto y tú solo la mantienes.',
+ v:'https://www.youtube.com/watch?v=j3AKfWEhOH8'},
+{id:'abrir',c:'gcar',t:'Guardia cerrada arriba: abrir (de rodillas o de pie)',al:['Abrir guardia cerrada (de rodillas / de pie)','Abrir guardia cerrada'],
+ q:'Con la postura firme.',
+ p:['De rodillas: una rodilla en su coxis y la otra atrás, abierta en ángulo.',
+  'Una mano controla sus solapas y la otra empuja su rodilla hacia abajo.',
+  'Gira un poco y saca la cadera hacia atrás hasta que se abran los pies.',
+  'De pie: levántate con postura y mano en su cadera; cuando se abra, controla sus piernas.',
+  'Al abrirse, pasa en ese momento: toreando o knee slice.'],
+ e:['Abrir con los brazos dentro de su guardia y sin postura.',
+  'Levantarte sin control de su cadera: te barre.',
+  'Abrir y quedarte parado.'],
+ x:[['Te ataca mientras abres','Postura primero, después vuelve a abrir'],['Pasa a guardia abierta','Toreando o knee slice'],['Se agarra a tu cuello','Mantén la postura y sigue abriendo']],
+ d:'Abrir la guardia y pasar hasta cien kilos: 5 de rodillas y 5 de pie.',
+ v:'https://www.youtube.com/watch?v=FChiT98_Cgg'},
+{id:'tor',c:'gcar',t:'Pase toreando',al:['Pase toreando','Toreando'],
+ q:'Guardia abierta con sus piernas por delante.',
+ p:['Agarra el pantalón o las rodillas.',
+  'Lleva sus piernas hacia un lado, al suelo.',
+  'Da un paso rápido al lado contrario, rodeando sus pies.',
+  'Pon el pecho sobre él y llega a cien kilos.',
+  'Asienta: crossface y cadera.'],
+ e:['Agarrar sin llevar sus piernas al suelo.',
+  'Pasar lejos y sin peso: te repone la guardia.',
+  'Parar a medio pase.'],
+ x:[['Te persigue con las piernas','Cambia de dirección (doble toreando)'],['Pone escudo de rodilla','Cambia a knee slice'],['Hace gamba para reponer','Rodilla en el vientre']],
+ d:'Pasar y volver a la guardia abierta en bucle: 2 minutos, el compañero al 30\u00a0%.',
+ v:'https://www.youtube.com/watch?v=Cfc6Jo1QDOY'},
+{id:'knee',c:'gcar',t:'Pase cortando la rodilla (knee slice)',al:['Pase cortando la rodilla (knee slice)','Knee slice'],
+ q:'Cuando estás cerca y tiene una pierna adelantada.',
+ p:['Underhook o control del cuello.',
+  'Pon la rodilla en cuchilla sobre su muslo.',
+  'Corta en diagonal hacia el suelo controlando su cabeza.',
+  'Saca la pierna de atrás y llega a cien kilos.',
+  'Controla la cabeza y la cadera antes de soltar nada.'],
+ e:['Cortar sin control de la parte de arriba: te coge la espalda.',
+  'Quedarte apoyado en la rodilla sin terminar.',
+  'Dejar que te meta un underhook.'],
+ x:[['Mete escudo de rodilla y underhook','Cambia a toreando hacia el otro lado'],['Te toma la pierna de atrás','Sigue cortando y aplasta su hombro'],['Gira hacia ti','Presión de hombro y camina hacia su cabeza']],
+ d:'Knee slice al 50\u00a0% alternando lados. 5 por lado.',
+ v:'https://www.youtube.com/watch?v=I66SzufFJT0'},
+// ---------- Control y finalización ----------
+{id:'mont',c:'ctrl',t:'Mantener la montada',al:['Mantener la montada'],
+ q:'Cuando llegas a montada y te intenta sacar.',
+ p:['Base ancha y peso en la cadera, no en las manos.',
+  'Si hace puente, abre los brazos como base y hunde la cadera.',
+  'Si hace gamba, sube las rodillas hacia sus axilas.',
+  'Ganar la cabeza y un brazo antes de atacar.',
+  'Desde montada alta: americana, armbar o cruzada.'],
+ e:['Apoyar las manos en el suelo cerca de él: upa.',
+  'Quedarte sentado en su barriga: codo-rodilla.',
+  'Atacar antes de estabilizar.'],
+ x:[['Hace puente','Base con la mano y cadera abajo'],['Hace codo-rodilla','Sube las rodillas y bloquea su codo'],['Te empuja el pecho','Armbar']],
+ d:'Rondas de 1 minuto: él escapa, tú solo mantienes.',
+ v:'https://www.youtube.com/watch?v=uUwx477ZKjQ'},
+{id:'back',c:'ctrl',t:'Toma de espalda: cinturón de seguridad y ganchos',al:['Toma de espalda: cinturón de seguridad y ganchos','Toma de espalda'],
+ q:'Cuando gira, se queda alto en tortuga o se escapa mal.',
+ p:['Cinturón de seguridad: un brazo por encima del hombro y otro por debajo de la axila.',
+  'Pecho pegado a su espalda.',
+  'Ganchos después del cinturón, nunca antes.',
+  'Cabeza pegada a la suya, del lado del brazo de abajo.',
+  'Que no se gire hacia ti: el cinturón manda.'],
+ e:['Meter ganchos sin control de arriba.',
+  'Dejar espacio entre tu pecho y su espalda.',
+  'Cruzar los pies: te hace una llave de tobillo.'],
+ x:[['Baja los hombros al suelo','Sube y recoloca, o cambia a montada'],['Te quita un gancho','Recoloca el gancho o pasa a triángulo de cuerpo'],['Defiende el cuello','Cambia a armbar desde la espalda']],
+ d:'Desde tortuga: cinturón, ganchos y aguantar 20 segundos mientras él intenta escapar.',
+ v:'https://www.youtube.com/watch?v=N_rQ0kuir6E'},
+{id:'mata',c:'ctrl',t:'Mata-leão',al:['Mata-leão','Mata leao'],
+ q:'Desde la espalda con cinturón de seguridad.',
+ p:['El brazo que va por encima del hombro rodea el cuello.',
+  'Codo bajo su barbilla.',
+  'La mano del brazo que ahoga agarra tu otro bíceps, y la mano de ese otro brazo va detrás de su cabeza.',
+  'Aprieta con la espalda y abriendo el pecho, no solo con los brazos.'],
+ e:['Codo lejos de su barbilla: es una llave de mandíbula, no estrangulación.',
+  'Apretar sin cerrar el codo.',
+  'Soltar los ganchos para apretar.'],
+ x:[['Baja la barbilla','Pasa el antebrazo poco a poco o cambia a armbar'],['Defiende con las dos manos','Cambia de agarre o ataca el brazo']],
+ d:'Desde espalda: 10 entradas lentas buscando el codo bajo la barbilla.',
+ v:'https://www.youtube.com/watch?v=T6KFE37K07s'},
+// ---------- Guardia abierta y de pie ----------
+{id:'ret',c:'resto',t:'Retención de guardia abierta',al:['Retención de guardia abierta'],
+ q:'Cuando te intenta pasar la guardia abierta.',
+ p:['Pies y manos activos: siempre algo entre él y tu pecho.',
+  'Rodillas hacia el pecho.',
+  'Mueve la cadera, no solo las piernas.',
+  'Si llega al lado, marco en el hombro y gamba para recolocar la rodilla.'],
+ e:['Quedarte plano.',
+  'Piernas estiradas: las coge y pasa.',
+  'Mover las piernas sin mover la cadera.'],
+ x:[['Toreando','Gira la cadera hacia él y recoloca los pies'],['Knee slice','Escudo de rodilla y underhook'],['Presión','Marcos y gamba']],
+ d:'Rondas de 1 minuto: él solo pasa y tú solo retienes.',
+ v:'https://www.youtube.com/watch?v=guvkB6NvL_U'},
+{id:'dbl',c:'resto',t:'Derribo a dos piernas (double leg)',al:['Derribo a dos piernas (double leg)','Double leg'],
+ q:'De pie, cuando está cerca y cuadrado.',
+ p:['Cambio de nivel: baja con las piernas, no con la espalda.',
+  'Entra con la rodilla adelantada entre sus pies.',
+  'Cabeza a un lado de su cuerpo, pecho contra él.',
+  'Agarra detrás de sus rodillas y empuja en diagonal.',
+  'Termina en control: pasa ya a cien kilos.'],
+ e:['Bajar la cabeza: guillotina.',
+  'Entrar desde lejos.',
+  'Derribar y quedarte en su guardia.'],
+ x:[['Se echa atrás (sprawl)','Cambia a single leg'],['Te mete guillotina','Defensa de guillotina']],
+ d:'10 cambios de nivel y entradas sin derribar, luego 5 derribos al 50\u00a0%.',
+ v:'https://www.youtube.com/watch?v=s0W2FM53WKA'},
+{id:'pull',c:'resto',t:'Tirar a guardia con seguridad',al:['Tirar a guardia con seguridad','Tirar a guardia'],
+ q:'Cuando prefieres empezar en el suelo desde tu guardia.',
+ p:['Agarres primero: cuello y manga.',
+  'Siéntate cerca de él, no lejos.',
+  'Pies a su cadera al caer.',
+  'Cierra la guardia o ponte en guardia abierta y rompe la postura.'],
+ e:['Saltar sin agarres.',
+  'Sentarte lejos: te pasa en ese momento.',
+  'Caer con las piernas muertas.'],
+ x:[['Se aleja','Guardia abierta con agarres'],['Te intenta pasar al caer','Pies a la cadera y retén']],
+ d:'10 tiradas a guardia por lado, cerrando la guardia al caer.',
+ v:'https://www.youtube.com/watch?v=JDJYWBbzspQ'}
+];
+
+const mNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const MAN_IDX={};MANUAL.forEach(m=>{[m.t,m.t.split('→')[0]].concat(m.al||[]).forEach(a=>{const k=mNorm(a);if(k&&!MAN_IDX[k])MAN_IDX[k]=m})});
+function manFor(t){const k=mNorm(t);return MAN_IDX[k]||MAN_IDX[mNorm(String(t||'').split('→')[0])]||null}
 const POS = {
  pie:{n:'De pie',r:{neutral:[
   ['Single leg','derribo',1,'cien:arriba',[['Hace sprawl y mete peso','Cabeza fuera; cambia a doble pierna o corre la pierna','cien:arriba'],['Mete whizzer y salta a la pata coja','Pierna a tu cadera y trip por detrás de su pierna de apoyo','cien:arriba']]],
@@ -842,7 +1293,7 @@ $('#aiGo').onclick=async()=>{const n=$('#notes').value.trim();if(!n){$('#notes')
 let API=false;
 function apiUrl(){const h=location.hostname;return /(^|\.)nutri-coaches\.com$/.test(h)?'https://bjj-api.nutri-coaches.com/':/^(localhost|127\.0\.0\.1)$/.test(h)?'http://localhost:8787/':'api.php'}
 function getTok(){const v=($('#tok').value||$('#tok2').value).trim();if(v){try{localStorage.setItem('bjj-token',v)}catch(e){}return v}try{return localStorage.getItem('bjj-token')||''}catch(e){return ''}}
-async function detectApi(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch(apiUrl(),{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.configured){API=true;$('#aiBox').classList.remove('hidden');$('#notesHint').textContent='Escríbelo o díctalo. Al guardar, Claude lo convierte en técnicas para tu árbol y tu repaso.';renderSync();syStart()}}catch(e){}}
+async function detectApi(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch(apiUrl(),{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.configured){API=true;$('#aiBox').classList.remove('hidden');$('#notesHint').textContent='Escríbelo o díctalo. Al guardar, Claude lo convierte en técnicas para tu árbol y tu repaso.';renderSync();syStart();renderNotif();pushSync(false).catch(()=>{})}}catch(e){}}
 async function apiConvert(n){return apiCall({notes:n})}
 async function apiCall(body){const r=await fetch(apiUrl(),{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':getTok()},body:JSON.stringify(body)});
  if(r.status===401)throw{code:'token'};if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{code:'api'};
@@ -1000,7 +1451,7 @@ function renderEst(){const cnt={pend:0,prac:0,rolas:0,ok:0};EST.forEach(x=>cnt[s
   <button data-today="${id}">Practicada hoy</button>
   ${NEXT[st]?`<button data-ss="${NEXT[st]}" data-id="${id}">Pasar a «${STS[NEXT[st]]}»</button>`:''}
   ${it.tecId?'':`<button data-stree="${id}">Pasar a mis técnicas</button>`}
-  <button data-sedit="${id}">Editar</button></div>${SOLV[it.id]?'<div class="srsl">Buscando soluciones…</div>':''}${solHtml(it)}${it.tecId?'<div class="srsl">Ya está en tus técnicas: sale en el generador y en el repaso.</div>':''}</div>`}).join('')
+  ${manFor(it.t)?`<button class="man" data-man="${esc(manFor(it.t).id)}">Manual</button>`:''}<button data-sedit="${id}">Editar</button></div>${SOLV[it.id]?'<div class="srsl">Buscando soluciones…</div>':''}${solHtml(it)}${it.tecId?'<div class="srsl">Ya está en tus técnicas: sale en el generador y en el repaso.</div>':''}</div>`}).join('')
   :`<div class="empty" style="padding:28px"><b>${EST.length?'Nada en «'+ST[SF]+'»'+(BF?' de '+esc(BF):''):'Tu lista está vacía'}</b>${EST.length?'':'Importa tu Excel, genera una lista o añade técnicas sueltas.'}</div>`}
 $('#segS').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b){SF=b.dataset.sf;renderEst()}});
 $('#bloqS').addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(b){BF=b.dataset.bf;renderEst()}});
@@ -1055,6 +1506,45 @@ $('#sGoal').addEventListener('keydown',e=>{if(e.key==='Enter')genStudy($('#sGoal
 $('#sWeak').onclick=()=>{const ks=Object.keys(W).filter(k=>W[k]>1&&validTo(k)).sort((a,b)=>W[b]-W[a]).slice(0,3);
  if(!ks.length){toast('Aún no hay puntos débiles. Marca tus fallos al entrenar');return}
  const g='Mejorar en mis posiciones más flojas: '+ks.map(lab).join(', ');$('#sGoal').value=g;genStudy(g)};
+
+// --- Manual de estudio: vista ---
+let MQ='';
+const estFor=m=>EST.find(x=>manFor(x.t)===m)||null;
+function renderMan(){const box=$('#mList');if(!box)return;
+ const q=mNorm(MQ);const hit=m=>!q||mNorm([m.t,m.q,(m.al||[]).join(' '),MAN_CAP.find(c=>c.id===m.c).n].join(' ')).includes(q);
+ const cnt={pend:0,prac:0,rolas:0,ok:0};let enLista=0;MANUAL.forEach(m=>{const it=estFor(m);if(it){enLista++;cnt[stOf(it)]++}});
+ $('#mProg').innerHTML=`<span><b>${MANUAL.length}</b> fichas</span><span><b>${enLista}</b> en tu lista</span><span><b>${cnt.prac+cnt.rolas}</b> practicando</span><span><b>${cnt.ok}</b> dominadas</span>`;
+ let n=0,html='';
+ MAN_CAP.forEach(c=>{const L=MANUAL.filter(m=>m.c===c.id);const V=L.filter(hit);
+  if(V.length){html+=`<div class="mcap"><h3>${esc(c.n)}<small>${L.length} fichas</small></h3>${q?'':`<p>${esc(c.i)}</p>`}</div>`+
+   V.map(m=>{const i=MANUAL.indexOf(m)+1;const it=estFor(m);const st=it?stOf(it):'';
+    return `<button class="mrow" data-mid="${esc(m.id)}"><span class="mn">${i}</span><span class="mt">${esc(m.t)}<small>${esc(m.q)}</small></span>${st?`<span class="mst s-${st}">${esc(STS[st])}</span>`:''}</button>`}).join('');n+=V.length}});
+ box.innerHTML=n?html:`<div class="empty" style="padding:28px"><b>Nada con «${esc(MQ)}»</b>Prueba con otra palabra: montada, guillotina, pase…</div>`}
+function openMan(id){const m=MANUAL.find(x=>x.id===id);if(!m)return;const i=MANUAL.indexOf(m);const c=MAN_CAP.find(x=>x.id===m.c);const it=estFor(m);const st=it?stOf(it):'';
+ $('#mBody').innerHTML=`<button class="mf-close" data-mclose aria-label="Cerrar">×</button>
+ <div class="mf-cap">${i+1} · ${esc(c.n)}</div><h3 class="mf-t">${esc(m.t)}</h3>
+ <div class="mf-q">${esc(m.q)}</div>${it?`<div class="srsl" style="color:var(--mu);margin-top:8px">En tu lista: ${esc(ST[st])} · ${esc(ago(it.last))}</div>`:''}
+ <div class="mf-h">Paso a paso</div><ol class="mf-steps">${m.p.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <div class="mf-h">Errores típicos</div><ul class="mf-err">${m.e.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+ <div class="mf-h">Enlace con el ataque</div>${m.x.map(r=>`<div class="mf-x"><div class="si">Si… <b>${esc(r[0].charAt(0).toLowerCase()+r[0].slice(1))}</b></div><div class="haz">${esc(r[1])}</div></div>`).join('')}
+ <div class="mf-h">Drill</div><div class="mf-d">${esc(m.d)}</div>
+ <div class="mf-act"><a class="yt" href="${esc(m.v)}" target="_blank" rel="noopener">Ver vídeo</a>
+ ${it?`<button class="go" data-mtoday="${esc(m.id)}">Practicada hoy</button><button data-mest="${esc(m.id)}">Ver en mi lista</button>`:`<button class="go" data-madd="${esc(m.id)}">Añadir a mi lista</button>`}</div>
+ <div class="mf-nav"><button data-mgo="${i-1}" ${i?'':'disabled'}>← ${i?esc(MANUAL[i-1].t):'Anterior'}</button><button data-mgo="${i+1}" ${i<MANUAL.length-1?'':'disabled'}>${i<MANUAL.length-1?esc(MANUAL[i+1].t):'Siguiente'} →</button></div>`;
+ $('#mSheet').hidden=false;$('#mSheet .sheet-in').scrollTop=0}
+$('#mList').addEventListener('click',e=>{const b=e.target.closest('[data-mid]');if(b)openMan(b.dataset.mid)});
+$('#mQ').addEventListener('input',e=>{MQ=e.target.value;renderMan()});
+$('#mSheet').addEventListener('click',async e=>{if(e.target.id==='mSheet'||e.target.closest('[data-mclose]')){$('#mSheet').hidden=true;return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mgo!=null){const m=MANUAL[+b.dataset.mgo];if(m)openMan(m.id);return}
+ const m=MANUAL.find(x=>x.id===(b.dataset.mtoday||b.dataset.madd||b.dataset.mest));if(!m)return;
+ if(b.dataset.mtoday){const it=estFor(m);if(!it)return;const p={last:Date.now()};if(stOf(it)==='pend')p.st='prac';await estUpd(it.id,p);toast('Apuntada la práctica de hoy');openMan(m.id);return}
+ if(b.dataset.madd){b.disabled=true;const c=MAN_CAP.find(x=>x.id===m.c);if(await estAdd({t:m.t,bl:c.n,pri:'alta',d:m.p.slice(0,4).join('\n')})){toast('Añadida a tu lista de estudio');openMan(m.id)}else b.disabled=false;return}
+ if(b.dataset.mest){const it=estFor(m);$('#mSheet').hidden=true;if(!it)return;SF=stOf(it);BF='';view('debil');renderEst()}});
+$('#sList').addEventListener('click',e=>{const b=e.target.closest('[data-man]');if(b)openMan(b.dataset.man)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mSheet').hidden=true});
+{const r0=renderEst;renderEst=function(){r0();renderMan()}}
+renderMan();
 
 // --- Excel: importar y exportar la lista ---
 const XCOLS=['Técnica / situación','Bloque','Prioridad','Estado','Claves a trabajar','Última práctica','Notas del tatami'];
@@ -1151,7 +1641,7 @@ function renderPerfil(){if(!$('#pCard'))return;const p=prof(),c=curBelt(),H=belt
  if(document.activeElement!==$('#pfName'))$('#pfName').value=p.name||'';if(document.activeElement!==$('#pfAcad'))$('#pfAcad').value=p.acad||'';
  $('#pfDays').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+p.days));
  $('#pfGoal').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===p.goal));
- renderSync()}
+ renderSync();renderNotif()}
 // formulario
 $('#pbB').innerHTML=Object.entries(BELTS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 function fillStripes(){const max=$('#pbB').value==='negro'?6:4;const v=$('#pbS').value;$('#pbS').innerHTML=[...Array(max+1)].map((_,i)=>`<option value="${i}">${i===0?'Sin grados':i+(i===1?' grado':' grados')}</option>`).join('');if(+v<=max)$('#pbS').value=v||'0'}
@@ -1215,6 +1705,63 @@ function renderSync(){const b=$('#syncBox');if(!b)return;
  $('#syCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fmtKey(SY.key));toast('Código copiado')}catch(e){toast('Mantén pulsado el código para copiarlo')}};
  $('#syNow').onclick=async()=>{try{if(!(await syPull(false)))await syPush();toast('Sincronizado');renderSync()}catch(e){toast('No se pudo sincronizar')}};
  $('#syOff').onclick=()=>{const x=$('#syOff');if(!x.dataset.arm){x.dataset.arm=1;x.textContent='Toca otra vez: este dispositivo dejará de sincronizar';return}SY={key:'',at:0,snap:''};sySave();setSync('Guardado en este móvil');renderSync()}}
+
+
+// --- Avisos (web instalada en la pantalla de inicio) ---
+const NF_DEF={rep:true,repT:'09:00',cls:true,clsT:'21:30',days:[]};
+function nf(){const n=cfg.notif&&typeof cfg.notif==='object'?cfg.notif:{};for(const k in NF_DEF)if(n[k]===undefined)n[k]=Array.isArray(NF_DEF[k])?[]:NF_DEF[k];if(!Array.isArray(n.days))n.days=[];cfg.notif=n;return n}
+let PS={};try{PS=JSON.parse(localStorage.getItem('bjj-push')||'{}')||{}}catch(e){}
+const psSave=()=>{try{localStorage.setItem('bjj-push',JSON.stringify(PS))}catch(e){}};
+const pushAPI=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const WD=[['L',1],['M',2],['X',3],['J',4],['V',5],['S',6],['D',0]];
+function atDay(i,hhmm){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const[h,m]=String(hhmm||'09:00').split(':').map(Number);d.setHours(h||0,m||0,0,0);return d.getTime()}
+const classToday=()=>EVO_ON&&(EVO.dump().D||[]).some(e=>e.date===isoD());
+function notifPlan(){const n=nf(),out=[],now=Date.now();
+ for(let i=0;i<14;i++){
+  if(n.rep){const t=atDay(i,n.repT);if(t>now){const end=sod(t)+DAY,c=CUSTOM.filter(x=>validTo(x.p+':'+x.r)&&srsOf(x).due<end).length;
+   if(c)out.push({at:t,title:'Repaso',body:c===1?'Hoy tienes 1 técnica para repasar. Un minuto y no se te olvida.':'Hoy tienes '+c+' técnicas para repasar. Unos minutos y no se te olvidan.',url:'#repaso'})}}
+  if(n.cls&&n.days.length){const t=atDay(i,n.clsT);if(t>now&&n.days.includes(new Date(t).getDay())&&!(i===0&&classToday()))out.push({at:t,title:'Clase de hoy',body:'¿Apuntas lo que visteis? Te lleva un minuto y alimenta tu repaso.',url:'#add'})}}
+ return out}
+async function pushPost(path,body){const r=await fetch(apiUrl()+'push/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':getTok()},body:JSON.stringify(body)});if(r.status===401)throw{code:'token'};return r}
+async function curSub(){const reg=await navigator.serviceWorker.ready;return reg.pushManager.getSubscription()}
+async function pushSync(force){if(!PS.endpoint||!pushAPI())return;const sub=await curSub();if(!sub){PS={};psSave();renderNotif();return}
+ const p=JSON.stringify(notifPlan());if(!force&&p===PS.sent)return;const r=await pushPost('sub',{sub:sub.toJSON(),plan:JSON.parse(p)});if(r.ok){PS.sent=p;psSave()}}
+function unb64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function pushOn(){if(!getTok()){toast('Escribe primero la contraseña de la app');return}
+ let perm='default';try{perm=await Notification.requestPermission()}catch(e){}
+ if(perm!=='granted'){toast('Sin permiso no puedo mandarte avisos');renderNotif();return}
+ try{const reg=await navigator.serviceWorker.ready;const k=await(await fetch(apiUrl()+'push/key')).json();
+  let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64(k.key)});
+  PS={endpoint:sub.endpoint,sent:''};psSave();pushTimer();await pushSync(true);const t=await pushPost('test',{sub:sub.toJSON()});
+  toast(t.ok?'Avisos activados: te acaba de llegar uno de prueba':'Avisos activados');renderNotif()}
+ catch(e){toast(e&&e.code==='token'?'La contraseña de la app no es correcta':'No se pudieron activar los avisos');renderNotif()}}
+async function pushOff(){try{const sub=await curSub();if(sub){await pushPost('off',{sub:sub.toJSON()}).catch(()=>{});await sub.unsubscribe()}}catch(e){}PS={};psSave();renderNotif();toast('Avisos desactivados en este dispositivo')}
+function renderNotif(){const b=$('#notifBox');if(!b)return;const n=nf();
+ const sw=(id,on,label)=>`<label class="sw">${label}<input type="checkbox" id="${id}" ${on?'checked':''}></label>`;
+ const times=(id,v)=>`<input type="time" id="${id}" value="${esc(v)}" style="width:auto;margin-top:0;padding:8px 10px">`;
+ const settings=`<div class="form">${sw('nfRep',n.rep,'Cuando tengas técnicas para repasar')}<div class="trow" style="margin-top:6px;align-items:center"><span class="muted" style="flex:1">A las</span>${times('nfRepT',n.repT)}</div>
+  ${sw('nfCls',n.cls,'Para apuntar la clase al salir')}<div class="trow" style="margin-top:6px;align-items:center"><span class="muted" style="flex:1">A las</span>${times('nfClsT',n.clsT)}</div>
+  <div class="setl">Días que entrenas</div><div class="seg" id="nfDays" style="margin-top:4px">${WD.map(([l,v])=>`<button data-v="${v}" class="${n.days.includes(v)?'on':''}">${l}</button>`).join('')}</div></div>`;
+ let top='';
+ if(inClaude())top='<p class="muted">Los avisos funcionan en la app instalada desde nutri-coaches.com/bjj, no dentro de Claude.</p>';
+ else if(isIOS&&!standalone())top='<p class="muted">Para recibir avisos en el iPhone, abre la app desde su icono en la pantalla de inicio, no desde Safari.</p>';
+ else if(!pushAPI())top='<p class="muted">Este navegador no admite avisos.</p>';
+ else if(!syOK())top='<p class="muted">Los avisos necesitan conexión con el servidor de la app.</p>';
+ else if(Notification.permission==='denied')top='<p class="muted">Has bloqueado los avisos. Actívalos en Ajustes → Notificaciones → Árbol BJJ y vuelve aquí.</p>';
+ else if(!PS.endpoint)top='<p class="muted">Te aviso cuando toque repasar y después de tus clases, para que lo apuntes mientras está fresco.</p><button class="big go" id="nfOn">Activar avisos</button>';
+ else top=`<p class="muted">Activados en este dispositivo.${(()=>{const p=notifPlan()[0];return p?' Próximo: '+esc(p.title.toLowerCase())+', '+new Date(p.at).toLocaleString('es-ES',{weekday:'long',hour:'2-digit',minute:'2-digit'})+'.':''})()}</p>
+  <div class="trow"><button class="ghost" id="nfTest" style="margin-top:0">Enviar uno de prueba</button><button class="ghost" id="nfOff" style="margin-top:0">Desactivar</button></div>`;
+ b.innerHTML=top+settings;
+ const on=$('#nfOn');if(on)on.onclick=pushOn;
+ const te=$('#nfTest');if(te)te.onclick=async()=>{try{const s=await curSub();const r=s?await pushPost('test',{sub:s.toJSON()}):null;toast(r&&r.ok?'Enviado: te llegará en unos segundos':'No se pudo enviar')}catch(e){toast('No se pudo enviar')}};
+ const off=$('#nfOff');if(off)off.onclick=pushOff;
+ const ch=()=>{n.rep=$('#nfRep').checked;n.repT=$('#nfRepT').value||'09:00';n.cls=$('#nfCls').checked;n.clsT=$('#nfClsT').value||'21:30';save();pushSync(false).catch(()=>{});renderNotif()};
+ ['nfRep','nfCls','nfRepT','nfClsT'].forEach(id=>$('#'+id).onchange=ch);
+ $('#nfDays').onclick=e=>{const x=e.target.closest('button');if(!x)return;const v=+x.dataset.v;n.days=n.days.includes(v)?n.days.filter(d=>d!==v):n.days.concat(v);save();pushSync(false).catch(()=>{});renderNotif()}}
+let psTimer=null;function pushTimer(){if(psTimer||!PS.endpoint)return;psTimer=setInterval(()=>pushSync(false).catch(()=>{}),20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pushSync(false).catch(()=>{})})}
+pushTimer();
 
 
 // --- Reloj ---

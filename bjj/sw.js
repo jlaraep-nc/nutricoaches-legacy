@@ -1,5 +1,5 @@
 // Árbol BJJ: funciona sin conexión. Sube el número de versión al cambiar archivos.
-const CACHE = 'arbol-bjj-v9';
+const CACHE = 'arbol-bjj-v11';
 const SHELL = ['./', './index.html', './evo.css', './tecnicas.js', './videos.js', './evo.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -34,4 +34,21 @@ self.addEventListener('fetch', e => {
       return r;
     }))
   );
+});
+
+// Avisos: el servidor manda {title, body, url}; al tocarlo se abre la sección correspondiente.
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) {}
+  e.waitUntil(self.registration.showNotification(d.title || 'Árbol BJJ', {
+    body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'bjj', data: { url: d.url || '#home' }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL('./' + ((e.notification.data && e.notification.data.url) || '#home'), self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if ('focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); } }
+    return self.clients.openWindow(url);
+  }));
 });
